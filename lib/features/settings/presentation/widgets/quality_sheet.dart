@@ -1,0 +1,73 @@
+import '../../../../app/theme/app_color_tokens.dart';
+import '../../../../app/theme/app_typography.dart';
+import '../../../../core/constants/app_strings.dart';
+import '../../../../core/ui/material_export.dart';
+import '../../../../core/widgets/app_bottom_sheet.dart';
+
+/// Opens the default image quality picker. ADDITION: no mockup exists.
+Future<void> showQualitySheet(
+  BuildContext context, {
+  required int value,
+  required ValueChanged<int> onChanged,
+}) {
+  var current = value;
+  return AppBottomSheet.show<void>(
+    context,
+    title: AppStrings.defaultImageQuality,
+    child: StatefulBuilder(
+      builder: (context, setState) {
+        final tokens = context.tokens;
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              '$current${AppStrings.percent}',
+              style: AppTypography.headlineMd.copyWith(
+                color: tokens.onSurface,
+                fontFeatures: AppTypography.tabularMd.fontFeatures,
+              ),
+            ),
+            SliderTheme(
+              data: SliderThemeData(
+                activeTrackColor: tokens.accent,
+                inactiveTrackColor: tokens.surfaceSelected,
+                thumbColor: tokens.accent,
+                overlayColor: tokens.accent.withValues(alpha: 0.12),
+                trackHeight: 4,
+              ),
+              child: Slider(
+                value: current.toDouble(),
+                min: 50,
+                max: 100,
+                divisions: 10,
+                label: '$current',
+                onChanged: (next) {
+                  final rounded = next.round();
+                  setState(() => current = rounded);
+                  onChanged(rounded);
+                },
+              ),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  '50',
+                  style: AppTypography.tabularSm.copyWith(
+                    color: tokens.textSecondary,
+                  ),
+                ),
+                Text(
+                  '100',
+                  style: AppTypography.tabularSm.copyWith(
+                    color: tokens.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        );
+      },
+    ),
+  );
+}
