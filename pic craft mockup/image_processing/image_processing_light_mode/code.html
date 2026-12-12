@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Toolkit — Image Processing (Light Mode)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#111111',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBEBEB',
+        'light-on-primary-container': '#111111',
+        'light-secondary': '#F4F4F5',
+        'light-on-secondary': '#111111',
+        'light-accent': '#B45309',
+        'light-on-accent': '#FFFFFF',
+        'light-background': '#FAFAFA',
+        'light-on-background': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111111',
+        'light-surface-secondary': '#F4F4F5',
+        'light-on-surface-secondary': '#52525B',
+        'light-surface-elevated': '#FFFFFF',
+        'light-on-surface-elevated': '#111111',
+        'light-surface-selected': '#E4E4E7',
+        'light-on-surface-selected': '#111111',
+        'light-outline': '#E4E4E7',
+        'light-outline-strong': '#D4D4D8',
+        'light-text-secondary': '#52525B',
+        'light-text-disabled': '#A1A1AA',
+        'light-success': '#15803D',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#111111',
+        'dark-primary-container': '#2E2E2E',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#242424',
+        'dark-on-secondary': '#FFFFFF',
+        'dark-accent': '#F59E0B',
+        'dark-on-accent': '#111111',
+        'dark-background': '#121212',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#1C1C1C',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-secondary': '#1C1C1C',
+        'dark-on-surface-secondary': '#A1A1AA',
+        'dark-surface-elevated': '#242424',
+        'dark-on-surface-elevated': '#FFFFFF',
+        'dark-surface-selected': '#2E2E2E',
+        'dark-on-surface-selected': '#FFFFFF',
+        'dark-outline': '#2E2E2E',
+        'dark-outline-strong': '#3F3F46',
+        'dark-text-secondary': '#A1A1AA',
+        'dark-text-disabled': '#52525B',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#1C1917',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'tabular': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'tabular-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'tabular-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'toolbar-switch': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'toolbar-switch': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'toolbar-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto flex flex-col justify-between bg-light-background dark:bg-dark-background relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Minimal Application Header (no back navigation, no profile, no settings) -->
+    <header class="bg-light-background dark:bg-dark-background px-page-margin py-1.5 flex items-center gap-gutter-sm min-h-14 shrink-0">
+      <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-surface-secondary dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-on-background dark:text-dark-on-background shrink-0" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+          <circle cx="9" cy="9" r="1.5"></circle>
+          <path d="M21 15l-4.5-4.5L7 20"></path>
+        </svg>
+      </span>
+      <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-background dark:text-dark-on-background tracking-tight truncate">Image Toolkit</span>
+    </header>
+
+    <!-- 2. Centered Processing Focus Area -->
+    <main class="flex-1 flex flex-col items-center justify-center px-gutter-lg gap-gutter-xl">
+
+      <!-- Selected Image Preview (no decorative card) -->
+      <section aria-label="Image being processed" class="flex flex-col items-center gap-gutter-sm w-full">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCU99jTQ2j-c-_qFaa6oSkKblx_B0UZmwJYtzjhmsChR5XemiWXCpIUs-WJdo9Wp8au0GwcbdqMyZ1rx4G4x9mxM9VYiPhv5NctWlx8r9ERJ0K6WV6Iy5yRSPBaXKd78RrMsUmihjEX3Oq2J4KrRddnR0h5s9c-2KxcWYBHfU1Fhu32cW-W3ZhKjeaj21W2I9J1JqEAsHNYPfg1UICBunr4tQ2EmXlWZqaIMjDarDdTBANZe5h49h3zpzte" alt="mountain_landscape.jpg" class="h-[180px] w-auto max-w-full object-contain rounded-md">
+        <div class="flex flex-col items-center gap-0.5 text-center">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-background dark:text-dark-on-background">mountain_landscape.jpg</span>
+          <span data-design-text-token="tabular-sm" class="font-tabular text-tabular-sm text-light-text-secondary dark:text-dark-text-secondary" style="font-variant-numeric: tabular-nums;">JPG · 4000 × 3000 px</span>
+        </div>
+      </section>
+
+      <!-- Processing Status & Progress -->
+      <section aria-label="Processing progress" class="w-full max-w-[320px] flex flex-col items-center gap-gutter-md text-center">
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <h1 id="processing-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-background dark:text-dark-on-background text-balance">Processing your image</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-text-secondary dark:text-dark-text-secondary text-pretty">Please wait while we prepare your image.</p>
+        </div>
+
+        <!-- Horizontal Progress Bar & Percentage -->
+        <div class="w-full flex flex-col gap-gutter-sm pt-gutter-xs">
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <span id="processing-stage" data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Encoding output...</span>
+            <span id="processing-percent" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-background dark:text-dark-on-background" style="font-variant-numeric: tabular-nums;">65%</span>
+          </div>
+
+          <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65" aria-labelledby="processing-title" class="w-full h-2 rounded-full bg-light-surface-selected dark:bg-dark-surface-selected overflow-hidden">
+            <div id="processing-bar" class="h-full rounded-full bg-light-primary dark:bg-dark-primary transition-[width] duration-toolbar-switch ease-toolbar-switch" style="width: 65%;"></div>
+          </div>
+
+          <div class="flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Exporting · JPG</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 3. Subtle Cancel Action -->
+    <footer class="px-page-margin pb-gutter-xl pt-gutter-md flex justify-center shrink-0">
+      <button id="cancel-processing-btn" type="button" class="inline-flex items-center justify-center h-11 px-gutter-lg rounded-md border border-light-outline-strong dark:border-dark-outline-strong bg-transparent text-light-text-secondary dark:text-dark-text-secondary font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-secondary dark:hover:bg-dark-surface-elevated hover:text-light-on-background dark:hover:text-dark-on-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent">
+        <span data-design-text-token="label-md">Cancel Processing</span>
+      </button>
+    </footer>
+
+  </div>
+
+
+</body></html>

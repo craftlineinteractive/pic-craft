@@ -1,0 +1,355 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Toolkit PRO (Light Mode)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#111111',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBEBEB',
+        'light-on-primary-container': '#111111',
+        'light-secondary': '#F4F4F5',
+        'light-on-secondary': '#111111',
+        'light-accent': '#B45309',
+        'light-on-accent': '#FFFFFF',
+        'light-background': '#FAFAFA',
+        'light-on-background': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111111',
+        'light-surface-secondary': '#F4F4F5',
+        'light-on-surface-secondary': '#52525B',
+        'light-surface-elevated': '#FFFFFF',
+        'light-on-surface-elevated': '#111111',
+        'light-surface-selected': '#E4E4E7',
+        'light-on-surface-selected': '#111111',
+        'light-outline': '#E4E4E7',
+        'light-outline-strong': '#D4D4D8',
+        'light-text-secondary': '#52525B',
+        'light-text-disabled': '#A1A1AA',
+        'light-success': '#15803D',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#111111',
+        'dark-primary-container': '#2E2E2E',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#242424',
+        'dark-on-secondary': '#FFFFFF',
+        'dark-accent': '#F59E0B',
+        'dark-on-accent': '#111111',
+        'dark-background': '#121212',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#1C1C1C',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-secondary': '#1C1C1C',
+        'dark-on-surface-secondary': '#A1A1AA',
+        'dark-surface-elevated': '#242424',
+        'dark-on-surface-elevated': '#FFFFFF',
+        'dark-surface-selected': '#2E2E2E',
+        'dark-on-surface-selected': '#FFFFFF',
+        'dark-outline': '#2E2E2E',
+        'dark-outline-strong': '#3F3F46',
+        'dark-text-secondary': '#A1A1AA',
+        'dark-text-disabled': '#52525B',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#1C1917',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'tabular': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'tabular-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'tabular-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'toolbar-switch': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'toolbar-switch': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'toolbar-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto flex flex-col bg-light-background dark:bg-dark-background relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Compact Top App Bar (no bottom navigation on this screen) -->
+    <header class="sticky top-0 z-20 bg-light-background dark:bg-dark-background border-b border-light-outline dark:border-dark-outline px-gutter-sm py-1.5 flex items-center justify-between gap-gutter-sm min-h-14 shrink-0">
+      <div class="flex items-center gap-gutter-xs min-w-0">
+        <button type="button" aria-label="Go back" class="inline-flex items-center justify-center w-10 h-10 rounded-md text-light-on-background dark:text-dark-on-background transition-colors duration-state-change hover:bg-light-surface-secondary dark:hover:bg-dark-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent shrink-0">
+          <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+        <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-background dark:text-dark-on-background tracking-tight truncate">Image Toolkit PRO</h1>
+      </div>
+
+      <button id="header-restore-btn" type="button" class="h-9 px-2.5 rounded-md text-light-text-secondary dark:text-dark-text-secondary hover:text-light-on-background dark:hover:text-dark-on-background font-label text-label-sm shrink-0 transition-colors duration-state-change">
+        <span data-design-text-token="label-sm">Restore Purchases</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- 2. Premium Introduction -->
+      <section aria-labelledby="pro-intro-heading" class="flex flex-col items-center text-center gap-gutter-xs pt-1">
+        <div class="w-12 h-12 rounded-full bg-light-surface-secondary dark:bg-dark-surface border border-light-outline-strong dark:border-dark-outline-strong flex items-center justify-center text-light-accent dark:text-dark-accent">
+          <i data-lucide="crown" class="w-6 h-6" aria-hidden="true"></i>
+        </div>
+        <h2 id="pro-intro-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-background dark:text-dark-on-background pt-1">Unlock Your Creative Potential</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-text-secondary dark:text-dark-text-secondary max-w-xs">Get more control, more tools and an uninterrupted editing experience.</p>
+      </section>
+
+      <!-- 3. Premium Benefits -->
+      <section aria-labelledby="benefits-heading" class="flex flex-col gap-gutter-sm">
+        <h2 id="benefits-heading" data-design-text-token="label-md" class="font-label text-label-md text-light-on-background dark:text-dark-on-background">Everything You Need</h2>
+        <div class="grid grid-cols-2 gap-x-gutter-sm gap-y-gutter-sm rounded-lg bg-light-surface-secondary dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-md">
+          <div class="flex items-start gap-2 min-w-0">
+            <i data-lucide="infinity" class="w-4 h-4 text-light-on-surface dark:text-dark-on-surface shrink-0 mt-0.5" aria-hidden="true"></i>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Unlimited Image Processing</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">No feature restrictions.</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2 min-w-0">
+            <i data-lucide="minimize-2" class="w-4 h-4 text-light-on-surface dark:text-dark-on-surface shrink-0 mt-0.5" aria-hidden="true"></i>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Advanced Compression</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Quality &amp; size controls.</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2 min-w-0">
+            <i data-lucide="layers" class="w-4 h-4 text-light-on-surface dark:text-dark-on-surface shrink-0 mt-0.5" aria-hidden="true"></i>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Bulk Processing</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Batch-edit efficiently.</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2 min-w-0">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-light-on-surface dark:text-dark-on-surface shrink-0 mt-0.5" aria-hidden="true"></i>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Advanced Editing Tools</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Full pro adjustments.</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2 min-w-0">
+            <i data-lucide="eraser" class="w-4 h-4 text-light-on-surface dark:text-dark-on-surface shrink-0 mt-0.5" aria-hidden="true"></i>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Background Tools</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Remove &amp; refine edges.</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2 min-w-0">
+            <i data-lucide="sparkles" class="w-4 h-4 text-light-on-surface dark:text-dark-on-surface shrink-0 mt-0.5" aria-hidden="true"></i>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Premium Filters &amp; Effects</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Unlock every preset.</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2 min-w-0">
+            <i data-lucide="ban" class="w-4 h-4 text-light-on-surface dark:text-dark-on-surface shrink-0 mt-0.5" aria-hidden="true"></i>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">No Advertisements</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Uninterrupted workflow.</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2 min-w-0">
+            <i data-lucide="share" class="w-4 h-4 text-light-on-surface dark:text-dark-on-surface shrink-0 mt-0.5" aria-hidden="true"></i>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Advanced Export Controls</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Custom presets &amp; EXIF.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Subscription Plans (Weekly, Monthly, Yearly — prices populated by Google Play Billing) -->
+      <section aria-labelledby="plans-heading" class="flex flex-col gap-gutter-sm">
+        <h2 id="plans-heading" data-design-text-token="label-md" class="font-label text-label-md text-light-on-background dark:text-dark-on-background">Choose Your Plan</h2>
+
+        <div role="radiogroup" aria-label="Subscription plans" class="flex flex-col gap-gutter-sm">
+
+          <!-- Plan 3: Yearly (Strongest visual emphasis, selected by default) -->
+          <button type="button" role="radio" aria-checked="true" data-plan="Yearly" data-period="Every year" data-sku="pro_yearly" class="w-full text-left rounded-lg p-gutter-md bg-light-surface-selected dark:bg-dark-surface-elevated border-2 border-light-on-surface dark:border-dark-on-surface flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Yearly</span>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-accent text-light-on-primary dark:bg-dark-accent dark:text-dark-on-primary font-label text-label-sm">BEST VALUE</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Every year · Monthly equivalent via Play Billing</span>
+            </div>
+            <div class="flex flex-col items-end shrink-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" style="font-variant-numeric: tabular-nums;">Google Play</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-accent">Largest savings</span>
+            </div>
+          </button>
+
+          <!-- Plan 2: Monthly (Standard pricing reference, no discount badge) -->
+          <button type="button" role="radio" aria-checked="false" data-plan="Monthly" data-period="Every month" data-sku="pro_monthly" class="w-full text-left rounded-lg p-gutter-md bg-light-surface-secondary dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Monthly</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Every month · Standard pricing</span>
+            </div>
+            <div class="flex flex-col items-end shrink-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" style="font-variant-numeric: tabular-nums;">Google Play</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Regular rate</span>
+            </div>
+          </button>
+
+          <!-- Plan 1: Weekly -->
+          <button type="button" role="radio" aria-checked="false" data-plan="Weekly" data-period="Every 7 days" data-sku="pro_weekly" class="w-full text-left rounded-lg p-gutter-md bg-light-surface-secondary dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Weekly</span>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-surface dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-text-secondary dark:text-dark-text-secondary font-label text-label-sm">Flexible Plan</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Every 7 days</span>
+            </div>
+            <div class="flex flex-col items-end shrink-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" style="font-variant-numeric: tabular-nums;">Google Play</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Local currency</span>
+            </div>
+          </button>
+
+        </div>
+      </section>
+
+      <!-- 5. Primary Purchase CTA & Trust Information -->
+      <section aria-label="Purchase action and terms" class="flex flex-col gap-gutter-sm pt-1">
+        <!-- COMPONENT: button-primary -->
+        <button id="continue-pro-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm h-12 px-gutter-lg rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent">
+          <span id="cta-label" data-design-text-token="label-lg">Continue with PRO · Yearly</span>
+        </button>
+
+        <p id="billing-disclosure" data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary text-center">
+          Billed every year via Google Play. Subscription automatically renews unless cancelled. You can manage or cancel your subscription through Google Play.
+        </p>
+
+        <!-- Trust Reassurance -->
+        <div class="flex items-center justify-center gap-gutter-md pt-1 text-light-text-secondary dark:text-dark-text-secondary flex-wrap">
+          <span class="inline-flex items-center gap-1 font-label text-label-sm">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>Secure Google Play Billing</span>
+          </span>
+          <span class="inline-flex items-center gap-1 font-label text-label-sm">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>Cancel anytime</span>
+          </span>
+        </div>
+
+        <!-- Secondary Purchase Options & Legal Links -->
+        <div class="flex items-center justify-center gap-gutter-md pt-1 text-light-text-secondary dark:text-dark-text-secondary flex-wrap">
+          <button type="button" class="font-label text-label-sm underline underline-offset-2 hover:text-light-on-background dark:hover:text-dark-on-background">Restore Purchases</button>
+          <button type="button" class="font-label text-label-sm underline underline-offset-2 hover:text-light-on-background dark:hover:text-dark-on-background">Manage Subscription</button>
+        </div>
+
+        <div class="flex items-center justify-center gap-gutter-md text-light-text-secondary dark:text-dark-text-secondary">
+          <a href="#terms" class="font-label text-label-sm hover:text-light-on-background dark:hover:text-dark-on-background">Terms of Service</a>
+          <span aria-hidden="true">·</span>
+          <a href="#privacy" class="font-label text-label-sm hover:text-light-on-background dark:hover:text-dark-on-background">Privacy Policy</a>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const planButtons = document.querySelectorAll('[data-plan]');
+      const ctaLabel = document.getElementById('cta-label');
+      const disclosure = document.getElementById('billing-disclosure');
+
+      planButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          planButtons.forEach((b) => {
+            b.setAttribute('aria-checked', 'false');
+            b.className = 'w-full text-left rounded-lg p-gutter-md bg-light-surface-secondary dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex items-center justify-between gap-gutter-sm transition-colors duration-state-change';
+          });
+          btn.setAttribute('aria-checked', 'true');
+          btn.className = 'w-full text-left rounded-lg p-gutter-md bg-light-surface-selected dark:bg-dark-surface-elevated border-2 border-light-on-surface dark:border-dark-on-surface flex items-center justify-between gap-gutter-sm transition-colors duration-state-change';
+
+          const plan = btn.getAttribute('data-plan');
+          const period = btn.getAttribute('data-period').toLowerCase();
+          ctaLabel.textContent = `Continue with PRO · ${plan}`;
+          disclosure.textContent = `Billed ${period} via Google Play. Subscription automatically renews unless cancelled. You can manage or cancel your subscription through Google Play.`;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

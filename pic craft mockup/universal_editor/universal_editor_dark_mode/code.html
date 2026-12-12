@@ -1,0 +1,404 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Toolkit — Universal Editor (Dark Mode)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#111111',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBEBEB',
+        'light-on-primary-container': '#111111',
+        'light-secondary': '#F4F4F5',
+        'light-on-secondary': '#111111',
+        'light-accent': '#B45309',
+        'light-on-accent': '#FFFFFF',
+        'light-background': '#FAFAFA',
+        'light-on-background': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111111',
+        'light-surface-secondary': '#F4F4F5',
+        'light-on-surface-secondary': '#52525B',
+        'light-surface-elevated': '#FFFFFF',
+        'light-on-surface-elevated': '#111111',
+        'light-surface-selected': '#E4E4E7',
+        'light-on-surface-selected': '#111111',
+        'light-outline': '#E4E4E7',
+        'light-outline-strong': '#D4D4D8',
+        'light-text-secondary': '#52525B',
+        'light-text-disabled': '#A1A1AA',
+        'light-success': '#15803D',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#111111',
+        'dark-primary-container': '#2E2E2E',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#242424',
+        'dark-on-secondary': '#FFFFFF',
+        'dark-accent': '#F59E0B',
+        'dark-on-accent': '#111111',
+        'dark-background': '#121212',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#1C1C1C',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-secondary': '#1C1C1C',
+        'dark-on-surface-secondary': '#A1A1AA',
+        'dark-surface-elevated': '#242424',
+        'dark-on-surface-elevated': '#FFFFFF',
+        'dark-surface-selected': '#2E2E2E',
+        'dark-on-surface-selected': '#FFFFFF',
+        'dark-outline': '#2E2E2E',
+        'dark-outline-strong': '#3F3F46',
+        'dark-text-secondary': '#A1A1AA',
+        'dark-text-disabled': '#52525B',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#1C1917',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'tabular': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'tabular-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'tabular-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'toolbar-switch': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'toolbar-switch': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'toolbar-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto flex flex-col justify-between bg-light-background dark:bg-dark-background relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Compact Top App Bar -->
+    <header class="bg-light-background dark:bg-dark-background border-b border-light-outline dark:border-dark-outline px-gutter-sm py-1.5 flex items-center justify-between gap-gutter-sm min-h-14 shrink-0">
+      <div class="flex items-center gap-gutter-xs min-w-0">
+        <button type="button" aria-label="Go back" class="inline-flex items-center justify-center w-10 h-10 rounded-md text-light-on-background dark:text-dark-on-background transition-colors duration-state-change hover:bg-light-surface-secondary dark:hover:bg-dark-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent shrink-0">
+          <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+        <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-background dark:text-dark-on-background tracking-tight truncate">Edit Image</h1>
+      </div>
+
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="undo-btn" type="button" disabled aria-label="Undo" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-light-on-background dark:text-dark-on-background opacity-35 cursor-not-allowed transition-colors duration-state-change">
+          <i data-lucide="undo-2" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+        <button id="redo-btn" type="button" disabled aria-label="Redo" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-light-on-background dark:text-dark-on-background opacity-35 cursor-not-allowed transition-colors duration-state-change">
+          <i data-lucide="redo-2" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+
+        <!-- Prominent Export Action (opens Export workflow) -->
+        <button id="export-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-1.5 h-9 px-gutter-md rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-md transition-opacity duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent ml-1">
+          <i data-lucide="share" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-md">Export</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Single-Screen Workspace (no vertical scroll) -->
+    <main class="flex-1 flex flex-col justify-between min-h-0">
+
+      <!-- 2. Large Central Image Canvas -->
+      <section aria-label="Image editing canvas" class="flex-1 min-h-0 bg-light-surface-secondary dark:bg-dark-surface relative flex items-center justify-center px-gutter-md py-gutter-sm overflow-hidden">
+        <img id="canvas-image" src="https://lh3.googleusercontent.com/aida/ALJJyrCU99jTQ2j-c-_qFaa6oSkKblx_B0UZmwJYtzjhmsChR5XemiWXCpIUs-WJdo9Wp8au0GwcbdqMyZ1rx4G4x9mxM9VYiPhv5NctWlx8r9ERJ0K6WV6Iy5yRSPBaXKd78RrMsUmihjEX3Oq2J4KrRddnR0h5s9c-2KxcWYBHfU1Fhu32cW-W3ZhKjeaj21W2I9J1JqEAsHNYPfg1UICBunr4tQ2EmXlWZqaIMjDarDdTBANZe5h49h3zpzte" alt="mountain_landscape.jpg — Alpine mountain peaks" class="max-h-full max-w-full w-auto h-auto object-contain rounded transition-transform duration-state-change">
+
+        <!-- Minimal Unobtrusive Canvas Metadata & Fit-to-Screen Control -->
+        <div class="absolute bottom-2 inset-x-3 flex items-center justify-between pointer-events-none">
+          <span data-design-text-token="tabular-sm" class="font-tabular text-tabular-sm px-2 py-0.5 rounded bg-light-surface dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-text-secondary dark:text-dark-text-secondary" style="font-variant-numeric: tabular-nums;">4000 × 3000 · JPG</span>
+          <button id="fit-view-btn" type="button" aria-label="Reset view and fit to screen" class="pointer-events-auto inline-flex items-center gap-1 px-2 py-0.5 rounded bg-light-surface dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-tabular text-tabular-sm" style="font-variant-numeric: tabular-nums;">
+            <i data-lucide="maximize" class="w-3 h-3" aria-hidden="true"></i>
+            <span>Fit</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Bottom Editing Dock: Contextual Panel + Secondary Toolbar + Primary Toolbar -->
+      <div class="bg-light-background dark:bg-dark-background border-t border-light-outline dark:border-dark-outline flex flex-col shrink-0">
+
+        <!-- 3. Contextual Adjustment Panel (visible only when an active control needs it) -->
+        <div id="contextual-panel" class="px-page-margin py-gutter-xs border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface flex flex-col gap-1.5">
+          <!-- Slider Subpanel (Adjust / Blur / Opacity / Size) -->
+          <div id="panel-slider" class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span id="slider-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Brightness</span>
+              <div class="flex items-center gap-2">
+                <span id="slider-value" data-design-text-token="tabular-sm" class="font-tabular text-tabular-sm text-light-accent dark:text-dark-accent" style="font-variant-numeric: tabular-nums;">0</span>
+                <button id="slider-reset-btn" type="button" aria-label="Reset adjustment" class="text-light-text-secondary dark:text-dark-text-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+            <input id="context-slider" type="range" min="-100" max="100" value="0" class="w-full h-1.5 rounded-full appearance-none bg-light-surface-selected dark:bg-dark-surface-selected accent-light-accent dark:accent-dark-accent cursor-pointer">
+          </div>
+
+          <!-- Resize Subpanel (shown when Resize tool is active) -->
+          <div id="panel-resize" hidden class="flex items-center gap-gutter-xs">
+            <label class="flex-1 flex items-center gap-1.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">W</span>
+              <input id="resize-w" type="number" value="4000" class="w-full h-8 px-2 rounded border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface-secondary dark:bg-dark-surface-elevated text-light-on-surface dark:text-dark-on-surface font-tabular text-tabular-sm" style="font-variant-numeric: tabular-nums;">
+            </label>
+            <button id="resize-lock-btn" type="button" aria-pressed="true" aria-label="Lock aspect ratio" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface-selected dark:bg-dark-surface-selected text-light-on-surface dark:text-dark-on-surface shrink-0">
+              <i data-lucide="link-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            </button>
+            <label class="flex-1 flex items-center gap-1.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">H</span>
+              <input id="resize-h" type="number" value="3000" class="w-full h-8 px-2 rounded border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface-secondary dark:bg-dark-surface-elevated text-light-on-surface dark:text-dark-on-surface font-tabular text-tabular-sm" style="font-variant-numeric: tabular-nums;">
+            </label>
+          </div>
+        </div>
+
+        <!-- 4. Secondary Contextual Toolbar (dynamically populated per active primary tool) -->
+        <div id="secondary-toolbar" role="toolbar" aria-label="Tool options" class="px-gutter-sm py-1.5 border-b border-light-outline dark:border-dark-outline bg-light-surface-secondary dark:bg-dark-surface flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <!-- Populated dynamically on load; initial Adjust options rendered inline for instant SSR/static visibility -->
+          <button type="button" data-subtool="Brightness" data-min="-100" data-max="100" data-val="0" class="h-8 px-3 rounded-full shrink-0 bg-light-surface-selected dark:bg-dark-surface-selected text-light-on-surface dark:text-dark-on-surface border border-light-outline-strong dark:border-dark-outline-strong font-label text-label-sm">Brightness</button>
+          <button type="button" data-subtool="Contrast" data-min="-100" data-max="100" data-val="0" class="h-8 px-3 rounded-full shrink-0 bg-light-surface dark:bg-dark-surface-elevated text-light-text-secondary dark:text-dark-text-secondary border border-light-outline dark:border-dark-outline font-label text-label-sm">Contrast</button>
+          <button type="button" data-subtool="Saturation" data-min="-100" data-max="100" data-val="0" class="h-8 px-3 rounded-full shrink-0 bg-light-surface dark:bg-dark-surface-elevated text-light-text-secondary dark:text-dark-text-secondary border border-light-outline dark:border-dark-outline font-label text-label-sm">Saturation</button>
+          <button type="button" data-subtool="Exposure" data-min="-100" data-max="100" data-val="0" class="h-8 px-3 rounded-full shrink-0 bg-light-surface dark:bg-dark-surface-elevated text-light-text-secondary dark:text-dark-text-secondary border border-light-outline dark:border-dark-outline font-label text-label-sm">Exposure</button>
+          <button type="button" data-subtool="Temperature" data-min="-100" data-max="100" data-val="0" class="h-8 px-3 rounded-full shrink-0 bg-light-surface dark:bg-dark-surface-elevated text-light-text-secondary dark:text-dark-text-secondary border border-light-outline dark:border-dark-outline font-label text-label-sm">Temperature</button>
+          <button type="button" data-subtool="Tint" data-min="-100" data-max="100" data-val="0" class="h-8 px-3 rounded-full shrink-0 bg-light-surface dark:bg-dark-surface-elevated text-light-text-secondary dark:text-dark-text-secondary border border-light-outline dark:border-dark-outline font-label text-label-sm">Tint</button>
+          <button type="button" data-subtool="Sharpness" data-min="0" data-max="100" data-val="0" class="h-8 px-3 rounded-full shrink-0 bg-light-surface dark:bg-dark-surface-elevated text-light-text-secondary dark:text-dark-text-secondary border border-light-outline dark:border-dark-outline font-label text-label-sm">Sharpness</button>
+        </div>
+
+        <!-- 5. Primary Bottom Editing Toolbar (horizontally scrollable, 10 tools) -->
+        <div id="primary-toolbar" role="toolbar" aria-label="Editing tools" class="px-gutter-xs py-1.5 bg-light-background dark:bg-dark-background flex items-center gap-1 overflow-x-auto no-scrollbar">
+          <button type="button" data-tool="crop" class="min-w-16 px-2 py-1.5 rounded-md shrink-0 flex flex-col items-center justify-center gap-1 text-light-text-secondary dark:text-dark-text-secondary">
+            <i data-lucide="crop" class="w-5 h-5" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Crop</span>
+          </button>
+          <button type="button" data-tool="resize" class="min-w-16 px-2 py-1.5 rounded-md shrink-0 flex flex-col items-center justify-center gap-1 text-light-text-secondary dark:text-dark-text-secondary">
+            <i data-lucide="maximize-2" class="w-5 h-5" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Resize</span>
+          </button>
+          <button type="button" data-tool="adjust" aria-pressed="true" class="min-w-16 px-2 py-1.5 rounded-md shrink-0 flex flex-col items-center justify-center gap-1 bg-light-surface-selected dark:bg-dark-surface-selected text-light-on-surface dark:text-dark-on-surface">
+            <i data-lucide="sliders-horizontal" class="w-5 h-5" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Adjust</span>
+          </button>
+          <button type="button" data-tool="filters" class="min-w-16 px-2 py-1.5 rounded-md shrink-0 flex flex-col items-center justify-center gap-1 text-light-text-secondary dark:text-dark-text-secondary">
+            <i data-lucide="sparkles" class="w-5 h-5" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Filters</span>
+          </button>
+          <button type="button" data-tool="blur" class="min-w-16 px-2 py-1.5 rounded-md shrink-0 flex flex-col items-center justify-center gap-1 text-light-text-secondary dark:text-dark-text-secondary">
+            <i data-lucide="droplet" class="w-5 h-5" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Blur</span>
+          </button>
+          <button type="button" data-tool="text" class="min-w-16 px-2 py-1.5 rounded-md shrink-0 flex flex-col items-center justify-center gap-1 text-light-text-secondary dark:text-dark-text-secondary">
+            <i data-lucide="type" class="w-5 h-5" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Text</span>
+          </button>
+          <button type="button" data-tool="watermark" class="min-w-16 px-2 py-1.5 rounded-md shrink-0 flex flex-col items-center justify-center gap-1 text-light-text-secondary dark:text-dark-text-secondary">
+            <i data-lucide="stamp" class="w-5 h-5" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Watermark</span>
+          </button>
+          <button type="button" data-tool="background" class="min-w-16 px-2 py-1.5 rounded-md shrink-0 flex flex-col items-center justify-center gap-1 text-light-text-secondary dark:text-dark-text-secondary">
+            <i data-lucide="layers" class="w-5 h-5" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Background</span>
+          </button>
+          <button type="button" data-tool="draw" class="min-w-16 px-2 py-1.5 rounded-md shrink-0 flex flex-col items-center justify-center gap-1 text-light-text-secondary dark:text-dark-text-secondary">
+            <i data-lucide="pencil" class="w-5 h-5" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Draw</span>
+          </button>
+          <button type="button" data-tool="more" class="min-w-16 px-2 py-1.5 rounded-md shrink-0 flex flex-col items-center justify-center gap-1 text-light-text-secondary dark:text-dark-text-secondary">
+            <i data-lucide="ellipsis" class="w-5 h-5" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">More</span>
+          </button>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const toolConfigs = {
+        crop: { mode: 'none', items: ['Free', '1:1', '4:3', '3:4', '16:9', '9:16', 'Rotate', 'Flip'] },
+        resize: { mode: 'resize', items: ['Custom', 'Percentage', 'Presets', 'Aspect Lock'] },
+        adjust: { mode: 'slider', items: ['Brightness', 'Contrast', 'Saturation', 'Exposure', 'Temperature', 'Tint', 'Sharpness'] },
+        filters: { mode: 'none', items: ['Natural', 'Warm', 'Cool', 'Vintage', 'B&W', 'Sepia', 'Cinematic'] },
+        blur: { mode: 'slider', items: ['Normal', 'Background', 'Radial', 'Selective'] },
+        text: { mode: 'slider', items: ['Add Text', 'Font', 'Size', 'Color', 'Align', 'Opacity'] },
+        watermark: { mode: 'slider', items: ['Text', 'Logo', 'Position', 'Opacity', 'Size'] },
+        background: { mode: 'none', items: ['Remove', 'Replace', 'Color', 'Blur', 'Eraser', 'Restore'] },
+        draw: { mode: 'slider', items: ['Pen', 'Highlighter', 'Eraser', 'Color', 'Size', 'Opacity'] },
+        more: { mode: 'none', items: ['Border', 'Frame', 'Pixelate', 'Mosaic'] }
+      };
+
+      const secondaryBar = document.getElementById('secondary-toolbar');
+      const contextPanel = document.getElementById('contextual-panel');
+      const panelSlider = document.getElementById('panel-slider');
+      const panelResize = document.getElementById('panel-resize');
+      const sliderLabel = document.getElementById('slider-label');
+      const sliderValue = document.getElementById('slider-value');
+      const contextSlider = document.getElementById('context-slider');
+      const canvasImg = document.getElementById('canvas-image');
+      const undoBtn = document.getElementById('undo-btn');
+
+      const state = { brightness: 100, contrast: 100, saturate: 100, blur: 0, rotate: 0, flip: 1 };
+
+      function applyCanvas() {
+        canvasImg.style.filter = `brightness(${state.brightness}%) contrast(${state.contrast}%) saturate(${state.saturate}%) blur(${state.blur}px)`;
+        canvasImg.style.transform = `rotate(${state.rotate}deg) scaleX(${state.flip})`;
+      }
+
+      function enableUndo() {
+        undoBtn.disabled = false;
+        undoBtn.classList.remove('opacity-35', 'cursor-not-allowed');
+      }
+
+      function renderSecondary(toolKey) {
+        const cfg = toolConfigs[toolKey];
+        secondaryBar.innerHTML = '';
+        cfg.items.forEach((label, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = label;
+          btn.className = idx === 0
+            ? 'h-8 px-3 rounded-full shrink-0 bg-light-surface-selected dark:bg-dark-surface-selected text-light-on-surface dark:text-dark-on-surface border border-light-outline-strong dark:border-dark-outline-strong font-label text-label-sm'
+            : 'h-8 px-3 rounded-full shrink-0 bg-light-surface dark:bg-dark-surface-elevated text-light-text-secondary dark:text-dark-text-secondary border border-light-outline dark:border-dark-outline font-label text-label-sm';
+          btn.addEventListener('click', () => {
+            secondaryBar.querySelectorAll('button').forEach((b) => {
+              b.className = 'h-8 px-3 rounded-full shrink-0 bg-light-surface dark:bg-dark-surface-elevated text-light-text-secondary dark:text-dark-text-secondary border border-light-outline dark:border-dark-outline font-label text-label-sm';
+            });
+            btn.className = 'h-8 px-3 rounded-full shrink-0 bg-light-surface-selected dark:bg-dark-surface-selected text-light-on-surface dark:text-dark-on-surface border border-light-outline-strong dark:border-dark-outline-strong font-label text-label-sm';
+            sliderLabel.textContent = label;
+            if (toolKey === 'crop' && label === 'Rotate') {
+              state.rotate = (state.rotate + 90) % 360;
+              enableUndo();
+              applyCanvas();
+            } else if (toolKey === 'crop' && label === 'Flip') {
+              state.flip *= -1;
+              enableUndo();
+              applyCanvas();
+            }
+          });
+          secondaryBar.appendChild(btn);
+        });
+
+        contextPanel.hidden = cfg.mode === 'none';
+        panelSlider.hidden = cfg.mode !== 'slider';
+        panelResize.hidden = cfg.mode !== 'resize';
+        if (cfg.mode === 'slider') {
+          sliderLabel.textContent = cfg.items[0];
+          contextSlider.value = '0';
+          sliderValue.textContent = '0';
+        }
+      }
+
+      document.querySelectorAll('#primary-toolbar [data-tool]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#primary-toolbar [data-tool]').forEach((b) => {
+            b.removeAttribute('aria-pressed');
+            b.className = 'w-16 py-1.5 rounded-md shrink-0 flex flex-col items-center justify-center gap-1 text-light-text-secondary dark:text-dark-text-secondary';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'w-16 py-1.5 rounded-md shrink-0 flex flex-col items-center justify-center gap-1 bg-light-surface-selected dark:bg-dark-surface-selected text-light-on-surface dark:text-dark-on-surface';
+          renderSecondary(btn.getAttribute('data-tool'));
+        });
+      });
+
+      contextSlider.addEventListener('input', (e) => {
+        const v = Number(e.target.value);
+        sliderValue.textContent = String(v);
+        const active = sliderLabel.textContent;
+        if (active === 'Brightness') state.brightness = 100 + v * 0.5;
+        if (active === 'Contrast') state.contrast = 100 + v * 0.5;
+        if (active === 'Saturation') state.saturate = 100 + v;
+        if (active === 'Normal' || active === 'Background') state.blur = Math.max(0, v / 10);
+        enableUndo();
+        applyCanvas();
+      });
+
+      document.getElementById('slider-reset-btn').addEventListener('click', () => {
+        contextSlider.value = '0';
+        sliderValue.textContent = '0';
+        state.brightness = 100;
+        state.contrast = 100;
+        state.saturate = 100;
+        state.blur = 0;
+        applyCanvas();
+      });
+
+      document.getElementById('fit-view-btn').addEventListener('click', () => {
+        state.rotate = 0;
+        state.flip = 1;
+        applyCanvas();
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Toolkit — Home (Dark Mode)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#111111',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBEBEB',
+        'light-on-primary-container': '#111111',
+        'light-secondary': '#F4F4F5',
+        'light-on-secondary': '#111111',
+        'light-accent': '#B45309',
+        'light-on-accent': '#FFFFFF',
+        'light-background': '#FAFAFA',
+        'light-on-background': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111111',
+        'light-surface-secondary': '#F4F4F5',
+        'light-on-surface-secondary': '#52525B',
+        'light-surface-elevated': '#FFFFFF',
+        'light-on-surface-elevated': '#111111',
+        'light-surface-selected': '#E4E4E7',
+        'light-on-surface-selected': '#111111',
+        'light-outline': '#E4E4E7',
+        'light-outline-strong': '#D4D4D8',
+        'light-text-secondary': '#52525B',
+        'light-text-disabled': '#A1A1AA',
+        'light-success': '#15803D',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#111111',
+        'dark-primary-container': '#2E2E2E',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#242424',
+        'dark-on-secondary': '#FFFFFF',
+        'dark-accent': '#F59E0B',
+        'dark-on-accent': '#111111',
+        'dark-background': '#121212',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#1C1C1C',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-secondary': '#1C1C1C',
+        'dark-on-surface-secondary': '#A1A1AA',
+        'dark-surface-elevated': '#242424',
+        'dark-on-surface-elevated': '#FFFFFF',
+        'dark-surface-selected': '#2E2E2E',
+        'dark-on-surface-selected': '#FFFFFF',
+        'dark-outline': '#2E2E2E',
+        'dark-outline-strong': '#3F3F46',
+        'dark-text-secondary': '#A1A1AA',
+        'dark-text-disabled': '#52525B',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#1C1917',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'tabular': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'tabular-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'tabular-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'toolbar-switch': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'toolbar-switch': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'toolbar-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto flex flex-col justify-between bg-light-background dark:bg-dark-background relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Compact Top App Bar -->
+    <header class="bg-light-background dark:bg-dark-background border-b border-light-outline dark:border-dark-outline px-page-margin py-1.5 flex items-center justify-between gap-gutter-sm min-h-14 shrink-0">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <!-- Minimal Image Toolkit Application Logo -->
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-surface-secondary dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-on-background dark:text-dark-on-background shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <circle cx="9" cy="9" r="1.5"></circle>
+            <path d="M21 15l-4.5-4.5L7 20"></path>
+          </svg>
+        </span>
+        <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-background dark:text-dark-on-background tracking-tight truncate">Image Toolkit</h1>
+      </div>
+
+      <div class="flex items-center shrink-0">
+        <button type="button" aria-label="Image Toolkit Pro" class="inline-flex items-center justify-center gap-1 h-7 px-2.5 rounded-full bg-light-surface-secondary dark:bg-dark-surface-elevated border border-light-outline-strong dark:border-dark-outline-strong text-light-on-surface dark:text-dark-on-surface font-label text-label-sm tracking-wide hover:bg-light-surface-selected dark:hover:bg-dark-surface-selected transition-colors duration-state-change">
+          <i data-lucide="crown" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span data-design-text-token="label-sm">PRO</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content (Single-Viewport Hierarchy) -->
+    <main class="flex-1 flex flex-col justify-evenly px-page-margin pt-gutter-md pb-24 gap-gutter-md">
+
+      <!-- 2. Main Image Selection Area -->
+      <section aria-labelledby="select-image-heading" class="rounded-lg bg-light-surface-secondary dark:bg-dark-surface border border-light-outline dark:border-dark-outline px-gutter-lg py-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-14 h-14 rounded-full bg-light-surface dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline flex items-center justify-center text-light-on-surface dark:text-dark-on-surface">
+          <i data-lucide="image-plus" class="w-7 h-7" aria-hidden="true"></i>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <h2 id="select-image-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Select an Image</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-text-secondary dark:text-dark-text-secondary">Open any photo to edit, resize, or export</p>
+        </div>
+
+        <div class="w-full flex flex-col gap-gutter-xs pt-1">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm h-11 px-gutter-lg rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent">
+            <i data-lucide="images" class="w-5 h-5" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Choose Image</span>
+          </button>
+
+          <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md rounded-md bg-light-surface dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:bg-light-surface-selected dark:hover:bg-dark-surface-selected transition-colors duration-state-change">
+            <i data-lucide="folder-open" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Browse Files</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Recent Images -->
+      <section aria-labelledby="recent-images-heading" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 id="recent-images-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-background dark:text-dark-on-background">Recent Images</h2>
+          <a href="#history" data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary hover:text-light-on-background dark:hover:text-dark-on-background">View All</a>
+        </div>
+
+        <!-- Populated Recent Thumbnails Row (up to 4) -->
+        <div id="recent-grid" class="grid grid-cols-4 gap-gutter-xs">
+          <a href="#editor" class="group flex flex-col gap-1 min-w-0">
+            <div class="aspect-square rounded-md overflow-hidden bg-light-surface-secondary dark:bg-dark-surface border border-light-outline dark:border-dark-outline">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCU99jTQ2j-c-_qFaa6oSkKblx_B0UZmwJYtzjhmsChR5XemiWXCpIUs-WJdo9Wp8au0GwcbdqMyZ1rx4G4x9mxM9VYiPhv5NctWlx8r9ERJ0K6WV6Iy5yRSPBaXKd78RrMsUmihjEX3Oq2J4KrRddnR0h5s9c-2KxcWYBHfU1Fhu32cW-W3ZhKjeaj21W2I9J1JqEAsHNYPfg1UICBunr4tQ2EmXlWZqaIMjDarDdTBANZe5h49h3zpzte" alt="mountain_landscape.jpg" class="w-full h-full object-cover">
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface truncate">mountain.jpg</span>
+            <span data-design-text-token="tabular-sm" class="font-tabular text-tabular-sm text-light-text-secondary dark:text-dark-text-secondary truncate">JPG · Edited</span>
+          </a>
+
+          <a href="#editor" class="group flex flex-col gap-1 min-w-0">
+            <div class="aspect-square rounded-md overflow-hidden bg-light-surface-secondary dark:bg-dark-surface border border-light-outline dark:border-dark-outline">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtuKbXV2NncZ1y2ST3PflHkfv0ZJ8KUxtnvre0_9NFJeMA7HIyNN5t0fvdYxGpnCKcASZto9XTM_auRvHOuafokiXZkTt3PTv1nTYGqOFzR4IGcsnaVns1_Jtoi55j9h2U1LQuJMS-4ok1hPHNaB5Y3937xQWMh3-V5SL52p2APsKKqh1_DigxPGD-mPcdrKqRQV5wbw0FXH6sk2OI7BZIUhFNaMg96XyJJebretGP2d7GL8azJO5UAYySiQ" alt="recent_alpine_mist.jpg" class="w-full h-full object-cover">
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface truncate">alpine.jpg</span>
+            <span data-design-text-token="tabular-sm" class="font-tabular text-tabular-sm text-light-text-secondary dark:text-dark-text-secondary truncate">WebP · Export</span>
+          </a>
+
+          <a href="#editor" class="group flex flex-col gap-1 min-w-0">
+            <div class="aspect-square rounded-md overflow-hidden bg-light-surface-secondary dark:bg-dark-surface border border-light-outline dark:border-dark-outline">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDy8S6OnKYIHO0fgydPuQyMtPWQLhLN2722Lcb0in93_TtX1u4S9h1iN5bhRJiWGXX_DsOdn_z5rYmj4dByYuQSRg9WJrtUMhdw9aI1buOGkqEcNF6Gz4YmsQfrjwEGcpbGXz2ke1tNebM7i7oXZyMlmHKQEHGHN66U2Bjr0FXwK6xl7JlW7yPc9gCleaVQysuX7SHQ0uztkXsZ6f7KgWwQwqcDcwrCpjtDq8_JX_0qRZ8VjiYwGweC8MxWG0k" alt="recent_arch_concrete.jpg" class="w-full h-full object-cover">
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface truncate">concrete.png</span>
+            <span data-design-text-token="tabular-sm" class="font-tabular text-tabular-sm text-light-text-secondary dark:text-dark-text-secondary truncate">PNG · Crop</span>
+          </a>
+
+          <a href="#editor" class="group flex flex-col gap-1 min-w-0">
+            <div class="aspect-square rounded-md overflow-hidden bg-light-surface-secondary dark:bg-dark-surface border border-light-outline dark:border-dark-outline">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrASAa6IfTfVv_AOT27PnD-rzw7WwlE5-pJBPVd0zyRGZ8BJ4FyabE6zwejy5NXXc_JorH1Nl_iIzHVfIcJZmjLKjV6jtjGCME277gkWRSvIKmxvPstQq6Y1nApb0CSHyhno_gaELmO6HGDuuJfi025iohLuviXpqZmhcJhYZUmG2c1Ze2QhOvfQMD3KeI3QBXhTQBX6uz3YUNCcR5EFEwLJdMxQ81AatPnwmpLtZMuL5hqoEZWGTOwrMv6J_gKOaQ" alt="recent_studio_ceramic.jpg" class="w-full h-full object-cover">
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface truncate">ceramic.jpg</span>
+            <span data-design-text-token="tabular-sm" class="font-tabular text-tabular-sm text-light-text-secondary dark:text-dark-text-secondary truncate">JPG · Resize</span>
+          </a>
+        </div>
+
+        <!-- Empty State (shown when user has no history) -->
+        <div id="recent-empty" hidden class="rounded-md bg-light-surface-secondary dark:bg-dark-surface border border-light-outline dark:border-dark-outline px-gutter-md py-gutter-lg text-center flex flex-col items-center gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">No recent images</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Your edited images will appear here.</span>
+        </div>
+      </section>
+
+      <!-- 4. Compact Quick Actions (Camera & Browse) -->
+      <section aria-label="Quick capture and file actions" class="grid grid-cols-2 gap-gutter-sm">
+        <button type="button" class="h-12 px-gutter-md rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex items-center justify-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-elevated transition-colors duration-state-change">
+          <i data-lucide="camera" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Camera</span>
+        </button>
+
+        <button type="button" class="h-12 px-gutter-md rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex items-center justify-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-elevated transition-colors duration-state-change">
+          <i data-lucide="folder" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Browse</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- 5. Fixed Bottom Navigation Bar — Three Items Only (Home, History, Settings) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 max-w-[430px] mx-auto z-30 bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline px-gutter-sm pt-gutter-xs pb-gutter-md">
+      <div class="grid grid-cols-3 gap-gutter-xs">
+        <a href="#home" aria-current="page" class="flex flex-col items-center justify-center min-h-touch-target py-gutter-xs rounded text-light-on-surface dark:text-dark-on-surface">
+          <span class="inline-flex items-center justify-center w-12 h-7 rounded-full bg-light-surface-selected dark:bg-dark-surface-selected mb-gutter-xs">
+            <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+
+        <a href="#history" class="flex flex-col items-center justify-center min-h-touch-target py-gutter-xs rounded text-light-text-secondary dark:text-dark-text-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="inline-flex items-center justify-center w-12 h-7 rounded-full mb-gutter-xs">
+            <i data-lucide="history" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">History</span>
+        </a>
+
+        <a href="#settings" class="flex flex-col items-center justify-center min-h-touch-target py-gutter-xs rounded text-light-text-secondary dark:text-dark-text-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="inline-flex items-center justify-center w-12 h-7 rounded-full mb-gutter-xs">
+            <i data-lucide="settings" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

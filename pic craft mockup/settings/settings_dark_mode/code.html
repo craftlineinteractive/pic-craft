@@ -1,0 +1,476 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Toolkit — Settings (Dark Mode)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#111111',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBEBEB',
+        'light-on-primary-container': '#111111',
+        'light-secondary': '#F4F4F5',
+        'light-on-secondary': '#111111',
+        'light-accent': '#B45309',
+        'light-on-accent': '#FFFFFF',
+        'light-background': '#FAFAFA',
+        'light-on-background': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111111',
+        'light-surface-secondary': '#F4F4F5',
+        'light-on-surface-secondary': '#52525B',
+        'light-surface-elevated': '#FFFFFF',
+        'light-on-surface-elevated': '#111111',
+        'light-surface-selected': '#E4E4E7',
+        'light-on-surface-selected': '#111111',
+        'light-outline': '#E4E4E7',
+        'light-outline-strong': '#D4D4D8',
+        'light-text-secondary': '#52525B',
+        'light-text-disabled': '#A1A1AA',
+        'light-success': '#15803D',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#111111',
+        'dark-primary-container': '#2E2E2E',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#242424',
+        'dark-on-secondary': '#FFFFFF',
+        'dark-accent': '#F59E0B',
+        'dark-on-accent': '#111111',
+        'dark-background': '#121212',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#1C1C1C',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-secondary': '#1C1C1C',
+        'dark-on-surface-secondary': '#A1A1AA',
+        'dark-surface-elevated': '#242424',
+        'dark-on-surface-elevated': '#FFFFFF',
+        'dark-surface-selected': '#2E2E2E',
+        'dark-on-surface-selected': '#FFFFFF',
+        'dark-outline': '#2E2E2E',
+        'dark-outline-strong': '#3F3F46',
+        'dark-text-secondary': '#A1A1AA',
+        'dark-text-disabled': '#52525B',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#1C1917',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'tabular': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'tabular-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'tabular-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'toolbar-switch': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'toolbar-switch': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'toolbar-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto flex flex-col bg-light-background dark:bg-dark-background relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Compact Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-background dark:bg-dark-background border-b border-light-outline dark:border-dark-outline px-page-margin py-1.5 flex items-center justify-between min-h-14 shrink-0">
+      <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-background dark:text-dark-on-background tracking-tight">Settings</h1>
+    </header>
+
+    <!-- Main Scrollable Settings Content -->
+    <main class="flex-1 pb-24 flex flex-col">
+
+      <!-- 2. Compact Premium Membership Section -->
+      <section aria-label="Premium membership" class="px-page-margin pt-gutter-md pb-gutter-sm">
+        <div class="rounded-lg bg-light-surface-secondary dark:bg-dark-surface border border-light-outline dark:border-dark-outline px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-start gap-gutter-sm min-w-0">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface shrink-0 mt-0.5">
+              <i data-lucide="crown" class="w-4 h-4" aria-hidden="true"></i>
+            </span>
+            <div class="flex flex-col min-w-0 gap-0.5">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Image Toolkit PRO</h2>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Unlock all premium features and enjoy an ad-free experience.</p>
+            </div>
+          </div>
+          <button type="button" class="h-8 px-3 rounded-md shrink-0 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change">
+            <span data-design-text-token="label-sm">Manage Premium</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Appearance Section -->
+      <section aria-labelledby="sec-appearance" class="flex flex-col">
+        <h2 id="sec-appearance" data-design-text-token="label-sm" class="px-page-margin pt-gutter-md pb-1 font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Appearance</h2>
+        <div class="divide-y divide-light-outline dark:divide-dark-outline border-y border-light-outline dark:border-dark-outline">
+          <button id="theme-row-btn" type="button" class="w-full min-h-14 px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-secondary dark:hover:bg-dark-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <i data-lucide="sun-moon" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Theme</span>
+            </span>
+            <span class="flex items-center gap-1.5 shrink-0">
+              <span id="theme-current-val" data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">System Default</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-light-text-secondary dark:text-dark-text-secondary" aria-hidden="true"></i>
+            </span>
+          </button>
+
+          <button type="button" class="w-full min-h-14 px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-secondary dark:hover:bg-dark-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <i data-lucide="languages" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Language</span>
+            </span>
+            <span class="flex items-center gap-1.5 shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">English</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-light-text-secondary dark:text-dark-text-secondary" aria-hidden="true"></i>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. Processing Section -->
+      <section aria-labelledby="sec-processing" class="flex flex-col">
+        <h2 id="sec-processing" data-design-text-token="label-sm" class="px-page-margin pt-gutter-md pb-1 font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Processing</h2>
+        <div class="divide-y divide-light-outline dark:divide-dark-outline border-y border-light-outline dark:border-dark-outline">
+          <button id="quality-row-btn" type="button" class="w-full min-h-14 px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-secondary dark:hover:bg-dark-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <i data-lucide="image" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Default Image Quality</span>
+            </span>
+            <span class="flex items-center gap-1.5 shrink-0">
+              <span id="quality-current-val" data-design-text-token="tabular-sm" class="font-tabular text-tabular-sm text-light-text-secondary dark:text-dark-text-secondary" style="font-variant-numeric: tabular-nums;">90%</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-light-text-secondary dark:text-dark-text-secondary" aria-hidden="true"></i>
+            </span>
+          </button>
+
+          <button id="format-row-btn" type="button" class="w-full min-h-14 px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-secondary dark:hover:bg-dark-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <i data-lucide="file-image" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Default Export Format</span>
+            </span>
+            <span class="flex items-center gap-1.5 shrink-0">
+              <span id="format-current-val" data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Original</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-light-text-secondary dark:text-dark-text-secondary" aria-hidden="true"></i>
+            </span>
+          </button>
+
+          <label class="w-full min-h-14 px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-sm cursor-pointer">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <i data-lucide="camera" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true"></i>
+              <span class="flex flex-col min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Preserve Metadata</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Keep image information when exporting.</span>
+              </span>
+            </span>
+            <input type="checkbox" checked class="w-5 h-5 rounded-xs border-light-outline-strong dark:border-dark-outline-strong text-light-accent dark:text-dark-accent shrink-0">
+          </label>
+
+          <label class="w-full min-h-14 px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-sm cursor-pointer">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <i data-lucide="map-pin-off" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true"></i>
+              <span class="flex flex-col min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Remove GPS Information</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Remove location information from exported images.</span>
+              </span>
+            </span>
+            <input type="checkbox" class="w-5 h-5 rounded-xs border-light-outline-strong dark:border-dark-outline-strong text-light-accent dark:text-dark-accent shrink-0">
+          </label>
+
+          <button type="button" class="w-full min-h-14 px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-secondary dark:hover:bg-dark-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <i data-lucide="folder" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Save Location</span>
+            </span>
+            <span class="flex items-center gap-1.5 shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Pictures/Image Toolkit</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-light-text-secondary dark:text-dark-text-secondary" aria-hidden="true"></i>
+            </span>
+          </button>
+
+          <label class="w-full min-h-14 px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-sm cursor-pointer">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <i data-lucide="shield-check" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Confirm Before Overwrite</span>
+            </span>
+            <input type="checkbox" checked class="w-5 h-5 rounded-xs border-light-outline-strong dark:border-dark-outline-strong text-light-accent dark:text-dark-accent shrink-0">
+          </label>
+        </div>
+      </section>
+
+      <!-- 5. App Preferences Section -->
+      <section aria-labelledby="sec-preferences" class="flex flex-col">
+        <h2 id="sec-preferences" data-design-text-token="label-sm" class="px-page-margin pt-gutter-md pb-1 font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Preferences</h2>
+        <div class="divide-y divide-light-outline dark:divide-dark-outline border-y border-light-outline dark:border-dark-outline">
+          <label class="w-full min-h-14 px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-sm cursor-pointer">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <i data-lucide="vibrate" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true"></i>
+              <span class="flex flex-col min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Haptic Feedback</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Enable vibration for interactions.</span>
+              </span>
+            </span>
+            <input type="checkbox" checked class="w-5 h-5 rounded-xs border-light-outline-strong dark:border-dark-outline-strong text-light-accent dark:text-dark-accent shrink-0">
+          </label>
+
+          <label class="w-full min-h-14 px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-sm cursor-pointer">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <i data-lucide="smartphone" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true"></i>
+              <span class="flex flex-col min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Keep Screen Awake</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Prevent screen timeout during processing.</span>
+              </span>
+            </span>
+            <input type="checkbox" checked class="w-5 h-5 rounded-xs border-light-outline-strong dark:border-dark-outline-strong text-light-accent dark:text-dark-accent shrink-0">
+          </label>
+        </div>
+      </section>
+
+      <!-- 6. Premium & Purchases Section -->
+      <section aria-labelledby="sec-purchases" class="flex flex-col">
+        <h2 id="sec-purchases" data-design-text-token="label-sm" class="px-page-margin pt-gutter-md pb-1 font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Premium &amp; Purchases</h2>
+        <div class="divide-y divide-light-outline dark:divide-dark-outline border-y border-light-outline dark:border-dark-outline">
+          <button type="button" class="w-full min-h-14 px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-secondary dark:hover:bg-dark-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <i data-lucide="credit-card" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Manage Subscription</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-light-text-secondary dark:text-dark-text-secondary shrink-0" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" class="w-full min-h-14 px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-secondary dark:hover:bg-dark-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <i data-lucide="rotate-ccw" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Restore Purchases</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-light-text-secondary dark:text-dark-text-secondary shrink-0" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" class="w-full min-h-14 px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-secondary dark:hover:bg-dark-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <i data-lucide="receipt" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Purchase History</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-light-text-secondary dark:text-dark-text-secondary shrink-0" aria-hidden="true"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- 7. Privacy Section -->
+      <section aria-labelledby="sec-privacy" class="flex flex-col">
+        <h2 id="sec-privacy" data-design-text-token="label-sm" class="px-page-margin pt-gutter-md pb-1 font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Privacy</h2>
+        <div class="divide-y divide-light-outline dark:divide-dark-outline border-y border-light-outline dark:border-dark-outline">
+          <button type="button" class="w-full min-h-14 px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-secondary dark:hover:bg-dark-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <i data-lucide="file-text" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Privacy Policy</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-light-text-secondary dark:text-dark-text-secondary shrink-0" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" class="w-full min-h-14 px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-secondary dark:hover:bg-dark-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <i data-lucide="lock" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Data &amp; Permissions</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-light-text-secondary dark:text-dark-text-secondary shrink-0" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" class="w-full min-h-14 px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-secondary dark:hover:bg-dark-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <i data-lucide="sliders-horizontal" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Ad Privacy Choices</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-light-text-secondary dark:text-dark-text-secondary shrink-0" aria-hidden="true"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- 8. Support Section -->
+      <section aria-labelledby="sec-support" class="flex flex-col">
+        <h2 id="sec-support" data-design-text-token="label-sm" class="px-page-margin pt-gutter-md pb-1 font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Support</h2>
+        <div class="divide-y divide-light-outline dark:divide-dark-outline border-y border-light-outline dark:border-dark-outline">
+          <button type="button" class="w-full min-h-14 px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-secondary dark:hover:bg-dark-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <i data-lucide="mail" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Contact Support</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-light-text-secondary dark:text-dark-text-secondary shrink-0" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" class="w-full min-h-14 px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-secondary dark:hover:bg-dark-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <i data-lucide="star" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Rate App</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-light-text-secondary dark:text-dark-text-secondary shrink-0" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" class="w-full min-h-14 px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-secondary dark:hover:bg-dark-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <i data-lucide="share-2" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Share App</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-light-text-secondary dark:text-dark-text-secondary shrink-0" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" class="w-full min-h-14 px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-secondary dark:hover:bg-dark-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <i data-lucide="help-circle" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Frequently Asked Questions</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-light-text-secondary dark:text-dark-text-secondary shrink-0" aria-hidden="true"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- 9. About Section -->
+      <section aria-labelledby="sec-about" class="flex flex-col">
+        <h2 id="sec-about" data-design-text-token="label-sm" class="px-page-margin pt-gutter-md pb-1 font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">About</h2>
+        <div class="divide-y divide-light-outline dark:divide-dark-outline border-y border-light-outline dark:border-dark-outline">
+          <div class="w-full min-h-14 px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-sm">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <i data-lucide="tag" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">App Version</span>
+            </span>
+            <span data-design-text-token="tabular-sm" class="font-tabular text-tabular-sm text-light-text-secondary dark:text-dark-text-secondary" style="font-variant-numeric: tabular-nums;">1.0.0</span>
+          </div>
+
+          <button type="button" class="w-full min-h-14 px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-sm text-left hover:bg-light-surface-secondary dark:hover:bg-dark-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <i data-lucide="scroll-text" class="w-5 h-5 text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Terms of Service</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-light-text-secondary dark:text-dark-text-secondary shrink-0" aria-hidden="true"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- Understated Footer Branding -->
+      <footer class="px-page-margin py-gutter-lg text-center flex flex-col items-center gap-0.5">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-text-secondary dark:text-dark-text-secondary">Image Toolkit</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary" style="font-variant-numeric: tabular-nums;">Version 1.0.0</span>
+      </footer>
+
+    </main>
+
+    <!-- Theme Selection Bottom Sheet -->
+    <dialog id="theme-sheet" aria-labelledby="theme-sheet-title" class="w-full max-w-[430px] m-0 mt-auto mb-0 mx-auto rounded-t-xl bg-light-surface dark:bg-dark-surface-elevated border-t border-light-outline dark:border-dark-outline p-gutter-lg text-light-on-surface dark:text-dark-on-surface">
+      <div class="w-10 h-1 rounded-full bg-light-outline-strong dark:bg-dark-outline-strong mx-auto mb-gutter-md" aria-hidden="true"></div>
+      <h3 id="theme-sheet-title" data-design-text-token="title-md" class="font-title text-title-md mb-gutter-sm">Theme</h3>
+      <div class="flex flex-col divide-y divide-light-outline dark:divide-dark-outline">
+        <button type="button" data-theme-opt="Light" class="h-12 flex items-center justify-between font-label text-label-md"><span>Light</span></button>
+        <button type="button" data-theme-opt="Dark" class="h-12 flex items-center justify-between font-label text-label-md"><span>Dark</span></button>
+        <button type="button" data-theme-opt="System Default" class="h-12 flex items-center justify-between font-label text-label-md"><span>System Default</span><i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i></button>
+      </div>
+    </dialog>
+
+    <!-- 10. Fixed Bottom Navigation Bar — Exact Three Items (Home, History, Settings active) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 max-w-[430px] mx-auto z-30 bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline px-gutter-sm pt-gutter-xs pb-gutter-md">
+      <div class="grid grid-cols-3 gap-gutter-xs">
+        <a href="#home" class="flex flex-col items-center justify-center min-h-touch-target py-gutter-xs rounded text-light-text-secondary dark:text-dark-text-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="inline-flex items-center justify-center w-12 h-7 rounded-full mb-gutter-xs">
+            <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+
+        <a href="#history" class="flex flex-col items-center justify-center min-h-touch-target py-gutter-xs rounded text-light-text-secondary dark:text-dark-text-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="inline-flex items-center justify-center w-12 h-7 rounded-full mb-gutter-xs">
+            <i data-lucide="history" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">History</span>
+        </a>
+
+        <a href="#settings" aria-current="page" class="flex flex-col items-center justify-center min-h-touch-target py-gutter-xs rounded text-light-on-surface dark:text-dark-on-surface">
+          <span class="inline-flex items-center justify-center w-12 h-7 rounded-full bg-light-surface-selected dark:bg-dark-surface-selected mb-gutter-xs">
+            <i data-lucide="settings" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const themeSheet = document.getElementById('theme-sheet');
+      const themeVal = document.getElementById('theme-current-val');
+      document.getElementById('theme-row-btn').addEventListener('click', () => themeSheet.showModal());
+      document.querySelectorAll('[data-theme-opt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          themeVal.textContent = btn.getAttribute('data-theme-opt');
+          themeSheet.close();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
