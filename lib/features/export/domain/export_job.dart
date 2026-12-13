@@ -38,12 +38,10 @@ class ExportJob {
       '${draft.edits.width} × ${draft.edits.height} px';
 
   /// "JPG · 4000 × 3000 px · 4.8 MB".
-  String get infoLabel =>
-      '${format.label} · $dimensionsLabel · $sizeLabel';
+  String get infoLabel => '${format.label} · $dimensionsLabel · $sizeLabel';
 
   /// "JPG · 4000 × 3000 px".
-  String get formatAndSize =>
-      '${format.label} · $dimensionsLabel';
+  String get formatAndSize => '${format.label} · $dimensionsLabel';
 
   /// MOCK size label with decimal units.
   String get sizeLabel => FileSizeLabel.formatDecimal(estimatedBytes);

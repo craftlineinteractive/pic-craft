@@ -263,6 +263,17 @@ abstract final class AppStrings {
   // Editor.
   static const String editorTitle = 'Edit Image';
 
+  // Export flow.
+  static const String exportImageTitle = 'Export Image';
+
+  static const String exportBackToEditor = 'Back to editor';
+
+  static const String exportFileFormat = 'File Format';
+
+  static const String exportFileName = 'File Name';
+
+  static const String exportFormatGroup = 'File format';
+
   static const String editorExport = 'Export';
 
   static const String editorUndo = 'Undo';

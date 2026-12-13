@@ -38,7 +38,9 @@ enum ExportFormat {
   /// Format of [fileName], with JPG for an unknown extension.
   static ExportFormat fromFileName(String fileName) {
     final dot = fileName.lastIndexOf('.');
-    final extension = dot == -1 ? '' : fileName.substring(dot + 1).toLowerCase();
+    final extension = dot == -1
+        ? ''
+        : fileName.substring(dot + 1).toLowerCase();
     return switch (extension) {
       'png' => ExportFormat.png,
       'webp' => ExportFormat.webp,

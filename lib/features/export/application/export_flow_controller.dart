@@ -76,8 +76,7 @@ class ExportFlowController extends Notifier<ExportFlowState> {
   }
 
   /// Sets the format.
-  void setFormat(ExportFormat format) =>
-      state = state.copyWith(format: format);
+  void setFormat(ExportFormat format) => state = state.copyWith(format: format);
 
   /// Sets the file name, without extension.
   void setFileName(String fileName) =>
@@ -111,9 +110,7 @@ class ExportFlowController extends Notifier<ExportFlowState> {
     if (state.completedJobIds.contains(jobId)) {
       return false;
     }
-    state = state.copyWith(
-      completedJobIds: {...state.completedJobIds, jobId},
-    );
+    state = state.copyWith(completedJobIds: {...state.completedJobIds, jobId});
     return true;
   }
 

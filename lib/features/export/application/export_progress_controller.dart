@@ -66,11 +66,7 @@ class ExportProgressController extends Notifier<ExportProgressState> {
     final subscription = ref
         .watch(exportProgressSourceProvider)
         .stream()
-        .listen(
-          _onEvent,
-          onDone: _onDone,
-          onError: (Object _) => _onDone(),
-        );
+        .listen(_onEvent, onDone: _onDone, onError: (Object _) => _onDone());
     _subscription = subscription;
     ref.onDispose(() {
       _subscription?.cancel();
@@ -93,10 +89,7 @@ class ExportProgressController extends Notifier<ExportProgressState> {
     if (!state.isRunning) {
       return;
     }
-    state = state.copyWith(
-      status: ExportProgressStatus.completed,
-      fraction: 1,
-    );
+    state = state.copyWith(status: ExportProgressStatus.completed, fraction: 1);
   }
 
   /// Stops the run and marks it cancelled. Later events are ignored.
