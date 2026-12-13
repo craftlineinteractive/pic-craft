@@ -1,18 +1,12 @@
-import 'dart:ui' show ImageFilter;
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/theme/app_color_tokens.dart';
-import '../../../../app/theme/app_radius.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/ui/material_export.dart';
-import '../../../../core/widgets/app_image_fallback.dart';
 import '../../application/editor_controller.dart';
-import '../../application/editor_preview_filters.dart';
-import '../../domain/editor_edits.dart';
-import '../../domain/editor_session.dart';
 import 'canvas_info_chip.dart';
+import 'edited_image_view.dart';
 
 /// Zoomable canvas with the live preview and the size chip.
 class EditorCanvas extends ConsumerStatefulWidget {
@@ -70,7 +64,9 @@ class _EditorCanvasState extends ConsumerState<EditorCanvas> {
                   maxScale: 5,
                   clipBehavior: Clip.hardEdge,
                   child: SizedBox.expand(
-                    child: Center(child: _preview(session, edits)),
+                    child: Center(
+                      child: EditedImageView(session: session, edits: edits),
+                    ),
                   ),
                 ),
               ),
@@ -94,52 +90,6 @@ class _EditorCanvasState extends ConsumerState<EditorCanvas> {
           ],
         ),
       ),
-    );
-  }
-
-  Widget _preview(EditorSession session, EditorEdits edits) {
-    Widget image = Image.asset(
-      session.assetPath,
-      fit: BoxFit.contain,
-      errorBuilder: (context, error, stackTrace) =>
-          AppImageFallback(name: session.fileName),
-    );
-
-    final matrix = EditorPreviewFilters.colorMatrix(
-      brightness: edits.valueOf('adjust.brightness'),
-      contrast: edits.valueOf('adjust.contrast'),
-      saturation: edits.valueOf('adjust.saturation'),
-    );
-    if (matrix != null) {
-      image = ColorFiltered(
-        colorFilter: ColorFilter.matrix(matrix),
-        child: image,
-      );
-    }
-
-    final sigma = EditorPreviewFilters.blurSigma(edits.valueOf('blur.normal'));
-    if (sigma > 0) {
-      image = ImageFiltered(
-        imageFilter: ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),
-        child: image,
-      );
-    }
-
-    if (edits.quarterTurns != 0) {
-      image = RotatedBox(quarterTurns: edits.quarterTurns, child: image);
-    }
-
-    if (edits.flipHorizontal) {
-      image = Transform(
-        alignment: Alignment.center,
-        transform: Matrix4.identity()..scaleByDouble(-1.0, 1.0, 1.0, 1.0),
-        child: image,
-      );
-    }
-
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(AppRadius.base),
-      child: image,
     );
   }
 }

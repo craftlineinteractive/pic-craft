@@ -174,16 +174,6 @@ void main() {
     expect(find.textContaining('Adjust - Exposure'), findsNothing);
   });
 
-  testWidgets('Export shows the coming-soon message', (tester) async {
-    await start(tester);
-    await tester.tap(find.text(AppStrings.editorExport));
-    await tester.pump();
-    expect(
-      find.text(AppStrings.comingSoon(AppStrings.editorExport)),
-      findsOneWidget,
-    );
-  });
-
   testWidgets('back without edits leaves at once', (tester) async {
     tester.view.physicalSize = const Size(1236, 2673);
     tester.view.devicePixelRatio = 3;

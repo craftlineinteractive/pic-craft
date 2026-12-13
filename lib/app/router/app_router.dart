@@ -3,6 +3,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/ui/material_export.dart';
 import '../../features/editor/presentation/screens/editor_screen.dart';
+import '../../features/export/application/export_flow_controller.dart';
+import '../../features/export/presentation/screens/export_complete_screen.dart';
+import '../../features/export/presentation/screens/export_image_screen.dart';
+import '../../features/export/presentation/screens/image_processing_screen.dart';
 import '../../features/history/presentation/screens/history_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/premium/presentation/screens/premium_screen.dart';
@@ -59,9 +63,35 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) =>
             EditorScreen(fileName: state.extra as String?),
       ),
+      GoRoute(
+        path: AppRoutes.exportImage,
+        name: AppRoutes.exportImageName,
+        redirect: _guardExport,
+        builder: (context, state) => const ExportImageScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.exportProcessing,
+        name: AppRoutes.exportProcessingName,
+        redirect: _guardExport,
+        builder: (context, state) => const ImageProcessingScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.exportComplete,
+        name: AppRoutes.exportCompleteName,
+        redirect: _guardExport,
+        builder: (context, state) => const ExportCompleteScreen(),
+      ),
     ],
   );
 });
+
+/// Sends export routes to Home when no export draft is open.
+String? _guardExport(BuildContext context, GoRouterState state) {
+  final container = ProviderScope.containerOf(context);
+  return container.read(exportFlowControllerProvider).hasDraft
+      ? null
+      : AppRoutes.home;
+}
 
 /// Navigates to the Premium screen.
 void goToPremium(BuildContext context) =>

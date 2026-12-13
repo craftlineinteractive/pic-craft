@@ -7,6 +7,7 @@ import 'package:piccraft/core/constants/app_strings.dart';
 import 'package:piccraft/core/ui/material_export.dart';
 import 'package:piccraft/core/widgets/app_pill_chip.dart';
 import 'package:piccraft/features/editor/presentation/screens/editor_screen.dart';
+import 'package:piccraft/features/export/presentation/screens/export_image_screen.dart';
 import 'package:piccraft/features/editor/presentation/widgets/tool_button.dart';
 import 'package:piccraft/features/home/presentation/screens/home_screen.dart';
 
@@ -129,7 +130,7 @@ void main() {
     expect(find.text('2000 \u00D7 1500 \u00B7 JPG'), findsOneWidget);
   });
 
-  testWidgets('discard dialog then Export hint', (tester) async {
+  testWidgets('discard dialog then Export screen then discard', (tester) async {
     await openEditorFromHome(tester);
     await tester.drag(find.byType(Slider), const Offset(60, 0));
     await tester.pumpAndSettle();
@@ -142,12 +143,12 @@ void main() {
     expect(find.byType(EditorScreen), findsOneWidget);
 
     await tester.tap(find.text(AppStrings.editorExport));
-    await tester.pump(const Duration(milliseconds: 400));
-    expect(
-      find.text(AppStrings.comingSoon(AppStrings.editorExport)),
-      findsOneWidget,
-    );
-    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    expect(find.byType(ExportImageScreen), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(EditorScreen), findsOneWidget);
 
     await tester.tap(find.byIcon(AppIcons.arrowLeft));
     await tester.pumpAndSettle();

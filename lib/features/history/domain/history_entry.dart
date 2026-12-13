@@ -31,7 +31,10 @@ enum HistoryAction {
   converted,
 
   /// Edited image.
-  edited;
+  edited,
+
+  /// Image exported without other changes.
+  exported;
 
   /// Label such as "Compressed".
   String get label => switch (this) {
@@ -39,6 +42,7 @@ enum HistoryAction {
     HistoryAction.resized => 'Resized',
     HistoryAction.converted => 'Converted',
     HistoryAction.edited => 'Edited',
+    HistoryAction.exported => 'Exported',
   };
 }
 

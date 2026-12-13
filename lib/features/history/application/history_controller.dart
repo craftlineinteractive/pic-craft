@@ -96,6 +96,11 @@ class HistoryController extends Notifier<HistoryState> {
   /// Sets the sort order.
   void setSort(HistorySort sort) => state = state.copyWith(sort: sort);
 
+  /// Adds [entry] at the top of the list. The list keeps the active sort.
+  void addEntry(HistoryEntry entry) {
+    state = state.copyWith(entries: [entry, ...state.entries]);
+  }
+
   /// Removes one entry.
   void deleteEntry(String id) => state = state.copyWith(
     entries: state.entries.where((entry) => entry.id != id).toList(),

@@ -29,4 +29,22 @@ abstract final class AppRoutes {
 
   /// Editor route name.
   static const String editorName = 'editor';
+
+  /// Export Image path.
+  static const String exportImage = '/export';
+
+  /// Export Image route name.
+  static const String exportImageName = 'exportImage';
+
+  /// Image Processing path.
+  static const String exportProcessing = '/export/processing';
+
+  /// Image Processing route name.
+  static const String exportProcessingName = 'exportProcessing';
+
+  /// Export Complete path.
+  static const String exportComplete = '/export/complete';
+
+  /// Export Complete route name.
+  static const String exportCompleteName = 'exportComplete';
 }

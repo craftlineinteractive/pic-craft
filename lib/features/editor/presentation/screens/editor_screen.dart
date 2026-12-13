@@ -5,8 +5,9 @@ import '../../../../app/router/routes.dart';
 import '../../../../app/theme/app_color_tokens.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/ui/material_export.dart';
-import '../../../../core/utils/coming_soon.dart';
 import '../../../../core/widgets/app_confirm_dialog.dart';
+import '../../../export/application/export_flow_controller.dart';
+import '../../../export/domain/export_draft.dart';
 import '../../application/editor_controller.dart';
 import '../widgets/editor_canvas.dart';
 import '../widgets/editor_dock.dart';
@@ -58,6 +59,20 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
     });
   }
 
+  void _openExport() {
+    final state = ref.read(editorControllerProvider(widget.fileName));
+    ref
+        .read(exportFlowControllerProvider.notifier)
+        .begin(
+          ExportDraft(
+            session: state.session,
+            edits: state.edits,
+            hasChanges: state.hasChanges,
+          ),
+        );
+    context.pushNamed(AppRoutes.exportImageName);
+  }
+
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
@@ -84,7 +99,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
               onBack: _handleBack,
               onUndo: notifier.undo,
               onRedo: notifier.redo,
-              onExport: () => showComingSoon(context, AppStrings.editorExport),
+              onExport: _openExport,
             ),
             Expanded(child: EditorCanvas(fileName: widget.fileName)),
             EditorDock(fileName: widget.fileName),
