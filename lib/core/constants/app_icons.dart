@@ -157,4 +157,53 @@ abstract final class AppIcons {
 
   /// Cancel anytime badge.
   static const IconData checkCircle = LucideIcons.checkCircle2;
+
+  // Editor.
+  /// Crop tool.
+  static const IconData crop = LucideIcons.crop;
+
+  /// Resize tool.
+  static const IconData maximize2 = LucideIcons.maximize2;
+
+  /// Adjust tool.
+  static const IconData adjust = LucideIcons.slidersHorizontal;
+
+  /// Filters tool.
+  static const IconData filters = LucideIcons.sparkles;
+
+  /// Blur tool.
+  static const IconData blur = LucideIcons.droplet;
+
+  /// Text tool.
+  static const IconData text = LucideIcons.type;
+
+  /// Watermark tool.
+  static const IconData watermark = LucideIcons.stamp;
+
+  /// Background tool.
+  static const IconData background = LucideIcons.layers;
+
+  /// Draw tool.
+  static const IconData draw = LucideIcons.pencil;
+
+  /// More tool.
+  static const IconData more = LucideIcons.ellipsis;
+
+  /// Undo action.
+  static const IconData undo = LucideIcons.undo2;
+
+  /// Redo action.
+  static const IconData redo = LucideIcons.redo2;
+
+  /// Reset action.
+  static const IconData reset = LucideIcons.rotateCcw;
+
+  /// Locked aspect ratio.
+  static const IconData link = LucideIcons.link2;
+
+  /// Unlocked aspect ratio.
+  static const IconData linkOff = LucideIcons.link2Off;
+
+  /// Fit to screen.
+  static const IconData fitToScreen = LucideIcons.maximize;
 }
