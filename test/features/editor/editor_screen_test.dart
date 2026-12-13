@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:piccraft/app/theme/app_theme.dart';
+import 'package:piccraft/core/constants/app_icons.dart';
 import 'package:piccraft/core/constants/app_strings.dart';
 import 'package:piccraft/core/ui/material_export.dart';
 import 'package:piccraft/core/widgets/app_pill_chip.dart';
@@ -140,6 +141,29 @@ void main() {
     expect(find.text('4000 \u00D7 3000 \u00B7 JPG'), findsOneWidget);
     expect(find.text(AppStrings.editorFit), findsOneWidget);
     expect(find.bySemanticsLabel('mountain_landscape.jpg editing canvas'), findsOneWidget);
+  });
+
+  testWidgets('a pinch zooms the canvas and Fit resets it', (tester) async {
+    await _start(tester);
+    final viewer = find.byType(InteractiveViewer);
+    final controller =
+        tester.widget<InteractiveViewer>(viewer).transformationController!;
+    expect(controller.value.getMaxScaleOnAxis(), 1);
+
+    final center = tester.getCenter(viewer);
+    final first = await tester.startGesture(center - const Offset(20, 0));
+    final second = await tester.startGesture(center + const Offset(20, 0));
+    await first.moveBy(const Offset(-80, 0));
+    await second.moveBy(const Offset(80, 0));
+    await tester.pump();
+    await first.up();
+    await second.up();
+    await tester.pumpAndSettle();
+    expect(controller.value.getMaxScaleOnAxis(), greaterThan(1));
+
+    await tester.tap(find.byIcon(AppIcons.fitToScreen));
+    await tester.pumpAndSettle();
+    expect(controller.value.getMaxScaleOnAxis(), 1);
   });
 
   testWidgets('undo and redo start dimmed and quiet', (tester) async {

@@ -15,7 +15,7 @@ Single source of truth for the PicCraft UI build. Every later prompt (A2, A3, B1
 | Target platform | Android-first (assumed: the Premium screen uses Google Play Billing and copy names Google Play). iOS is built but its billing is undecided - see Section 9 |
 | Design source | 8 Google Stitch screens exported as Tailwind HTML into `pic craft mockup/`, each in light and dark mode |
 | Strategy | UI first: build every screen with static mock data (B-series), then add logic (C-series). No logic inside widgets during the UI phase |
-| Current state | B1 complete: theme, router, shared widgets, fonts and mock photos are in place, and the Home, History, Settings and Premium screens are built with in-memory mock data. The editor flow is next |
+| Current state | B1 and B2 complete: theme, router, shared widgets, fonts and mock photos are in place; Home, History, Settings and Premium are built with in-memory mock data; the Universal Editor has a working toolbar, panels, live preview, undo/redo and a discard dialog. The export screens are next |
 
 ### How to read this document
 
@@ -389,6 +389,8 @@ Real logic needed later (C-series): open the system picker, open the camera, rea
 
 File: `universal_editor/universal_editor_light_mode/code.html`. Route `/editor`. Bottom nav: no.
 
+Status: **Implemented** in B2 (UI + live preview). See 5.10 for deviations.
+
 Purpose: the working surface - show the photo, pick a tool, set its value, undo or redo, export.
 
 Regions (top to bottom):
@@ -723,14 +725,39 @@ Everything below is built and visible in the app. Each line says whether it is a
 | 8 | History | "No matching images" state for a search or filter with no result | Addition | The mockup shows a blank list |
 | 9 | History | Sort applies immediately and the active order shows a check mark | Addition | The mockup rows did nothing |
 | 10 | History | Three extra mock rows (`forest_trail.jpg`, `city_rooftop.png`, `ceramic_detail.jpg`) | Addition | Needed to check scrolling and the bottom inset |
-| 11 | Settings | Switches render as 20 px checkbox squares with an accent fill, as in the mockup | Deviation | The prompt asked for `SwitchThemeData`; the theme is still set from tokens, but the row draws the mockup's checkbox |
+| 11 | Settings | ~~Switches render as 20 px checkbox squares~~ - replaced in B2.0 by real Material switches styled from tokens | Deviation | The prompt asked for `SwitchThemeData`; kept in B1 only to match the mockup's default form controls. See 5.10 row 19 |
 | 12 | Settings | Save Location is informational: no chevron, not tappable | Deviation | Decision D7 |
 | 13 | Settings | Quality, format and language sheets | Addition | No picker is designed; see Section 9 |
 | 14 | Premium | Plan cards show `Google Play` and a caption instead of a price | Deviation | Prices come from Play Billing later |
 | 15 | Premium | `Restore Purchases` appears in the top bar and in the links row, as designed | Match | Kept for fidelity; see Section 9 row 8 |
 | 16 | All | Mock photos are generated placeholders | Deviation | The Stitch `lh3.googleusercontent.com` URLs require a Google sign-in and cannot be downloaded |
-| 17 | All | Editor route shows a placeholder screen | Addition | Temporary target for navigation; replaced by the editor prompt |
+| 17 | All | ~~Editor route shows a placeholder screen~~ - replaced in B2 by the real editor | Addition | Temporary target for navigation in B1 only |
 | 18 | All | App version is the constant `1.0.0` | Deviation | Real version lookup comes later |
+
+### 5.10 Implemented deviations and additions (B2 - Universal Editor)
+
+| # | Screen | Item | Type | Reason |
+| --- | --- | --- | --- | --- |
+| 1 | Editor | Live preview covers only Brightness, Contrast, Saturation, Blur > Normal, Rotate and Flip | Match | Same six effects as the mockup script (decision E1) |
+| 2 | Editor | Blur > Background gets no preview | Deviation | Blurring the whole image is wrong for a background blur (E4) |
+| 3 | Editor | Every slider keeps its value across tool switches and shows the stored value | Deviation | The mockup resets the display to 0 and leaves the old CSS filter in place |
+| 4 | Editor | Undo and redo are real, with a 50-step snapshot stack | Deviation | The mockup only flips the undo flag and never wires redo (E2) |
+| 5 | Editor | Fit resets zoom and pan only, not rotate or flip | Deviation | The mockup resets rotate and flip, which loses work (E3) |
+| 6 | Editor | Rotate uses `RotatedBox`, so a rotated photo still fits the canvas | Improvement | The mockup's CSS rotate can overflow the frame |
+| 7 | Editor | Pinch zoom and pan, 1x to 5x | Addition | Not designed; the mockup has no zoom |
+| 8 | Editor | "Discard changes?" dialog when back is pressed after an edit | Addition | No unsaved-changes prompt exists in the mockup (E7) |
+| 9 | Editor | Resize > Percentage writes width and height from the source size | Addition | The mockup lists the pill but does nothing |
+| 10 | Editor | Resize fields are digits-only, commit on Done or focus loss, and keep the ratio while the lock is on | Addition | The mockup's number fields change nothing |
+| 11 | Editor | Selection-only sub-tools show a one-time coming-soon message | Addition | The mockup's pills select and do nothing silently |
+| 12 | Editor | The size chip hides when the keyboard leaves the canvas under 140 px | Addition | Keeps the photo visible at 360x640 with the keyboard open |
+| 13 | Editor | Canvas background is `surfaceSecondary` in light and `surface` in dark | Match | Same as the mockup |
+| 14 | Editor | Dock respects the system navigation bar through `SafeArea` | Addition | Edge-to-edge would clip the tool labels |
+| 15 | Editor | Image metadata is a constant 4000 x 3000 with the format taken from the file name | Deviation | Decision E9; real metadata arrives with the picker |
+| 16 | Editor | Export shows the coming-soon message | Addition | The export flow is B3 (E8) |
+| 17 | Editor | Slider track 6 dp, active accent, inactive `surfaceSelected`, accent thumb | Interpretation | Closest token match to the native range input (E10) |
+| 18 | Editor | The app is locked to portrait | Addition | Decision E6 |
+| 19 | Settings | Switches are real Material switches, off track outlined with `textSecondary` | Deviation | Replaces the B1 checkbox look (E5) |
+| 20 | Editor | The resize lock is 32 px visual inside a 48 px tap area; the slider reset is 48 x 32 | Addition | 48 dp tap-target rule |
 
 ---
 
@@ -1003,12 +1030,9 @@ Rules: UI prompts must not put logic in widgets. No feature imports another feat
 | --- | --- | --- | --- |
 | A1 | Mockup analysis + README (done) | - | This document |
 | B1 | Foundation + Home, History, Settings, Premium (done; absorbs A2 to A5) | A1 | Theme, router, shared widgets, fonts, mock photos, four screens, tests |
-| B2 | Editor UI shell: top bar, canvas, dock, primary toolbar | B1 | Editor screen with 10 tools and the dock switching panels |
-| B3 | Editor contextual panels and secondary toolbars for all 10 tools | B2 | All sub-toolbars and the slider/resize panels |
-| B4 | Export Image UI | B2 | Export screen with format tabs and name field |
-| B5 | Image Processing UI | B4 | Processing screen with progress states |
-| B6 | Export Complete UI | B5 | Success screen with three actions |
-| B7 | Cross-screen UI QA: dark mode, small screens, spacing, accessibility | B1-B6 | Fixed defects, one QA report, no new screens |
+| B2 | Universal Editor UI (done; absorbs the old B2 and B3) | B1 | Top bar, canvas with preview, dock, 10 tools, all panels, undo/redo, discard dialog |
+| B3 | Export Image, Image Processing and Export Complete UI | B2 | Three export screens: format and name, progress, success |
+| B4 | Cross-screen UI QA: dark mode, small screens, spacing, accessibility | B1-B3 | Fixed defects, one QA report, no new screens |
 | C1 | Image pick and camera + permissions | B10 | Picker service, permission flows |
 | C2 | Settings persistence | C1 | Store, read and apply all settings |
 | C3 | History storage | C1 | Local history list, groups, search, sort, delete, clear |
