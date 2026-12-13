@@ -4,6 +4,7 @@ import '../../../../app/theme/app_color_tokens.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_strings.dart';
+import '../../../../core/utils/coming_soon.dart';
 import '../../../../core/ui/material_export.dart';
 import '../../application/editor_controller.dart';
 import '../../domain/editor_sub_tool.dart';
@@ -73,7 +74,12 @@ class AdjustmentSliderPanel extends ConsumerWidget {
             value: value.clamp(subTool.min, subTool.max),
             min: subTool.min,
             max: subTool.max,
-            onChangeStart: (_) => notifier.beginSliderChange(),
+            onChangeStart: (_) {
+              final hint = notifier.beginSliderChange();
+              if (hint != null) {
+                showComingSoon(context, hint);
+              }
+            },
             onChanged: (next) => notifier.updateSlider(subTool.id, next),
             onChangeEnd: (_) {
               if (isPercent) {
