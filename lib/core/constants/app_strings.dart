@@ -274,6 +274,17 @@ abstract final class AppStrings {
 
   static const String exportFormatGroup = 'File format';
 
+  static const String processingTitle = 'Processing your image';
+
+  static const String processingSubtitle =
+      'Please wait while we prepare your image.';
+
+  static const String processingCancel = 'Cancel Processing';
+
+  static const String processingExporting = 'Exporting';
+
+  static const String progressLabel = 'Export progress';
+
   static const String editorExport = 'Export';
 
   static const String editorUndo = 'Undo';

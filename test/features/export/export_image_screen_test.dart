@@ -7,7 +7,11 @@ import 'package:piccraft/core/widgets/app_button.dart';
 import 'package:piccraft/features/editor/domain/editor_edits.dart';
 import 'package:piccraft/features/editor/domain/editor_session.dart';
 import 'package:piccraft/features/editor/presentation/screens/editor_screen.dart';
+import 'dart:async';
+
 import 'package:piccraft/features/export/application/export_flow_controller.dart';
+import 'package:piccraft/features/export/application/export_progress_source.dart';
+import 'package:piccraft/features/export/application/export_providers.dart';
 import 'package:piccraft/features/export/domain/export_draft.dart';
 import 'package:piccraft/features/export/domain/export_format.dart';
 import 'package:piccraft/features/export/presentation/screens/export_image_screen.dart';
@@ -15,6 +19,15 @@ import 'package:piccraft/features/export/presentation/screens/image_processing_s
 import 'package:piccraft/features/settings/application/settings_controller.dart';
 import 'package:piccraft/features/settings/domain/settings_values.dart'
     as settings;
+
+/// A progress source that never sends events, so the processing screen stays.
+class _StalledSource implements ExportProgressSource {
+  final StreamController<ExportProgress> _controller =
+      StreamController<ExportProgress>();
+
+  @override
+  Stream<ExportProgress> stream() => _controller.stream;
+}
 
 ExportDraft _draft({String source = 'mountain_landscape.jpg'}) {
   final session = EditorSession.fromFileName(source);
@@ -34,7 +47,9 @@ Future<ProviderContainer> start(
   tester.view.physicalSize = const Size(1236, 2673);
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
-  final container = ProviderContainer();
+  final container = ProviderContainer(
+    overrides: [exportProgressSourceProvider.overrideWithValue(_StalledSource())],
+  );
   addTearDown(container.dispose);
   if (setting != null) {
     container
