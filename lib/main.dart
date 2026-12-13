@@ -8,6 +8,7 @@ import 'core/ui/material_export.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   LucideIcons.forceCompileTimeTreeShaking();
   runApp(const ProviderScope(child: PicCraftApp()));
 }

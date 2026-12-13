@@ -92,6 +92,9 @@ ThemeData _build(AppColorTokens t, Brightness brightness) {
       titleTextStyle: AppTypography.titleMd.copyWith(color: t.onSurface),
       contentTextStyle: AppTypography.bodyMd.copyWith(color: t.textSecondary),
     ),
+    // The off track keeps a light fill, but its 1.5 dp outline uses the
+    // secondary text color so the off state stays far from the surface
+    // (7.4:1 in light, 4.6:1 in dark). The on track uses the accent (5.0:1).
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStateProperty.resolveWith(
         (states) =>
@@ -104,9 +107,9 @@ ThemeData _build(AppColorTokens t, Brightness brightness) {
       ),
       trackOutlineColor: WidgetStateProperty.resolveWith(
         (states) =>
-            states.contains(WidgetState.selected) ? t.accent : t.outlineStrong,
+            states.contains(WidgetState.selected) ? t.accent : t.textSecondary,
       ),
-      trackOutlineWidth: const WidgetStatePropertyAll(1),
+      trackOutlineWidth: const WidgetStatePropertyAll(1.5),
     ),
     dividerTheme: DividerThemeData(color: t.outline, thickness: 1, space: 1),
     splashColor: t.surfaceSelected,

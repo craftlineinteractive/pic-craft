@@ -117,7 +117,7 @@ class AppSettingsRow extends StatelessWidget {
   }
 }
 
-/// Row with a checkbox-style switch.
+/// Row with a Material switch.
 class AppSwitchRow extends StatelessWidget {
   /// Creates a switch row.
   const AppSwitchRow({
@@ -190,44 +190,16 @@ class AppSwitchRow extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSpacing.gutterSm),
                 ExcludeSemantics(
-                  child: _CheckBoxVisual(
+                  child: Switch(
                     value: value,
-                    onTap: () => onChanged(!value),
+                    onChanged: onChanged,
+                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                 ),
               ],
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _CheckBoxVisual extends StatelessWidget {
-  const _CheckBoxVisual({required this.value, required this.onTap});
-
-  final bool value;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = context.tokens;
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 20,
-        height: 20,
-        decoration: BoxDecoration(
-          color: value ? tokens.accent : tokens.surface,
-          borderRadius: BorderRadius.circular(AppRadius.xs),
-          border: Border.all(
-            color: value ? tokens.accent : tokens.outlineStrong,
-          ),
-        ),
-        child: value
-            ? Icon(AppIcons.check, size: 14, color: tokens.onAccent)
-            : null,
       ),
     );
   }
