@@ -22,12 +22,7 @@ abstract final class EditorToolConfig {
         hasPreview: true,
         isAction: true,
       ),
-      SubTool(
-        id: 'crop.flip',
-        label: 'Flip',
-        hasPreview: true,
-        isAction: true,
-      ),
+      SubTool(id: 'crop.flip', label: 'Flip', hasPreview: true, isAction: true),
     ],
     EditorTool.resize: [
       SubTool(id: 'resize.custom', label: 'Custom', panel: SubToolPanel.resize),

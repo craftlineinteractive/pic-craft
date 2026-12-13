@@ -1,4 +1,5 @@
 import '../../app/theme/app_color_tokens.dart';
+import '../../app/theme/app_sizes.dart';
 import '../../app/theme/app_radius.dart';
 import '../../app/theme/app_spacing.dart';
 import '../../app/theme/app_typography.dart';
@@ -58,7 +59,7 @@ class AppSettingsRow extends StatelessWidget {
         child: Row(
           children: [
             if (icon != null) ...[
-              Icon(icon, size: 20, color: tokens.onSurface),
+              Icon(icon, size: AppSizes.icon20, color: tokens.onSurface),
               const SizedBox(width: AppSpacing.gutterSm),
             ],
             Expanded(
@@ -94,7 +95,7 @@ class AppSettingsRow extends StatelessWidget {
               const SizedBox(width: 6),
               Icon(
                 AppIcons.chevronRight,
-                size: 16,
+                size: AppSizes.icon16,
                 color: tokens.textSecondary,
               ),
             ],
@@ -162,7 +163,7 @@ class AppSwitchRow extends StatelessWidget {
             child: Row(
               children: [
                 if (icon != null) ...[
-                  Icon(icon, size: 20, color: tokens.onSurface),
+                  Icon(icon, size: AppSizes.icon20, color: tokens.onSurface),
                   const SizedBox(width: AppSpacing.gutterSm),
                 ],
                 Expanded(

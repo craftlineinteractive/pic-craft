@@ -1,4 +1,5 @@
 import '../../app/theme/app_color_tokens.dart';
+import '../../app/theme/app_sizes.dart';
 import '../../app/theme/app_radius.dart';
 import '../../app/theme/app_spacing.dart';
 import '../../app/theme/app_typography.dart';
@@ -63,7 +64,7 @@ class _AppBottomSheetBody extends StatelessWidget {
         children: [
           Center(
             child: Container(
-              width: 40,
+              width: AppSizes.control40,
               height: 2,
               decoration: BoxDecoration(
                 color: tokens.outlineStrong,
@@ -88,7 +89,7 @@ class _AppBottomSheetBody extends StatelessWidget {
                 AppIconButton(
                   icon: AppIcons.close,
                   semanticLabel: 'Close',
-                  visualSize: 36,
+                  visualSize: AppSizes.control36,
                   onPressed: () => Navigator.of(context).pop(),
                 ),
             ],

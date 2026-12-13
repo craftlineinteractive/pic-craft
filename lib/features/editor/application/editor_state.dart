@@ -3,6 +3,7 @@ import '../domain/editor_edits.dart';
 import '../domain/editor_session.dart';
 import '../domain/editor_sub_tool.dart';
 import '../domain/editor_tool.dart';
+import 'resize_math.dart';
 
 /// State of one editing session.
 @immutable
@@ -58,6 +59,24 @@ class EditorState {
 
   /// Panel opened by the active sub-tool.
   SubToolPanel get activePanel => activeSubTool.panel;
+
+  /// Source width after rotation.
+  int get orientedOriginalWidth => ResizeMath.orientedWidth(
+    session.originalWidth,
+    session.originalHeight,
+    edits.quarterTurns,
+  );
+
+  /// Source height after rotation.
+  int get orientedOriginalHeight => ResizeMath.orientedHeight(
+    session.originalWidth,
+    session.originalHeight,
+    edits.quarterTurns,
+  );
+
+  /// Percentage of the oriented source width, derived and never stored.
+  double get percentage =>
+      ResizeMath.percentForWidth(edits.width, orientedOriginalWidth);
 
   /// Returns a copy with the given fields replaced.
   EditorState copyWith({

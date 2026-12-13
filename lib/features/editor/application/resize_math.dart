@@ -9,45 +9,79 @@ abstract final class ResizeMath {
   /// Clamps [value] to [minSide]..[maxSide].
   static int clampSide(int value) => value.clamp(minSide, maxSide);
 
-  /// The height that keeps the source ratio for [width].
+  /// Source width after [quarterTurns] turns: odd turns swap the sides.
+  static int orientedWidth(
+    int originalWidth,
+    int originalHeight,
+    int quarterTurns,
+  ) => quarterTurns.isOdd ? originalHeight : originalWidth;
+
+  /// Source height after [quarterTurns] turns: odd turns swap the sides.
+  static int orientedHeight(
+    int originalWidth,
+    int originalHeight,
+    int quarterTurns,
+  ) => quarterTurns.isOdd ? originalWidth : originalHeight;
+
+  /// The height that keeps the oriented source ratio for [width].
   static int heightForWidth({
     required int width,
     required int originalWidth,
     required int originalHeight,
+    int quarterTurns = 0,
   }) {
-    if (originalWidth <= 0) {
-      return clampSide(originalHeight);
+    final sourceWidth = orientedWidth(
+      originalWidth,
+      originalHeight,
+      quarterTurns,
+    );
+    final sourceHeight = orientedHeight(
+      originalWidth,
+      originalHeight,
+      quarterTurns,
+    );
+    if (sourceWidth <= 0) {
+      return clampSide(sourceHeight);
     }
-    final ratio = originalWidth / originalHeight;
-    return clampSide((width / ratio).round());
+    return clampSide((width * sourceHeight / sourceWidth).round());
   }
 
-  /// The width that keeps the source ratio for [height].
+  /// The width that keeps the oriented source ratio for [height].
   static int widthForHeight({
     required int height,
     required int originalWidth,
     required int originalHeight,
+    int quarterTurns = 0,
   }) {
-    if (originalHeight <= 0) {
-      return clampSide(originalWidth);
+    final sourceWidth = orientedWidth(
+      originalWidth,
+      originalHeight,
+      quarterTurns,
+    );
+    final sourceHeight = orientedHeight(
+      originalWidth,
+      originalHeight,
+      quarterTurns,
+    );
+    if (sourceHeight <= 0) {
+      return clampSide(sourceWidth);
     }
-    final ratio = originalWidth / originalHeight;
-    return clampSide((height * ratio).round());
+    return clampSide((height * sourceWidth / sourceHeight).round());
   }
 
-  /// Width for [percent] of [originalWidth].
-  static int widthForPercent(int originalWidth, double percent) =>
-      clampSide((originalWidth * percent / 100).round());
+  /// Width for [percent] of the oriented source width.
+  static int widthForPercent(int orientedSourceWidth, double percent) =>
+      clampSide((orientedSourceWidth * percent / 100).round());
 
-  /// Height for [percent] of [originalHeight].
-  static int heightForPercent(int originalHeight, double percent) =>
-      clampSide((originalHeight * percent / 100).round());
+  /// Height for [percent] of the oriented source height.
+  static int heightForPercent(int orientedSourceHeight, double percent) =>
+      clampSide((orientedSourceHeight * percent / 100).round());
 
-  /// Percentage of [originalWidth] that [width] represents.
-  static double percentForWidth(int width, int originalWidth) {
-    if (originalWidth <= 0) {
+  /// Percentage of [orientedSourceWidth] that [width] represents, rounded.
+  static double percentForWidth(int width, int orientedSourceWidth) {
+    if (orientedSourceWidth <= 0) {
       return 100;
     }
-    return (width / originalWidth * 100).roundToDouble();
+    return (width / orientedSourceWidth * 100).roundToDouble();
   }
 }

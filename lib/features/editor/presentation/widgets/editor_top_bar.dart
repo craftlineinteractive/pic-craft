@@ -1,4 +1,5 @@
 import '../../../../app/theme/app_color_tokens.dart';
+import '../../../../app/theme/app_sizes.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/ui/material_export.dart';
@@ -98,22 +99,22 @@ class _HistoryButton extends StatelessWidget {
       child: Opacity(
         opacity: enabled ? 1 : 0.35,
         child: SizedBox(
-          width: 48,
-          height: 48,
+          width: AppSizes.control48,
+          height: AppSizes.control48,
           child: InkResponse(
             onTap: enabled ? onPressed : null,
             radius: 20,
             child: Center(
               child: SizedBox(
-                width: 36,
-                height: 36,
+                width: AppSizes.control36,
+                height: AppSizes.control36,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(
                     icon,
-                    size: 16,
+                    size: AppSizes.icon16,
                     color: tokens.onBackground,
                   ),
                 ),

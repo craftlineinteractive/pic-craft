@@ -1,4 +1,5 @@
 import '../../../../app/theme/app_color_tokens.dart';
+import '../../../../app/theme/app_sizes.dart';
 import '../../../../app/theme/app_radius.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/app_icons.dart';
@@ -62,7 +63,7 @@ class CanvasInfoChip extends StatelessWidget {
                     children: [
                       Icon(
                         AppIcons.fitToScreen,
-                        size: 12,
+                        size: AppSizes.icon12,
                         color: context.tokens.onSurface,
                       ),
                       const SizedBox(width: 4),

@@ -1,4 +1,5 @@
 import '../../../../app/theme/app_color_tokens.dart';
+import '../../../../app/theme/app_sizes.dart';
 import '../../../../app/theme/app_radius.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_typography.dart';
@@ -54,7 +55,7 @@ class ToolButton extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(tool.icon, size: 20, color: foreground),
+                Icon(tool.icon, size: AppSizes.icon20, color: foreground),
                 const SizedBox(height: AppSpacing.gutterXs),
                 Text(
                   tool.label,

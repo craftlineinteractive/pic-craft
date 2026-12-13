@@ -1,4 +1,5 @@
 import '../../app/theme/app_color_tokens.dart';
+import '../../app/theme/app_sizes.dart';
 import '../../app/theme/app_radius.dart';
 import '../../app/theme/app_spacing.dart';
 import '../../app/theme/app_typography.dart';
@@ -41,11 +42,11 @@ class AppSheetActionRow extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(AppRadius.md),
       child: SizedBox(
-        height: 44,
+        height: AppSizes.control44,
         child: Row(
           children: [
             if (icon != null) ...[
-              Icon(icon, size: 16, color: color),
+              Icon(icon, size: AppSizes.icon16, color: color),
               const SizedBox(width: AppSpacing.gutterSm),
             ],
             Expanded(
@@ -56,7 +57,8 @@ class AppSheetActionRow extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
-            if (isSelected) Icon(AppIcons.check, size: 16, color: color),
+            if (isSelected)
+              Icon(AppIcons.check, size: AppSizes.icon16, color: color),
           ],
         ),
       ),

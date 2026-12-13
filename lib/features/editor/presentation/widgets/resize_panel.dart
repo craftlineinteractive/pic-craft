@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/theme/app_color_tokens.dart';
+import '../../../../app/theme/app_sizes.dart';
 import '../../../../app/theme/app_radius.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_typography.dart';
@@ -115,7 +116,10 @@ class _ResizePanelState extends ConsumerState<ResizePanel> {
           ),
         ),
         const SizedBox(width: AppSpacing.gutterXs),
-        _LockButton(locked: edits.aspectLocked, onPressed: notifier.toggleAspectLock),
+        _LockButton(
+          locked: edits.aspectLocked,
+          onPressed: notifier.toggleAspectLock,
+        ),
         const SizedBox(width: AppSpacing.gutterXs),
         Expanded(
           child: _SizeField(
@@ -156,7 +160,7 @@ class _SizeField extends StatelessWidget {
         const SizedBox(width: 6),
         Expanded(
           child: SizedBox(
-            height: 32,
+            height: AppSizes.control32,
             child: TextField(
               controller: controller,
               focusNode: focusNode,
@@ -211,12 +215,12 @@ class _LockButton extends StatelessWidget {
           onTap: onPressed,
           radius: 24,
           child: SizedBox(
-            width: 48,
-            height: 48,
+            width: AppSizes.control48,
+            height: AppSizes.control48,
             child: Center(
               child: Container(
-                width: 32,
-                height: 32,
+                width: AppSizes.control32,
+                height: AppSizes.control32,
                 decoration: BoxDecoration(
                   color: tokens.surfaceSelected,
                   borderRadius: BorderRadius.circular(AppRadius.base),
@@ -224,7 +228,7 @@ class _LockButton extends StatelessWidget {
                 ),
                 child: Icon(
                   locked ? AppIcons.link : AppIcons.linkOff,
-                  size: 14,
+                  size: AppSizes.icon14,
                   color: tokens.onSurface,
                 ),
               ),

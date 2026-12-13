@@ -1,4 +1,5 @@
 import '../../app/theme/app_color_tokens.dart';
+import '../../app/theme/app_sizes.dart';
 import '../../app/theme/app_radius.dart';
 import '../../app/theme/app_spacing.dart';
 import '../../app/theme/app_typography.dart';
@@ -69,11 +70,11 @@ class AppButton extends StatelessWidget {
   final bool expand;
 
   double get _height => switch (size) {
-    AppButtonSize.h36 => 36,
-    AppButtonSize.h40 => 40,
-    AppButtonSize.h44 => 44,
-    AppButtonSize.h48 => 48,
-    AppButtonSize.pill28 => 28,
+    AppButtonSize.h36 => AppSizes.control36,
+    AppButtonSize.h40 => AppSizes.control40,
+    AppButtonSize.h44 => AppSizes.control44,
+    AppButtonSize.h48 => AppSizes.control48,
+    AppButtonSize.pill28 => AppSizes.control28,
   };
 
   double get _radius =>

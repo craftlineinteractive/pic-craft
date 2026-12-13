@@ -17,9 +17,7 @@ class EditorSession {
   /// first mock entry.
   factory EditorSession.fromFileName(String? fileName) {
     final entries = historyMockEntries();
-    final match = entries.where(
-      (entry) => entry.fileName == fileName,
-    );
+    final match = entries.where((entry) => entry.fileName == fileName);
     final entry = match.isEmpty ? entries.first : match.first;
     return EditorSession(
       fileName: entry.fileName,

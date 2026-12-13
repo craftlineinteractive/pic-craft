@@ -18,9 +18,10 @@ class EditorEdits {
 
   /// The snapshot an editing session starts from.
   factory EditorEdits.initial({required EditorSession session}) {
+    // The percentage slider is derived from the width, so it stores nothing.
     final values = <String, double>{
       for (final subTool in EditorToolConfig.sliderSubTools)
-        subTool.id: subTool.defaultValue,
+        if (subTool.id != 'resize.percentage') subTool.id: subTool.defaultValue,
     };
     return EditorEdits(
       values: Map.unmodifiable(values),

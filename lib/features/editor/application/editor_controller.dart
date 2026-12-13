@@ -74,7 +74,9 @@ class EditorController extends Notifier<EditorState> {
   String? beginSliderChange() {
     _dragOrigin = state.edits;
     final subTool = state.activeSubTool;
-    if (subTool.hasPreview || subTool.panel != SubToolPanel.slider) {
+    if (subTool.id == 'resize.percentage' ||
+        subTool.hasPreview ||
+        subTool.panel != SubToolPanel.slider) {
       return null;
     }
     return _announce(state.activeTool, subTool);
@@ -88,6 +90,10 @@ class EditorController extends Notifier<EditorState> {
     }
     _dragOrigin ??= state.edits;
     final clamped = value.clamp(subTool.min, subTool.max).toDouble();
+    if (id == 'resize.percentage') {
+      updateResizePercent(clamped);
+      return;
+    }
     state = state.copyWith(edits: state.edits.withValue(id, clamped));
   }
 
@@ -108,6 +114,14 @@ class EditorController extends Notifier<EditorState> {
   void resetActiveSubTool() {
     final subTool = state.activeSubTool;
     if (subTool.panel != SubToolPanel.slider) {
+      return;
+    }
+    if (subTool.id == 'resize.percentage') {
+      if (state.percentage == subTool.defaultValue) {
+        return;
+      }
+      updateResizePercent(subTool.defaultValue);
+      commitResizePercent();
       return;
     }
     final current = state.edits.valueOf(subTool.id);
@@ -131,6 +145,7 @@ class EditorController extends Notifier<EditorState> {
             width: clamped,
             originalWidth: state.session.originalWidth,
             originalHeight: state.session.originalHeight,
+            quarterTurns: edits.quarterTurns,
           )
         : edits.height;
     if (clamped == edits.width && height == edits.height) {
@@ -148,6 +163,7 @@ class EditorController extends Notifier<EditorState> {
             height: clamped,
             originalWidth: state.session.originalWidth,
             originalHeight: state.session.originalHeight,
+            quarterTurns: edits.quarterTurns,
           )
         : edits.width;
     if (clamped == edits.height && width == edits.width) {
@@ -156,25 +172,33 @@ class EditorController extends Notifier<EditorState> {
     _commit(edits.copyWith(width: width, height: clamped));
   }
 
-  /// Sets the size from a percentage of the source image.
-  void setResizePercent(double percent) {
-    final edits = state.edits;
-    state = state.copyWith(edits: edits.withValue('resize.percentage', percent));
+  /// Writes the size from [percent] of the oriented source image.
+  void updateResizePercent(double percent) {
+    _dragOrigin ??= state.edits;
+    final width = ResizeMath.widthForPercent(
+      state.orientedOriginalWidth,
+      percent,
+    );
+    final height = ResizeMath.heightForPercent(
+      state.orientedOriginalHeight,
+      percent,
+    );
+    state = state.copyWith(
+      edits: state.edits.copyWith(width: width, height: height),
+    );
   }
 
   /// Applies the percentage slider as a size, one history entry.
   void commitResizePercent() {
+    final origin = _dragOrigin;
     _dragOrigin = null;
-    final percent = state.edits.valueOf('resize.percentage');
-    final width = ResizeMath.widthForPercent(state.session.originalWidth, percent);
-    final height = ResizeMath.heightForPercent(
-      state.session.originalHeight,
-      percent,
-    );
-    if (width == state.edits.width && height == state.edits.height) {
+    if (origin == null || origin == state.edits) {
       return;
     }
-    _commit(state.edits.copyWith(width: width, height: height));
+    state = state.copyWith(
+      undoStack: _push(state.undoStack, origin),
+      redoStack: const [],
+    );
   }
 
   /// Turns the aspect lock on or off.
@@ -184,10 +208,16 @@ class EditorController extends Notifier<EditorState> {
     );
   }
 
-  /// Rotates the image a quarter turn clockwise.
+  /// Rotates the image a quarter turn clockwise and swaps the output size.
   void rotate() {
     final edits = state.edits;
-    _commit(edits.copyWith(quarterTurns: (edits.quarterTurns + 1) % 4));
+    _commit(
+      edits.copyWith(
+        quarterTurns: (edits.quarterTurns + 1) % 4,
+        width: edits.height,
+        height: edits.width,
+      ),
+    );
   }
 
   /// Mirrors the image on the x axis.
@@ -254,7 +284,5 @@ class EditorController extends Notifier<EditorState> {
 }
 
 /// The editor state for one file. Auto-disposed, so every visit starts fresh.
-final editorControllerProvider =
-    NotifierProvider.autoDispose.family<EditorController, EditorState, String?>(
-      EditorController.new,
-    );
+final editorControllerProvider = NotifierProvider.autoDispose
+    .family<EditorController, EditorState, String?>(EditorController.new);

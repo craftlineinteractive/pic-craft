@@ -56,5 +56,6 @@ class SubTool {
   final bool isToggle;
 
   /// True when a tap only selects the pill and does something later.
-  bool get isSelectionOnly => panel == SubToolPanel.none && !isAction && !isToggle;
+  bool get isSelectionOnly =>
+      panel == SubToolPanel.none && !isAction && !isToggle;
 }

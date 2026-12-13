@@ -1,4 +1,5 @@
 import '../../app/theme/app_color_tokens.dart';
+import '../../app/theme/app_sizes.dart';
 import '../../app/theme/app_radius.dart';
 import '../../app/theme/app_spacing.dart';
 import '../../app/theme/app_typography.dart';
@@ -87,13 +88,13 @@ class _NavItem extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  width: 48,
-                  height: 28,
+                  width: AppSizes.control48,
+                  height: AppSizes.control28,
                   decoration: BoxDecoration(
                     color: selected ? tokens.surfaceSelected : null,
                     borderRadius: BorderRadius.circular(AppRadius.full),
                   ),
-                  child: Icon(icon, size: 20, color: color),
+                  child: Icon(icon, size: AppSizes.icon20, color: color),
                 ),
                 const SizedBox(height: AppSpacing.gutterXs),
                 Text(

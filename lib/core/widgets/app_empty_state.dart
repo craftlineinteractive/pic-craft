@@ -1,4 +1,5 @@
 import '../../app/theme/app_color_tokens.dart';
+import '../../app/theme/app_sizes.dart';
 import '../../app/theme/app_radius.dart';
 import '../../app/theme/app_spacing.dart';
 import '../../app/theme/app_typography.dart';
@@ -73,14 +74,18 @@ class AppEmptyState extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 48,
-            height: 48,
+            width: AppSizes.control48,
+            height: AppSizes.control48,
             decoration: BoxDecoration(
               color: tokens.surfaceSecondary,
               shape: BoxShape.circle,
               border: Border.all(color: tokens.outline),
             ),
-            child: Icon(icon, size: 24, color: tokens.textSecondary),
+            child: Icon(
+              icon,
+              size: AppSizes.icon24,
+              color: tokens.textSecondary,
+            ),
           ),
           const SizedBox(height: AppSpacing.gutterSm),
           Text(

@@ -204,14 +204,19 @@ void main() {
     expect(read().edits.height, 1500);
   });
 
-  test('percentage writes width and height on commit', () {
-    controller().setResizePercent(50);
-    expect(read().edits.valueOf('resize.percentage'), 50);
-    expect(read().edits.width, 4000);
-
-    controller().commitResizePercent();
+  test('percentage is derived and writes width and height', () {
+    expect(read().percentage, 100);
+    controller().updateResizePercent(50);
     expect(read().edits.width, 2000);
     expect(read().edits.height, 1500);
+    expect(read().percentage, 50);
+    expect(read().canUndo, isFalse);
+
+    controller().commitResizePercent();
+    expect(read().canUndo, isTrue);
+    controller().undo();
+    expect(read().edits.width, 4000);
+    expect(read().percentage, 100);
   });
 
   test('resize width is clamped', () {

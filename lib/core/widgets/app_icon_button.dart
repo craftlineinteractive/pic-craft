@@ -1,4 +1,5 @@
 import '../../app/theme/app_color_tokens.dart';
+import '../../app/theme/app_sizes.dart';
 import '../../app/theme/app_radius.dart';
 import '../../app/theme/app_spacing.dart';
 import '../../app/theme/app_typography.dart';
@@ -12,8 +13,8 @@ class AppIconButton extends StatelessWidget {
     required this.icon,
     required this.semanticLabel,
     required this.onPressed,
-    this.visualSize = 40,
-    this.iconSize = 20,
+    this.visualSize = AppSizes.control40,
+    this.iconSize = AppSizes.icon20,
   });
 
   /// Glyph to draw.

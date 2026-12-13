@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/theme/app_color_tokens.dart';
+import '../../../../app/theme/app_sizes.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_strings.dart';
@@ -28,11 +29,14 @@ class AdjustmentSliderPanel extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final tokens = context.tokens;
     final provider = editorControllerProvider(fileName);
+    final isPercent = subTool.id == 'resize.percentage';
     final value = ref.watch(
-      provider.select((state) => state.edits.valueOf(subTool.id)),
+      provider.select(
+        (state) =>
+            isPercent ? state.percentage : state.edits.valueOf(subTool.id),
+      ),
     );
     final notifier = ref.read(provider.notifier);
-    final isPercent = subTool.id == 'resize.percentage';
     final rounded = value.round();
 
     return Column(
@@ -50,9 +54,7 @@ class AdjustmentSliderPanel extends ConsumerWidget {
               children: [
                 Text(
                   isPercent ? '$rounded${AppStrings.percent}' : '$rounded',
-                  style: AppTypography.tabularSm.copyWith(
-                    color: tokens.accent,
-                  ),
+                  style: AppTypography.tabularSm.copyWith(color: tokens.accent),
                 ),
                 _ResetButton(onPressed: notifier.resetActiveSubTool),
               ],
@@ -112,9 +114,13 @@ class _ResetButton extends StatelessWidget {
           onTap: onPressed,
           radius: 20,
           child: SizedBox(
-            width: 48,
-            height: 32,
-            child: Icon(AppIcons.reset, size: 14, color: tokens.textSecondary),
+            width: AppSizes.control48,
+            height: AppSizes.control32,
+            child: Icon(
+              AppIcons.reset,
+              size: AppSizes.icon14,
+              color: tokens.textSecondary,
+            ),
           ),
         ),
       ),
