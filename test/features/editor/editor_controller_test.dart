@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:piccraft/features/editor/application/editor_controller.dart';
+import 'package:piccraft/features/editor/application/editor_state.dart';
 import 'package:piccraft/features/editor/domain/editor_tool.dart';
 import 'package:piccraft/features/editor/domain/editor_tool_config.dart';
 

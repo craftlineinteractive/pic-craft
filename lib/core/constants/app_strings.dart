@@ -260,8 +260,33 @@ abstract final class AppStrings {
 
   static const String dotSeparator = '·';
 
-  // Editor placeholder.
-  static const String editorPlaceholder = 'Editor arrives in the next prompt';
+  // Editor.
+  static const String editorTitle = 'Edit Image';
 
-  static const String editorTitle = 'Editor';
+  static const String editorExport = 'Export';
+
+  static const String editorUndo = 'Undo';
+
+  static const String editorRedo = 'Redo';
+
+  static const String editorFit = 'Fit';
+
+  static const String editorCanvasSuffix = 'editing canvas';
+
+  static String editorCanvasLabel(String fileName) =>
+      '$fileName $editorCanvasSuffix';
+
+  static const String resetAdjustment = 'Reset adjustment';
+
+  static const String lockAspectRatio = 'Lock aspect ratio';
+
+  static const String widthShort = 'W';
+
+  static const String heightShort = 'H';
+
+  static const String discardChangesQuestion = 'Discard changes?';
+
+  static const String discardChangesBody = 'Your edits will be lost.';
+
+  static const String discard = 'Discard';
 }

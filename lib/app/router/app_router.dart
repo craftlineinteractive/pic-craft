@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/ui/material_export.dart';
-import '../../features/editor/presentation/screens/editor_placeholder_screen.dart';
+import '../../features/editor/presentation/screens/editor_screen.dart';
 import '../../features/history/presentation/screens/history_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/premium/presentation/screens/premium_screen.dart';
@@ -57,7 +57,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.editor,
         name: AppRoutes.editorName,
         builder: (context, state) =>
-            EditorPlaceholderScreen(fileName: state.extra as String?),
+            EditorScreen(fileName: state.extra as String?),
       ),
     ],
   );

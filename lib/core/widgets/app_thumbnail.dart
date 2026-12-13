@@ -1,6 +1,7 @@
 import '../../app/theme/app_color_tokens.dart';
 import '../../app/theme/app_radius.dart';
 import '../ui/material_export.dart';
+import 'app_image_fallback.dart';
 
 /// Square image thumbnail with a border and a deterministic gradient fallback
 /// when the asset is missing.
@@ -38,39 +39,8 @@ class AppThumbnail extends StatelessWidget {
         assetPath,
         fit: BoxFit.cover,
         errorBuilder: (context, error, stackTrace) =>
-            _GradientFallback(name: assetPath),
+            AppImageFallback(name: assetPath),
       ),
-    );
-  }
-}
-
-class _GradientFallback extends StatelessWidget {
-  const _GradientFallback({required this.name});
-
-  final String name;
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = context.tokens;
-    final palette = [
-      tokens.surfaceSelected,
-      tokens.outlineStrong,
-      tokens.textSecondary,
-      tokens.accent,
-      tokens.primaryContainer,
-    ];
-    final hash = name.hashCode.abs();
-    final start = palette[hash % palette.length];
-    final end = palette[(hash ~/ 7) % palette.length];
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [start, end],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-      ),
-      child: const SizedBox.expand(),
     );
   }
 }
