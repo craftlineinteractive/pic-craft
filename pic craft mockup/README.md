@@ -15,7 +15,7 @@ Single source of truth for the PicCraft UI build. Every later prompt (A2, A3, B1
 | Target platform | Android-first (assumed: the Premium screen uses Google Play Billing and copy names Google Play). iOS is built but its billing is undecided - see Section 9 |
 | Design source | 8 Google Stitch screens exported as Tailwind HTML into `pic craft mockup/`, each in light and dark mode |
 | Strategy | UI first: build every screen with static mock data (B-series), then add logic (C-series). No logic inside widgets during the UI phase |
-| Current state | Empty Flutter app (default "Hello World!" screen). No router, no theme, no assets |
+| Current state | B1 complete: theme, router, shared widgets, fonts and mock photos are in place, and the Home, History, Settings and Premium screens are built with in-memory mock data. The editor flow is next |
 
 ### How to read this document
 
@@ -343,6 +343,8 @@ Common to all screens:
 
 File: `home/home_light_mode/code.html`. Route `/home`. Bottom nav: yes, Home active.
 
+Status: **Implemented** in B1.1. See 5.9 for deviations.
+
 Purpose: start point - pick an image, see recent edits, jump to camera or files.
 
 Regions (top to bottom):
@@ -529,6 +531,8 @@ Simulated: nothing. Real logic: share sheet, reopen editor with the source image
 
 File: `history/history_light_mode/code.html`. Route `/history`. Bottom nav: yes, History active.
 
+Status: **Implemented** in B1.2. See 5.9 for deviations.
+
 Purpose: browse, search, filter, sort and act on past edits and exports.
 
 Regions:
@@ -581,6 +585,8 @@ Real logic needed: storage, real timestamps and grouping, search matching, sort,
 ### 5.7 Settings
 
 File: `settings/settings_light_mode/code.html`. Route `/settings`. Bottom nav: yes, Settings active.
+
+Status: **Implemented** in B1.3. See 5.9 for deviations.
 
 Purpose: theme, processing defaults, preferences, purchases, legal, support, about.
 
@@ -645,6 +651,8 @@ Real logic: theme mode, all settings persisted, pickers for Language, Quality, F
 
 File: `premium/premium_light_mode/code.html`. Route `/premium`. Bottom nav: no.
 
+Status: **Implemented** in B1.4. See 5.9 for deviations.
+
 Purpose: sell the PRO subscription with Google Play Billing.
 
 Regions (padding 16 horizontal, 16 top, 32 bottom, 24 gaps):
@@ -698,6 +706,31 @@ Sample strings: as listed above, plus `BEST VALUE`, `Flexible Plan`, `Continue w
 Simulated: plan selection swaps classes and CTA copy only. Prices are placeholders; no billing code.
 
 Real logic: Play Billing product query, localized price and monthly-equivalent strings, purchase, restore, manage subscription, error handling.
+
+### 5.9 Implemented deviations and additions (B1)
+
+Everything below is built and visible in the app. Each line says whether it is a deviation from the mockup or an addition to it.
+
+| # | Screen | Item | Type | Reason |
+| --- | --- | --- | --- | --- |
+| 1 | Home | Recent tiles show the History mock names (`mountain_landscape.jpg`, `city_photo.png`, `portrait_image.webp`, `alpine_mist_raw.jpg`) instead of the Home mockup names (`mountain.jpg`, `alpine.jpg`, `concrete.png`, `ceramic.jpg`) | Deviation | One data source: the four newest History entries feed Home |
+| 2 | Home | `View All` switches to the History tab instead of the `#history` anchor | Deviation | Real tab navigation |
+| 3 | Home | Body uses `spaceEvenly` inside a scroll view instead of the fixed 884 px frame | Deviation | The device height is not fixed |
+| 4 | Home | The mockup's 96 px bottom padding is removed | Deviation | The shell draws the bottom navigation bar |
+| 5 | Home | Recent empty block is shown when History is empty, including after Clear History | Deviation | Same data source as row 1 |
+| 6 | History | Empty state uses 32 px vertical padding | Deviation | `gutter-2xl` is undefined in the mockup config |
+| 7 | History | Each group keeps a divider under its last row | Deviation | Minor; the mockup uses `divide-y` inside a group |
+| 8 | History | "No matching images" state for a search or filter with no result | Addition | The mockup shows a blank list |
+| 9 | History | Sort applies immediately and the active order shows a check mark | Addition | The mockup rows did nothing |
+| 10 | History | Three extra mock rows (`forest_trail.jpg`, `city_rooftop.png`, `ceramic_detail.jpg`) | Addition | Needed to check scrolling and the bottom inset |
+| 11 | Settings | Switches render as 20 px checkbox squares with an accent fill, as in the mockup | Deviation | The prompt asked for `SwitchThemeData`; the theme is still set from tokens, but the row draws the mockup's checkbox |
+| 12 | Settings | Save Location is informational: no chevron, not tappable | Deviation | Decision D7 |
+| 13 | Settings | Quality, format and language sheets | Addition | No picker is designed; see Section 9 |
+| 14 | Premium | Plan cards show `Google Play` and a caption instead of a price | Deviation | Prices come from Play Billing later |
+| 15 | Premium | `Restore Purchases` appears in the top bar and in the links row, as designed | Match | Kept for fidelity; see Section 9 row 8 |
+| 16 | All | Mock photos are generated placeholders | Deviation | The Stitch `lh3.googleusercontent.com` URLs require a Google sign-in and cannot be downloaded |
+| 17 | All | Editor route shows a placeholder screen | Addition | Temporary target for navigation; replaced by the editor prompt |
+| 18 | All | App version is the constant `1.0.0` | Deviation | Real version lookup comes later |
 
 ---
 
@@ -884,6 +917,23 @@ Rules: no screen reaches into another screen's widgets; anything used twice goes
 | 19 | Icon package: Lucide names must map to Flutter icons | Icon fidelity and dependency count | Prefer a Lucide icon package; if none is adopted, map to Material Icons and record each swap | A2 |
 | 20 | No "no search results" state in History | A search with no match shows a blank list | Add a small result-empty variant of `EmptyState` in B2 | B2 |
 
+### 9.1 Decisions adopted in B1
+
+| ID | Decision | Adopted answer |
+| --- | --- | --- |
+| D1 | Material import | `lib/core/ui/material_export.dart` re-exports `package:material_ui/material_ui.dart`; every file imports the barrel |
+| D2 | Routing and state | `go_router` 18.2.0 with `StatefulShellRoute.indexedStack`; `flutter_riverpod` 3.5.0 with `Notifier` / `NotifierProvider`; no code generation |
+| D3 | Icons | `lucide_icons_flutter` 4.0.5, all names mapped in `lib/core/constants/app_icons.dart`; no substitutions |
+| D4 | Compress, convert, bulk | Not decided here; every string and benefit row is kept as designed |
+| D5 | HEIC | Hidden; Export Format options are Original, JPG, PNG, WebP |
+| D6 | Ads | None in B1; `Ad Privacy Choices` shows the coming-soon message |
+| D7 | Save Location | Fixed text `Pictures/PicCraft`, informational, no chevron |
+| D8 | Fonts and photos | Manrope and Fira Code variable TTFs with their OFL licences in `assets/fonts/`; four generated photos in `assets/images/mock/` |
+| D9 | Naming | PicCraft everywhere; no visible "Image Toolkit" |
+| D10 | Platform | Android only; `ios/` untouched |
+
+This closes Section 9 rows 1, 2 (kept as designed), 3, 6, 7, 14, 15, 16, 17, 18, 19 and 20. Rows 4, 5, 8, 9, 10, 11, 12 and 13 stay open for the editor, export and billing prompts.
+
 ---
 
 ## 10. Target Architecture & Folder Structure
@@ -951,21 +1001,14 @@ Rules: UI prompts must not put logic in widgets. No feature imports another feat
 
 | ID | Title | Depends on | Deliverable |
 | --- | --- | --- | --- |
-| A1 | Mockup analysis + README | - | This document |
-| A2 | Project config: dependencies, applicationId check, assets, lint rules | A1 | Configured project that builds with fonts and mock images in place |
-| A3 | Design tokens, fonts, light/dark theme | A2 | `app/theme/*` plus a token gallery screen used only for checking |
-| A4 | Router + 3-tab bottom navigation shell | A3 | `app/router/*`, `BottomNavItem`, empty tab screens that switch |
-| A5 | Shared component library | A3, A4 | `core/widgets/*` from Section 7, with a widget-book screen for checking |
-| B1 | Home UI | A5 | Home screen with mock recent images and both recent states |
-| B2 | History UI: list, search, filters, sheets, clear dialog, empty state | A5 | History screen with all three sheets |
-| B3 | Settings UI: all sections, theme sheet | A5 | Settings screen, all 22 rows and the theme sheet |
-| B4 | Premium UI: plans, CTA, loading and error placeholders | A5 | Premium screen with plan selection and placeholders |
-| B5 | Editor UI shell: top bar, canvas, dock, primary toolbar | A5 | Editor screen with 10 tools and the dock switching panels |
-| B6 | Editor contextual panels and secondary toolbars for all 10 tools | B5 | All sub-toolbars and the slider/resize panels |
-| B7 | Export Image UI | B5 | Export screen with format tabs and name field |
-| B8 | Image Processing UI | B7 | Processing screen with progress states |
-| B9 | Export Complete UI | B8 | Success screen with three actions |
-| B10 | Cross-screen UI QA: dark mode, small screens, spacing, accessibility | B1-B9 | Fixed defects, one QA report, no new screens |
+| A1 | Mockup analysis + README (done) | - | This document |
+| B1 | Foundation + Home, History, Settings, Premium (done; absorbs A2 to A5) | A1 | Theme, router, shared widgets, fonts, mock photos, four screens, tests |
+| B2 | Editor UI shell: top bar, canvas, dock, primary toolbar | B1 | Editor screen with 10 tools and the dock switching panels |
+| B3 | Editor contextual panels and secondary toolbars for all 10 tools | B2 | All sub-toolbars and the slider/resize panels |
+| B4 | Export Image UI | B2 | Export screen with format tabs and name field |
+| B5 | Image Processing UI | B4 | Processing screen with progress states |
+| B6 | Export Complete UI | B5 | Success screen with three actions |
+| B7 | Cross-screen UI QA: dark mode, small screens, spacing, accessibility | B1-B6 | Fixed defects, one QA report, no new screens |
 | C1 | Image pick and camera + permissions | B10 | Picker service, permission flows |
 | C2 | Settings persistence | C1 | Store, read and apply all settings |
 | C3 | History storage | C1 | Local history list, groups, search, sort, delete, clear |
@@ -981,7 +1024,7 @@ Rules: UI prompts must not put logic in widgets. No feature imports another feat
 | C13 | Ads and consent (if kept) | C12 | Ad slots, consent flow |
 | C14 | Release polish | all C | Icons, splash, store assets, crash-free check |
 
-The order of C1 onwards is proposed, not final. A4 and A5 can swap if the shell needs a component first.
+A2 to A5 were absorbed into B1 because the four screens cannot be built without the foundation. The order of C1 onwards is proposed, not final.
 
 ---
 
