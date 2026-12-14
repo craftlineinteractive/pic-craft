@@ -285,6 +285,16 @@ abstract final class AppStrings {
 
   static const String progressLabel = 'Export progress';
 
+  static const String exportSuccessTitle = 'Image Exported Successfully';
+
+  static const String exportSuccessSubtitle = 'Your image is ready.';
+
+  static const String exportShareImage = 'Share Image';
+
+  static const String exportEditAgain = 'Edit Again';
+
+  static const String exportDone = 'Done';
+
   static const String editorExport = 'Export';
 
   static const String editorUndo = 'Undo';
