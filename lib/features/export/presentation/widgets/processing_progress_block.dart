@@ -6,6 +6,7 @@ import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/ui/material_export.dart';
 import '../../domain/export_format.dart';
+import '../../../../app/theme/app_sizes.dart';
 
 /// Title, stage text, percentage and the progress bar.
 class ProcessingProgressBlock extends StatelessWidget {
@@ -31,7 +32,7 @@ class ProcessingProgressBlock extends StatelessWidget {
     final tokens = context.tokens;
     final percent = (fraction.clamp(0, 1) * 100).round();
     return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 320),
+      constraints: const BoxConstraints(maxWidth: AppSizes.contentMax),
       child: Column(
         children: [
           Text(
@@ -74,7 +75,7 @@ class ProcessingProgressBlock extends StatelessWidget {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(AppRadius.full),
               child: SizedBox(
-                height: 8,
+                height: AppSizes.progressTrack,
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
@@ -82,7 +83,10 @@ class ProcessingProgressBlock extends StatelessWidget {
                     Align(
                       alignment: Alignment.centerLeft,
                       child: TweenAnimationBuilder<double>(
-                        tween: Tween<double>(begin: 0, end: fraction.clamp(0, 1)),
+                        tween: Tween<double>(
+                          begin: 0,
+                          end: fraction.clamp(0, 1),
+                        ),
                         duration: AppMotion.toolbarSwitch,
                         curve: AppMotion.toolbarSwitchCurve,
                         builder: (context, value, _) => FractionallySizedBox(

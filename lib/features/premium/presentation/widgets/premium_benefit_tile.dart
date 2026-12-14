@@ -1,6 +1,8 @@
 import '../../../../app/theme/app_color_tokens.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../core/ui/material_export.dart';
+import '../../../../app/theme/app_sizes.dart';
+import '../../../../app/theme/app_spacing.dart';
 
 /// One icon, title and subtitle cell of the benefits grid.
 class PremiumBenefitTile extends StatelessWidget {
@@ -29,9 +31,9 @@ class PremiumBenefitTile extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.only(top: 2),
-          child: Icon(icon, size: 16, color: tokens.onSurface),
+          child: Icon(icon, size: AppSizes.icon16, color: tokens.onSurface),
         ),
-        const SizedBox(width: 8),
+        const SizedBox(width: AppSpacing.gutterSm),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

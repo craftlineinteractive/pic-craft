@@ -80,7 +80,7 @@ class ExportFileNameField extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 6),
+            const SizedBox(width: AppSpacing.gutterTiny),
             Container(
               height: AppSizes.control44,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 0),

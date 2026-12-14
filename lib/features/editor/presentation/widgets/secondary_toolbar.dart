@@ -43,7 +43,7 @@ class SecondaryToolbar extends ConsumerWidget {
           children: [
             for (final subTool in EditorToolConfig.forTool(activeTool)) ...[
               if (subTool != EditorToolConfig.forTool(activeTool).first)
-                const SizedBox(width: 6),
+                const SizedBox(width: AppSpacing.gutterTiny),
               AppPillChip(
                 label: subTool.label,
                 selected: subTool.id == activeSubTool.id,

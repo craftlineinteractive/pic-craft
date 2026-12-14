@@ -7,6 +7,8 @@ import '../../../../core/ui/material_export.dart';
 import '../../../../core/widgets/app_logo_mark.dart';
 import '../../../../core/widgets/app_top_bar.dart';
 import '../../../../app/router/app_router.dart';
+import '../../../../app/theme/app_sizes.dart';
+import '../../../../app/theme/app_spacing.dart';
 
 /// Home top bar: logo tile, product name and the PRO pill.
 class HomeTopBar extends StatelessWidget {
@@ -20,14 +22,14 @@ class HomeTopBar extends StatelessWidget {
     return AppTopBar(
       title: AppStrings.appTitle,
       leading: Container(
-        width: 32,
-        height: 32,
+        width: AppSizes.control32,
+        height: AppSizes.control32,
         decoration: BoxDecoration(
           color: isDark ? tokens.surfaceElevated : tokens.surfaceSecondary,
           borderRadius: BorderRadius.circular(AppRadius.md),
           border: Border.all(color: tokens.outline),
         ),
-        child: const Center(child: AppLogoMark(size: 16)),
+        child: const Center(child: AppLogoMark(size: AppSizes.icon16)),
       ),
       actions: [
         Semantics(
@@ -43,13 +45,17 @@ class HomeTopBar extends StatelessWidget {
               onTap: () => goToPremium(context),
               borderRadius: BorderRadius.circular(AppRadius.full),
               child: Container(
-                height: 28,
+                height: AppSizes.control28,
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(AppIcons.crown, size: 14, color: tokens.onSurface),
-                    const SizedBox(width: 4),
+                    Icon(
+                      AppIcons.crown,
+                      size: AppSizes.icon14,
+                      color: tokens.onSurface,
+                    ),
+                    const SizedBox(width: AppSpacing.gutterXs),
                     Text(
                       AppStrings.pro,
                       style: AppTypography.labelSm.copyWith(

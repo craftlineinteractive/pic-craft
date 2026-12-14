@@ -1,4 +1,5 @@
 import '../../app/theme/app_color_tokens.dart';
+import '../../app/theme/app_sizes.dart';
 import '../../app/theme/app_radius.dart';
 import '../../app/theme/app_spacing.dart';
 import '../../app/theme/app_typography.dart';
@@ -52,7 +53,7 @@ class _AppConfirmDialog extends StatelessWidget {
         side: BorderSide(color: tokens.outline),
       ),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 360),
+        constraints: const BoxConstraints(maxWidth: AppSizes.dialogMaxWidth),
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.gutterLg),
           child: Column(

@@ -157,7 +157,7 @@ class _SizeField extends StatelessWidget {
           label,
           style: AppTypography.labelSm.copyWith(color: tokens.textSecondary),
         ),
-        const SizedBox(width: 6),
+        const SizedBox(width: AppSpacing.gutterTiny),
         Expanded(
           child: SizedBox(
             height: AppSizes.control32,

@@ -5,6 +5,7 @@ import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/ui/material_export.dart';
+import '../../../../app/theme/app_spacing.dart';
 
 /// Size and format caption plus the Fit button, overlaid on the canvas.
 class CanvasInfoChip extends StatelessWidget {
@@ -66,7 +67,7 @@ class CanvasInfoChip extends StatelessWidget {
                         size: AppSizes.icon12,
                         color: context.tokens.onSurface,
                       ),
-                      const SizedBox(width: 4),
+                      const SizedBox(width: AppSpacing.gutterXs),
                       Text(
                         AppStrings.editorFit,
                         style: AppTypography.tabularSm.copyWith(

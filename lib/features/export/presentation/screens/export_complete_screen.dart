@@ -15,6 +15,7 @@ import '../../domain/export_history_mapper.dart';
 import '../widgets/export_complete_actions.dart';
 import '../widgets/export_result_info.dart';
 import '../widgets/export_success_header.dart';
+import '../../../../app/theme/app_sizes.dart';
 
 /// Export Complete screen: success message, result and the three actions.
 class ExportCompleteScreen extends ConsumerStatefulWidget {
@@ -117,7 +118,7 @@ class _ExportCompleteScreenState extends ConsumerState<ExportCompleteScreen> {
                         const ExportSuccessHeader(),
                         const SizedBox(height: AppSpacing.gutterLg),
                         SizedBox(
-                          height: 200,
+                          height: AppSizes.previewLg,
                           width: double.infinity,
                           child: EditedImageView(
                             session: draft.session,

@@ -74,7 +74,7 @@ class RecentImagesSection extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               for (var index = 0; index < entries.length; index++) ...[
-                if (index > 0) const SizedBox(width: 4),
+                if (index > 0) const SizedBox(width: AppSpacing.gutterXs),
                 Expanded(
                   child: RecentImageTile(
                     entry: entries[index],

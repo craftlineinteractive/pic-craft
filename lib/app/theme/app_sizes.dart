@@ -35,4 +35,22 @@ abstract final class AppSizes {
 
   /// 48 dp control and touch target.
   static const double control48 = 48;
+
+  /// 56 dp row and circle size.
+  static const double control56 = 56;
+
+  /// 8 dp progress track height.
+  static const double progressTrack = 8;
+
+  /// 180 dp photo preview on Image Processing.
+  static const double previewMd = 180;
+
+  /// 200 dp photo preview on Export Image and Export Complete.
+  static const double previewLg = 200;
+
+  /// 320 dp maximum width of a centered text block.
+  static const double contentMax = 320;
+
+  /// 360 dp maximum width of a dialog.
+  static const double dialogMaxWidth = 360;
 }

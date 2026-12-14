@@ -7,6 +7,7 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/ui/material_export.dart';
 import '../../../../core/utils/coming_soon.dart';
 import '../../../../core/widgets/app_button.dart';
+import '../../../../app/theme/app_sizes.dart';
 
 /// Large card that starts the image flow.
 class SelectImageCard extends StatelessWidget {
@@ -31,14 +32,18 @@ class SelectImageCard extends StatelessWidget {
       child: Column(
         children: [
           Container(
-            width: 56,
-            height: 56,
+            width: AppSizes.control56,
+            height: AppSizes.control56,
             decoration: BoxDecoration(
               color: isDark ? tokens.surfaceElevated : tokens.surface,
               shape: BoxShape.circle,
               border: Border.all(color: tokens.outline),
             ),
-            child: Icon(AppIcons.imagePlus, size: 28, color: tokens.onSurface),
+            child: Icon(
+              AppIcons.imagePlus,
+              size: AppSizes.icon28,
+              color: tokens.onSurface,
+            ),
           ),
           const SizedBox(height: AppSpacing.gutterMd),
           Text(

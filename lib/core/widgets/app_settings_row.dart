@@ -50,7 +50,7 @@ class AppSettingsRow extends StatelessWidget {
         : AppTypography.labelSm;
 
     final content = ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 56),
+      constraints: const BoxConstraints(minHeight: AppSizes.control56),
       child: Padding(
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.pageMargin,
@@ -92,7 +92,7 @@ class AppSettingsRow extends StatelessWidget {
                 maxLines: 1,
               ),
             if (showChevron) ...[
-              const SizedBox(width: 6),
+              const SizedBox(width: AppSpacing.gutterTiny),
               Icon(
                 AppIcons.chevronRight,
                 size: AppSizes.icon16,
@@ -154,7 +154,7 @@ class AppSwitchRow extends StatelessWidget {
       child: InkWell(
         onTap: () => onChanged(!value),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 56),
+          constraints: const BoxConstraints(minHeight: AppSizes.control56),
           child: Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.pageMargin,

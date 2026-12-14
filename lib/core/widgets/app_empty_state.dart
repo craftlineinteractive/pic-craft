@@ -95,7 +95,7 @@ class AppEmptyState extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.gutterSm),
           ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 320),
+            constraints: const BoxConstraints(maxWidth: AppSizes.contentMax),
             child: Text(
               message,
               style: AppTypography.bodyMd.copyWith(color: tokens.textSecondary),

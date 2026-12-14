@@ -3,8 +3,14 @@ abstract final class AppSpacing {
   /// 4 logical pixels.
   static const double gutterXs = 4;
 
+  /// 6 logical pixels, the tight pill gap of the mockups.
+  static const double gutterTiny = 6;
+
   /// 8 logical pixels.
   static const double gutterSm = 8;
+
+  /// 12 logical pixels, the inner offset of the search field.
+  static const double gutterInner = 12;
 
   /// 16 logical pixels.
   static const double gutterMd = 16;

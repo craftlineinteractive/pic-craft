@@ -8,6 +8,7 @@ import '../../../../core/utils/coming_soon.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_icon_button.dart';
 import '../../domain/premium_plan.dart';
+import '../../../../app/theme/app_sizes.dart';
 
 /// CTA, billing disclosure, trust badges and legal links.
 class PurchaseCtaSection extends StatelessWidget {
@@ -111,8 +112,8 @@ class _TrustBadge extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 14, color: tokens.textSecondary),
-        const SizedBox(width: 4),
+        Icon(icon, size: AppSizes.icon14, color: tokens.textSecondary),
+        const SizedBox(width: AppSpacing.gutterXs),
         Text(
           label,
           style: AppTypography.labelSm.copyWith(color: tokens.textSecondary),

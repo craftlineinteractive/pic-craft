@@ -5,6 +5,7 @@ import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/ui/material_export.dart';
+import '../../../../app/theme/app_sizes.dart';
 
 /// Compact PRO card at the top of Settings.
 class PremiumMembershipCard extends StatelessWidget {
@@ -35,14 +36,18 @@ class PremiumMembershipCard extends StatelessWidget {
         child: Row(
           children: [
             Container(
-              width: 36,
-              height: 36,
+              width: AppSizes.control36,
+              height: AppSizes.control36,
               decoration: BoxDecoration(
                 color: isDark ? tokens.surfaceElevated : tokens.surface,
                 borderRadius: BorderRadius.circular(AppRadius.md),
                 border: Border.all(color: tokens.outline),
               ),
-              child: Icon(AppIcons.crown, size: 16, color: tokens.onSurface),
+              child: Icon(
+                AppIcons.crown,
+                size: AppSizes.icon16,
+                color: tokens.onSurface,
+              ),
             ),
             const SizedBox(width: AppSpacing.gutterSm),
             Expanded(
@@ -75,7 +80,7 @@ class PremiumMembershipCard extends StatelessWidget {
                 onTap: onManagePremium,
                 borderRadius: BorderRadius.circular(AppRadius.md),
                 child: Container(
-                  height: 32,
+                  height: AppSizes.control32,
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   alignment: Alignment.center,
                   child: Text(

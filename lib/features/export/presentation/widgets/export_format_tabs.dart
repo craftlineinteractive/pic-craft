@@ -5,6 +5,7 @@ import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/ui/material_export.dart';
 import '../../domain/export_format.dart';
+import '../../../../app/theme/app_spacing.dart';
 
 /// Three format choices: JPG, PNG and WebP in a three-column grid.
 class ExportFormatTabs extends StatelessWidget {
@@ -30,7 +31,7 @@ class ExportFormatTabs extends StatelessWidget {
       child: Row(
         children: [
           for (final (index, format) in ExportFormat.values.indexed) ...[
-            if (index > 0) const SizedBox(width: 6),
+            if (index > 0) const SizedBox(width: AppSpacing.gutterTiny),
             Expanded(
               child: _FormatTab(
                 format: format,

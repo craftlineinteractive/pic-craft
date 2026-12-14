@@ -25,8 +25,7 @@ class ImageProcessingScreen extends ConsumerStatefulWidget {
       _ImageProcessingScreenState();
 }
 
-class _ImageProcessingScreenState
-    extends ConsumerState<ImageProcessingScreen> {
+class _ImageProcessingScreenState extends ConsumerState<ImageProcessingScreen> {
   bool _leaving = false;
 
   void _goComplete() {
@@ -109,7 +108,7 @@ class _ImageProcessingScreenState
                             child: Column(
                               children: [
                                 SizedBox(
-                                  height: 180,
+                                  height: AppSizes.previewMd,
                                   width: double.infinity,
                                   child: EditedImageView(
                                     session: draft.session,
@@ -117,9 +116,7 @@ class _ImageProcessingScreenState
                                     radius: AppRadius.md,
                                   ),
                                 ),
-                                const SizedBox(
-                                  height: AppSpacing.gutterMd,
-                                ),
+                                const SizedBox(height: AppSpacing.gutterMd),
                                 Text(
                                   fileName,
                                   textAlign: TextAlign.center,
@@ -194,7 +191,9 @@ class _CancelButton extends StatelessWidget {
           onTap: onPressed,
           borderRadius: BorderRadius.circular(AppRadius.md),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.gutterLg),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.gutterLg,
+            ),
             child: Center(
               child: Text(
                 AppStrings.processingCancel,

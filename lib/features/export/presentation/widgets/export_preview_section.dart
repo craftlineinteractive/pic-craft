@@ -6,6 +6,7 @@ import '../../../../core/ui/material_export.dart';
 import '../../../editor/domain/editor_edits.dart';
 import '../../../editor/domain/editor_session.dart';
 import '../../../editor/presentation/widgets/edited_image_view.dart';
+import '../../../../app/theme/app_sizes.dart';
 
 /// Preview of the exported image with the file info line.
 class ExportPreviewSection extends StatelessWidget {
@@ -43,7 +44,7 @@ class ExportPreviewSection extends StatelessWidget {
       child: Column(
         children: [
           SizedBox(
-            height: 200,
+            height: AppSizes.previewLg,
             width: double.infinity,
             child: EditedImageView(
               session: session,

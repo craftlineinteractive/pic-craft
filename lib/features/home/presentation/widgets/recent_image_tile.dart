@@ -4,6 +4,7 @@ import '../../../../app/theme/app_typography.dart';
 import '../../../../core/ui/material_export.dart';
 import '../../../../core/widgets/app_thumbnail.dart';
 import '../../../history/domain/history_entry.dart';
+import '../../../../app/theme/app_spacing.dart';
 
 /// One cell of the Home recent grid.
 class RecentImageTile extends StatelessWidget {
@@ -32,7 +33,7 @@ class RecentImageTile extends StatelessWidget {
               aspectRatio: 1,
               child: AppThumbnail(assetPath: entry.thumbnailAsset),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSpacing.gutterXs),
             Text(
               entry.fileName,
               style: AppTypography.labelSm.copyWith(color: tokens.onSurface),

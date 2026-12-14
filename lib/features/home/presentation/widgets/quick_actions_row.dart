@@ -6,6 +6,7 @@ import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/ui/material_export.dart';
 import '../../../../core/utils/coming_soon.dart';
+import '../../../../app/theme/app_sizes.dart';
 
 /// Camera and Browse quick actions.
 class QuickActionsRow extends StatelessWidget {
@@ -63,12 +64,12 @@ class _QuickAction extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(AppRadius.md),
           child: SizedBox(
-            height: 48,
+            height: AppSizes.control48,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(icon, size: 16, color: tokens.onSurface),
-                const SizedBox(width: 4),
+                Icon(icon, size: AppSizes.icon16, color: tokens.onSurface),
+                const SizedBox(width: AppSpacing.gutterXs),
                 Text(
                   label,
                   style: AppTypography.labelMd.copyWith(

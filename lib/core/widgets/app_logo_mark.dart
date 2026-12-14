@@ -1,10 +1,11 @@
 import '../../app/theme/app_color_tokens.dart';
+import '../../app/theme/app_sizes.dart';
 import '../ui/material_export.dart';
 
 /// The PicCraft logo glyph, drawn from the 24-unit vector of the mockup.
 class AppLogoMark extends StatelessWidget {
   /// Creates the logo mark.
-  const AppLogoMark({super.key, this.size = 16, this.color});
+  const AppLogoMark({super.key, this.size = AppSizes.icon16, this.color});
 
   /// Side length in logical pixels.
   final double size;

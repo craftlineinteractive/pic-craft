@@ -7,6 +7,7 @@ import '../../../../core/ui/material_export.dart';
 import '../../../../core/utils/date_label.dart';
 import '../../../../core/widgets/app_thumbnail.dart';
 import '../../domain/history_entry.dart';
+import '../../../../app/theme/app_sizes.dart';
 
 /// One row of the History list.
 class HistoryItemTile extends StatelessWidget {
@@ -45,7 +46,10 @@ class HistoryItemTile extends StatelessWidget {
           ),
           child: Row(
             children: [
-              AppThumbnail(assetPath: entry.thumbnailAsset, size: 48),
+              AppThumbnail(
+                assetPath: entry.thumbnailAsset,
+                size: AppSizes.control48,
+              ),
               const SizedBox(width: AppSpacing.gutterSm),
               Expanded(
                 child: Column(
@@ -88,11 +92,11 @@ class HistoryItemTile extends StatelessWidget {
                   onTap: onMore,
                   radius: 20,
                   child: SizedBox(
-                    width: 40,
-                    height: 40,
+                    width: AppSizes.control40,
+                    height: AppSizes.control40,
                     child: Icon(
                       AppIcons.moreVertical,
-                      size: 16,
+                      size: AppSizes.icon16,
                       color: tokens.textSecondary,
                     ),
                   ),

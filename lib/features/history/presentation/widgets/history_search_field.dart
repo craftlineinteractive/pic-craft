@@ -4,6 +4,8 @@ import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/ui/material_export.dart';
+import '../../../../app/theme/app_sizes.dart';
+import '../../../../app/theme/app_spacing.dart';
 
 /// Search input with a leading icon and a clear button.
 class HistorySearchField extends StatelessWidget {
@@ -33,7 +35,7 @@ class HistorySearchField extends StatelessWidget {
     final tokens = context.tokens;
     final hasText = controller.text.isNotEmpty;
     return Container(
-      height: 40,
+      height: AppSizes.control40,
       decoration: BoxDecoration(
         color: tokens.surfaceSecondary,
         borderRadius: BorderRadius.circular(AppRadius.md),
@@ -41,9 +43,13 @@ class HistorySearchField extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const SizedBox(width: 12),
-          Icon(AppIcons.search, size: 16, color: tokens.textSecondary),
-          const SizedBox(width: 6),
+          const SizedBox(width: AppSpacing.gutterInner),
+          Icon(
+            AppIcons.search,
+            size: AppSizes.icon16,
+            color: tokens.textSecondary,
+          ),
+          const SizedBox(width: AppSpacing.gutterTiny),
           Expanded(
             child: TextField(
               controller: controller,
@@ -69,19 +75,19 @@ class HistorySearchField extends StatelessWidget {
               label: AppStrings.clearSearch,
               child: InkResponse(
                 onTap: onClear,
-                radius: 14,
+                radius: AppRadius.full,
                 child: SizedBox(
-                  width: 28,
-                  height: 28,
+                  width: AppSizes.control28,
+                  height: AppSizes.control28,
                   child: Icon(
                     AppIcons.close,
-                    size: 16,
+                    size: AppSizes.icon16,
                     color: tokens.textSecondary,
                   ),
                 ),
               ),
             ),
-          const SizedBox(width: 6),
+          const SizedBox(width: AppSpacing.gutterTiny),
         ],
       ),
     );

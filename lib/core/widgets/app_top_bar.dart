@@ -1,4 +1,5 @@
 import '../../app/theme/app_color_tokens.dart';
+import '../../app/theme/app_spacing.dart';
 import '../../app/theme/app_typography.dart';
 import '../constants/app_constants.dart';
 import '../ui/material_export.dart';
@@ -52,7 +53,10 @@ class AppTopBar extends StatelessWidget {
         ),
         child: Row(
           children: [
-            if (leading != null) ...[leading!, const SizedBox(width: 8)],
+            if (leading != null) ...[
+              leading!,
+              const SizedBox(width: AppSpacing.gutterSm),
+            ],
             Expanded(
               child: Text(
                 title,
