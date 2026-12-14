@@ -15,7 +15,7 @@ Single source of truth for the PicCraft UI build. Every later prompt (A2, A3, B1
 | Target platform | Android-first (assumed: the Premium screen uses Google Play Billing and copy names Google Play). iOS is built but its billing is undecided - see Section 9 |
 | Design source | 8 Google Stitch screens exported as Tailwind HTML into `pic craft mockup/`, each in light and dark mode |
 | Strategy | UI first: build every screen with static mock data (B-series), then add logic (C-series). No logic inside widgets during the UI phase |
-| Current state | B1 and B2 complete: theme, router, shared widgets, fonts and mock photos are in place; Home, History, Settings and Premium are built with in-memory mock data; the Universal Editor has a working toolbar, panels, live preview, undo/redo and a discard dialog. The export screens are next |
+| Current state | B1, B2 and B3 complete: theme, router, shared widgets, fonts and mock photos are in place; Home, History, Settings, Premium and the Universal Editor are built; the export flow (Export Image, Image Processing, Export Complete) runs on in-memory state with a simulated progress timer and adds one History entry per export. Cross-screen QA is B4 |
 
 ### How to read this document
 
@@ -97,12 +97,12 @@ Light and dark are **one implementation with two themes**, not 16 screens. `diff
 | 2 | Home | `home/home_dark_mode/code.html` | Dark | `/home` | Y |
 | 3 | Universal Editor | `universal_editor/universal_editor_light_mode/code.html` | Light | `/editor` | N |
 | 4 | Universal Editor | `universal_editor/universal_editor_dark_mode/code.html` | Dark | `/editor` | N |
-| 5 | Export Image | `export_image/export_image_light_mode/code.html` | Light | `/editor/export` | N |
-| 6 | Export Image | `export_image/export_image_dark_mode/code.html` | Dark | `/editor/export` | N |
-| 7 | Image Processing | `image_processing/image_processing_light_mode/code.html` | Light | `/editor/export/processing` | N |
-| 8 | Image Processing | `image_processing/image_processing_dark_mode/code.html` | Dark | `/editor/export/processing` | N |
-| 9 | Export Complete | `export_complete/export_complete_light_mode/code.html` | Light | `/editor/export/complete` | N |
-| 10 | Export Complete | `export_complete/export_complete_dark_mode/code.html` | Dark | `/editor/export/complete` | N |
+| 5 | Export Image | `export_image/export_image_light_mode/code.html` | Light | `/export` | N |
+| 6 | Export Image | `export_image/export_image_dark_mode/code.html` | Dark | `/export` | N |
+| 7 | Image Processing | `image_processing/image_processing_light_mode/code.html` | Light | `/export/processing` | N |
+| 8 | Image Processing | `image_processing/image_processing_dark_mode/code.html` | Dark | `/export/processing` | N |
+| 9 | Export Complete | `export_complete/export_complete_light_mode/code.html` | Light | `/export/complete` | N |
+| 10 | Export Complete | `export_complete/export_complete_dark_mode/code.html` | Dark | `/export/complete` | N |
 | 11 | History | `history/history_light_mode/code.html` | Light | `/history` | Y |
 | 12 | History | `history/history_dark_mode/code.html` | Dark | `/history` | Y |
 | 13 | Settings | `settings/settings_light_mode/code.html` | Light | `/settings` | Y |
@@ -458,7 +458,9 @@ Real logic needed: an edit state object with one value per adjustment, an undo/r
 
 ### 5.3 Export Image
 
-File: `export_image/export_image_light_mode/code.html`. Route `/editor/export`. Bottom nav: no.
+File: `export_image/export_image_light_mode/code.html`. Route `/export`. Bottom nav: no.
+
+Status: **Implemented** in B3.2 and wired to the export flow in B3.1. See 5.11 for deviations.
 
 Purpose: choose format and file name, then start the export.
 
@@ -486,7 +488,9 @@ Simulated: tab switch plus extension text only. Real logic: build the output byt
 
 ### 5.4 Image Processing
 
-File: `image_processing/image_processing_light_mode/code.html`. Route `/editor/export/processing`. Bottom nav: no.
+File: `image_processing/image_processing_light_mode/code.html`. Route `/export/processing`. Bottom nav: no.
+
+Status: **Implemented** in B3.3 with a simulated progress source. See 5.11 for deviations.
 
 Purpose: blocking progress screen while the export runs.
 
@@ -510,7 +514,9 @@ Simulated: nothing; the page is static. Real logic: drive progress from the enco
 
 ### 5.5 Export Complete
 
-File: `export_complete/export_complete_light_mode/code.html`. Route `/editor/export/complete`. Bottom nav: no.
+File: `export_complete/export_complete_light_mode/code.html`. Route `/export/complete`. Bottom nav: no.
+
+Status: **Implemented** in B3.4, including the in-memory History entry. See 5.11 for deviations.
 
 Purpose: confirm the export, offer share, re-edit or finish.
 
@@ -759,6 +765,28 @@ Everything below is built and visible in the app. Each line says whether it is a
 | 19 | Settings | Switches are real Material switches, off track outlined with `textSecondary` | Deviation | Replaces the B1 checkbox look (E5) |
 | 20 | Editor | The resize lock is 32 px visual inside a 48 px tap area; the slider reset is 48 x 32 | Addition | 48 dp tap-target rule |
 
+### 5.11 Implemented deviations and additions (B3 - Export flow)
+
+| # | Screen | Item | Type | Reason |
+| --- | --- | --- | --- | --- |
+| 1 | Export Image | The preview line uses the mode size estimator: JPG quality 90, decimal MB, so 4000 x 3000 reads `4.8 MB` | Match | The mockup value is reproduced by decision F7 |
+| 2 | Export Image | Format tabs are JPG, PNG and WebP only; HEIC is hidden | Deviation | Decision F6/ D5; no Dart HEIC encoder exists |
+| 3 | Export Image | The file name field validates on submit and shows `Enter a valid file name` inline | Addition | The mockup has no error state (F14) |
+| 4 | Export Image | The name defaults to the source file name without its extension | Addition | Decision F8 |
+| 5 | Export Image | The output size follows the editor rotation (width and height swap) | Match | Decision F15 |
+| 6 | Image Processing | Progress is simulated: about 3500 ms, 50 ms tick, injectable source | Deviation | UI phase only; no encoder exists yet (F9) |
+| 7 | Image Processing | Cancel and the system back button both stop the source and return to Export Image | Deviation | The mockup has no cancel destination (Section 9 row 10) |
+| 8 | Image Processing | Leaving the screen stops the timer; no setState after dispose | Addition | Device and widget tests cover it |
+| 9 | Export Complete | One History entry is added per completed job, even after rebuilds | Addition | Decision F11 |
+| 10 | Export Complete | History labels: `Edited` when there are edits, `Converted` when only the format changed, `Exported` otherwise; category `exported` plus `edited` when both apply | Addition | Decision F11; `HistoryAction.exported` was added for this |
+| 11 | Export Complete | Share shows the coming-soon message | Addition | No share plugin in the UI phase (F12) |
+| 12 | Export Complete | Edit Again returns to the existing editor screen with its edits and undo stack intact | Deviation | The mockup only defines a button; popping back keeps the work (F10) |
+| 13 | Export Complete | Done and the system back button reset the flow and open Home | Deviation | The mockup's Done target is assumed (F10) |
+| 14 | Export Complete | The result preview is the edited photo with the same rotation, flip and colour filters as the editor | Improvement | The mockup shows a plain image |
+| 15 | Export routes | Export screens are top-level siblings of `/editor` (`/export`, `/export/processing`, `/export/complete`) and redirect to Home when no draft is open | Deviation | Decision F4; the mockup paths suggested nesting under the editor |
+| 16 | Export routes | The flow state lives in a keep-alive controller that holds the draft and job, so a direct URL still works | Addition | Decision F5 |
+| 17 | All three screens | Nothing is written, saved, shared or persisted; the job exists in memory only | Match | Scope of the B3 prompt |
+
 ---
 
 ## 6. Navigation & Flow
@@ -772,9 +800,9 @@ flowchart TD
   Settings["/settings (tab)"]
   Premium["/premium"]
   Editor["/editor"]
-  ExportImg["/editor/export"]
-  Processing["/editor/export/processing"]
-  Complete["/editor/export/complete"]
+  ExportImg["/export"]
+  Processing["/export/processing"]
+  Complete["/export/complete"]
 
   Home -->|tab| History
   History -->|tab| Settings
@@ -803,9 +831,9 @@ flowchart TD
 | Settings | `/settings` | Y (index 2) | Bottom nav | Tabs; Premium (Assumed); pickers and external screens (Assumed) |
 | Premium | `/premium` | N | Home PRO pill (Assumed); Settings premium card and purchases rows (Assumed) | Back to the opener |
 | Editor | `/editor` | N | Home buttons and tiles, History row (Assumed) | Back (Assumed: discard guard); Export |
-| Export Image | `/editor/export` | N | Editor "Export" (Assumed) | Back to Editor; Export Image → Processing |
-| Image Processing | `/editor/export/processing` | N | Export Image CTA (Assumed) | Success → Complete (Assumed); Cancel → Export Image (Assumed) |
-| Export Complete | `/editor/export/complete` | N | Processing success (Assumed) | Share (system); Edit Again → Editor (Assumed); Done → Home (Assumed) |
+| Export Image | `/export` | N | Editor "Export" | Back to Editor; Export Image → Processing |
+| Image Processing | `/export/processing` | N | Export Image CTA | Success → Complete; Cancel or back → Export Image |
+| Export Complete | `/export/complete` | N | Processing success | Share (coming soon); Edit Again → Editor; Done or back → Home |
 
 Rules:
 
@@ -1031,7 +1059,7 @@ Rules: UI prompts must not put logic in widgets. No feature imports another feat
 | A1 | Mockup analysis + README (done) | - | This document |
 | B1 | Foundation + Home, History, Settings, Premium (done; absorbs A2 to A5) | A1 | Theme, router, shared widgets, fonts, mock photos, four screens, tests |
 | B2 | Universal Editor UI (done; absorbs the old B2 and B3) | B1 | Top bar, canvas with preview, dock, 10 tools, all panels, undo/redo, discard dialog |
-| B3 | Export Image, Image Processing and Export Complete UI | B2 | Three export screens: format and name, progress, success |
+| B3 | Export Image, Image Processing and Export Complete UI (done) | B2 | Three export screens: format and name, progress, success |
 | B4 | Cross-screen UI QA: dark mode, small screens, spacing, accessibility | B1-B3 | Fixed defects, one QA report, no new screens |
 | C1 | Image pick and camera + permissions | B10 | Picker service, permission flows |
 | C2 | Settings persistence | C1 | Store, read and apply all settings |
