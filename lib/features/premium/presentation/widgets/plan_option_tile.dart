@@ -4,9 +4,12 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/ui/material_export.dart';
+import '../../domain/plan_price.dart';
+import '../../domain/plan_prices_state.dart';
 import '../../domain/premium_plan.dart';
+import 'plan_price_column.dart';
 
-/// Selectable plan card with name, period line and store column.
+/// Selectable plan card with name, period line and price.
 class PlanOptionTile extends StatelessWidget {
   /// Creates a plan card.
   const PlanOptionTile({
@@ -14,6 +17,8 @@ class PlanOptionTile extends StatelessWidget {
     required this.plan,
     required this.selected,
     required this.onTap,
+    required this.status,
+    this.price,
   });
 
   /// Plan shown by the card.
@@ -25,6 +30,23 @@ class PlanOptionTile extends StatelessWidget {
   /// Tap handler.
   final VoidCallback onTap;
 
+  /// Status of the price request.
+  final PlanPricesStatus status;
+
+  /// Loaded price of this plan, or null.
+  final PlanPrice? price;
+
+  String get _subtitle {
+    final equivalent = price?.formattedMonthlyEquivalent;
+    if (status == PlanPricesStatus.loaded &&
+        plan == PremiumPlan.yearly &&
+        equivalent != null) {
+      return '${AppStrings.periodYearlyPlain} · '
+          '${AppStrings.aboutMonthly(equivalent)}';
+    }
+    return plan.periodLine;
+  }
+
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
@@ -33,9 +55,6 @@ class PlanOptionTile extends StatelessWidget {
         ? (isDark ? tokens.surfaceElevated : tokens.surfaceSelected)
         : (isDark ? tokens.surface : tokens.surfaceSecondary);
     final borderColor = selected ? tokens.onSurface : tokens.outline;
-    final captionColor = plan == PremiumPlan.yearly && isDark
-        ? tokens.accent
-        : tokens.textSecondary;
 
     return Semantics(
       button: true,
@@ -61,8 +80,8 @@ class PlanOptionTile extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Wrap(
-                        spacing: 8,
-                        runSpacing: 2,
+                        spacing: AppSpacing.gutterSm,
+                        runSpacing: AppSpacing.gutterXs,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Text(
@@ -78,9 +97,9 @@ class PlanOptionTile extends StatelessWidget {
                             ),
                         ],
                       ),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: AppSpacing.gutterXs),
                       Text(
-                        plan.periodLine,
+                        _subtitle,
                         style: AppTypography.labelSm.copyWith(
                           color: tokens.textSecondary,
                         ),
@@ -91,26 +110,11 @@ class PlanOptionTile extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: AppSpacing.gutterSm),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      AppStrings.googlePlay,
-                      style: AppTypography.titleMd.copyWith(
-                        color: tokens.onSurface,
-                        fontFeatures: AppTypography.tabularMd.fontFeatures,
-                      ),
-                      maxLines: 1,
-                    ),
-                    Text(
-                      plan.storeCaption,
-                      style: AppTypography.labelSm.copyWith(
-                        color: captionColor,
-                      ),
-                      maxLines: 1,
-                    ),
-                  ],
+                PlanPriceColumn(
+                  plan: plan,
+                  price: price,
+                  status: status,
+                  onSelectedCard: selected,
                 ),
               ],
             ),
@@ -131,7 +135,10 @@ class _Badge extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.gutterSm,
+        vertical: 2,
+      ),
       decoration: BoxDecoration(
         color: highlighted ? tokens.accent : tokens.surface,
         borderRadius: BorderRadius.circular(AppRadius.full),

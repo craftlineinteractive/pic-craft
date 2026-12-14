@@ -3,6 +3,7 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/ui/material_export.dart';
+import '../../domain/plan_prices_state.dart';
 import '../../domain/premium_plan.dart';
 import 'plan_option_tile.dart';
 
@@ -13,6 +14,7 @@ class PlanSelector extends StatelessWidget {
     super.key,
     required this.selected,
     required this.onSelected,
+    required this.prices,
   });
 
   /// Active plan.
@@ -20,6 +22,9 @@ class PlanSelector extends StatelessWidget {
 
   /// Called with the tapped plan.
   final ValueChanged<PremiumPlan> onSelected;
+
+  /// Price state shared by the three cards.
+  final PlanPricesState prices;
 
   @override
   Widget build(BuildContext context) {
@@ -38,6 +43,8 @@ class PlanSelector extends StatelessWidget {
           PlanOptionTile(
             plan: plan,
             selected: plan == selected,
+            status: prices.status,
+            price: prices.priceOf(plan),
             onTap: () => onSelected(plan),
           ),
         ],

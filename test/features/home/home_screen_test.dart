@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:piccraft/app/app.dart';
+import 'package:piccraft/features/premium/application/plan_prices_controller.dart';
+import 'package:piccraft/features/premium/data/mock/mock_plan_prices_source.dart';
 import 'package:piccraft/app/theme/app_theme.dart';
 import 'package:piccraft/core/constants/app_strings.dart';
 import 'package:piccraft/core/ui/material_export.dart';
@@ -59,7 +61,13 @@ void main() {
   });
 
   testWidgets('PRO pill opens the Premium screen', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: PicCraftApp()));
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        planPricesSourceProvider.overrideWithValue(
+          const MockPlanPricesSource(delay: Duration.zero),
+        ),
+      ],
+      child: const PicCraftApp()));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text(AppStrings.pro));

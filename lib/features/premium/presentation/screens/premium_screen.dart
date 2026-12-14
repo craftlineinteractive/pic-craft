@@ -10,6 +10,7 @@ import '../../../../core/ui/material_export.dart';
 import '../../../../core/utils/coming_soon.dart';
 import '../../../../core/widgets/app_icon_button.dart';
 import '../../../../core/widgets/app_top_bar.dart';
+import '../../application/plan_prices_controller.dart';
 import '../../application/selected_plan_provider.dart';
 import '../widgets/plan_selector.dart';
 import '../widgets/premium_benefits_section.dart';
@@ -25,6 +26,7 @@ class PremiumScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final tokens = context.tokens;
     final plan = ref.watch(selectedPlanProvider);
+    final prices = ref.watch(planPricesControllerProvider);
     return Scaffold(
       backgroundColor: tokens.background,
       body: Column(
@@ -52,26 +54,38 @@ class PremiumScreen extends ConsumerWidget {
             ],
           ),
           Expanded(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.pageMargin,
-                AppSpacing.gutterMd,
-                AppSpacing.pageMargin,
-                AppSpacing.gutterXl,
-              ),
-              children: [
-                const PremiumIntro(),
-                const SizedBox(height: AppSpacing.gutterLg),
-                const PremiumBenefitsSection(),
-                const SizedBox(height: AppSpacing.gutterLg),
-                PlanSelector(
-                  selected: plan,
-                  onSelected: (next) =>
-                      ref.read(selectedPlanProvider.notifier).select(next),
+            child: SafeArea(
+              top: false,
+              left: false,
+              right: false,
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.pageMargin,
+                  AppSpacing.gutterMd,
+                  AppSpacing.pageMargin,
+                  AppSpacing.gutterXl,
                 ),
-                const SizedBox(height: AppSpacing.gutterLg),
-                PurchaseCtaSection(plan: plan),
-              ],
+                children: [
+                  const PremiumIntro(),
+                  const SizedBox(height: AppSpacing.gutterLg),
+                  const PremiumBenefitsSection(),
+                  const SizedBox(height: AppSpacing.gutterLg),
+                  PlanSelector(
+                    selected: plan,
+                    prices: prices,
+                    onSelected: (next) =>
+                        ref.read(selectedPlanProvider.notifier).select(next),
+                  ),
+                  const SizedBox(height: AppSpacing.gutterLg),
+                  PurchaseCtaSection(
+                    plan: plan,
+                    status: prices.status,
+                    onRetry: ref
+                        .read(planPricesControllerProvider.notifier)
+                        .retry,
+                  ),
+                ],
+              ),
             ),
           ),
         ],

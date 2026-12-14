@@ -249,6 +249,26 @@ abstract final class AppStrings {
 
   static const String continueWithPro = 'Continue with PRO · ';
 
+  static const String loadingPrice = 'Loading price';
+
+  static const String priceUnavailable = 'Unavailable';
+
+  static const String perYear = 'per year';
+
+  static const String perMonth = 'per month';
+
+  static const String perWeek = 'per week';
+
+  static const String periodYearlyPlain = 'Every year';
+
+  static const String plansErrorTitle = "Couldn't load plans";
+
+  static const String plansErrorBody = 'Check your connection and try again.';
+
+  static const String retry = 'Retry';
+
+  static String aboutMonthly(String price) => 'about $price / month';
+
   static String billingDisclosure(String period) =>
       'Billed $period via Google Play. Subscription automatically renews '
       'unless cancelled. You can manage or cancel your subscription through '

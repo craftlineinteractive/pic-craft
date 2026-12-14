@@ -6,10 +6,15 @@ import 'package:piccraft/core/constants/app_icons.dart';
 import 'package:piccraft/core/constants/app_strings.dart';
 import 'package:piccraft/core/ui/material_export.dart';
 import 'package:piccraft/features/home/presentation/screens/home_screen.dart';
+import 'package:piccraft/features/premium/application/plan_prices_controller.dart';
+import 'package:piccraft/features/premium/data/mock/mock_plan_prices_source.dart';
 import 'package:piccraft/features/premium/presentation/screens/premium_screen.dart';
+
+const _fastSource = MockPlanPricesSource(delay: Duration.zero);
 
 Widget _harness() {
   return ProviderScope(
+    overrides: [planPricesSourceProvider.overrideWithValue(_fastSource)],
     child: MaterialApp(theme: buildLightTheme(), home: const PremiumScreen()),
   );
 }
@@ -61,7 +66,12 @@ void main() {
 
   testWidgets('back from a pushed Premium returns to Home', (tester) async {
     await _setTallPhone(tester);
-    await tester.pumpWidget(const ProviderScope(child: PicCraftApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [planPricesSourceProvider.overrideWithValue(_fastSource)],
+        child: const PicCraftApp(),
+      ),
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.text(AppStrings.pro));

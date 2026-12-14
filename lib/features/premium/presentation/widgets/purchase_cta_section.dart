@@ -7,29 +7,50 @@ import '../../../../core/ui/material_export.dart';
 import '../../../../core/utils/coming_soon.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_icon_button.dart';
+import '../../domain/plan_prices_state.dart';
 import '../../domain/premium_plan.dart';
+import 'plans_error_banner.dart';
 import '../../../../app/theme/app_sizes.dart';
 
 /// CTA, billing disclosure, trust badges and legal links.
 class PurchaseCtaSection extends StatelessWidget {
   /// Creates the purchase section.
-  const PurchaseCtaSection({super.key, required this.plan});
+  const PurchaseCtaSection({
+    super.key,
+    required this.plan,
+    required this.status,
+    required this.onRetry,
+  });
 
   /// Active plan.
   final PremiumPlan plan;
 
+  /// Status of the price request.
+  final PlanPricesStatus status;
+
+  /// Reload handler of the error banner.
+  final VoidCallback onRetry;
+
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
+    final canBuy = status == PlanPricesStatus.loaded;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (status == PlanPricesStatus.error) ...[
+          PlansErrorBanner(onRetry: onRetry),
+          const SizedBox(height: AppSpacing.gutterSm),
+        ],
         AppButton(
           label: '${AppStrings.continueWithPro}${plan.label}',
-          onPressed: () => showComingSoon(
-            context,
-            '${AppStrings.continueWithPro}${plan.label}',
-          ),
+          disabledOpacity: 0.35,
+          onPressed: canBuy
+              ? () => showComingSoon(
+                  context,
+                  '${AppStrings.continueWithPro}${plan.label}',
+                )
+              : null,
         ),
         const SizedBox(height: AppSpacing.gutterSm),
         Text(

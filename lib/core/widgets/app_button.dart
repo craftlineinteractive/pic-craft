@@ -49,6 +49,7 @@ class AppButton extends StatelessWidget {
     this.variant = AppButtonVariant.primary,
     this.size = AppButtonSize.h48,
     this.expand = true,
+    this.disabledOpacity = 0.4,
   });
 
   /// Button label.
@@ -68,6 +69,9 @@ class AppButton extends StatelessWidget {
 
   /// Fills the available width.
   final bool expand;
+
+  /// Opacity applied when [onPressed] is null.
+  final double disabledOpacity;
 
   double get _height => switch (size) {
     AppButtonSize.h36 => AppSizes.control36,
@@ -117,7 +121,7 @@ class AppButton extends StatelessWidget {
         : AppSpacing.gutterLg;
 
     return Opacity(
-      opacity: onPressed == null ? 0.4 : 1,
+      opacity: onPressed == null ? disabledOpacity : 1,
       child: SizedBox(
         height: _height,
         width: expand ? double.infinity : null,
