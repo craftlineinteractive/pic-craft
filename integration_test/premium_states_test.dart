@@ -145,6 +145,9 @@ void main() {
 
     await setSmall(tester, small: false);
     await setMode(tester, dark: false);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text(AppStrings.retry));
+    await tester.pumpAndSettle();
     await tester.tap(find.text(AppStrings.retry));
     await tester.pump();
     expect(

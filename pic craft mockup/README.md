@@ -15,7 +15,7 @@ Single source of truth for the PicCraft UI build. Every later prompt (A2, A3, B1
 | Target platform | Android-first (assumed: the Premium screen uses Google Play Billing and copy names Google Play). iOS is built but its billing is undecided - see Section 9 |
 | Design source | 8 Google Stitch screens exported as Tailwind HTML into `pic craft mockup/`, each in light and dark mode |
 | Strategy | UI first: build every screen with static mock data (B-series), then add logic (C-series). No logic inside widgets during the UI phase |
-| Current state | B1, B2 and B3 complete: theme, router, shared widgets, fonts and mock photos are in place; Home, History, Settings, Premium and the Universal Editor are built; the export flow (Export Image, Image Processing, Export Complete) runs on in-memory state with a simulated progress timer and adds one History entry per export. Cross-screen QA is B4 |
+| Current state | UI series complete (B1 to B4): theme, router, shared widgets, fonts and mock photos are in place; Home, History, Settings, Premium and the Universal Editor are built; the export flow (Export Image, Image Processing, Export Complete) runs on in-memory state with a simulated progress timer and adds one History entry per export. Cross-screen QA is B4 |
 
 ### How to read this document
 
@@ -65,7 +65,7 @@ Measured on this machine on 12 Dec 2026.
 | minSdk | 24 | built APK badging |
 | targetSdk | 36 | built APK badging |
 | compileSdk | 36 (Flutter default, `flutter.compileSdkVersion`) | built APK badging |
-| Android label | `PicCraft: Image Editor & Tools` | `android/app/src/main/AndroidManifest.xml` |
+| Android label | `PicCraft`, from `@string/app_name` | `android/app/src/main/AndroidManifest.xml`, `res/values/strings.xml` |
 | MainActivity | `android/app/src/main/kotlin/com/craftlineinteractive/piccraft/MainActivity.kt` | file tree |
 | iOS | `ios/` exists, bundle ID `com.craftlineinteractive.piccraft`, display name `PicCraft: Image Editor & Tools`, not buildable on this Windows host | `ios/Runner.xcodeproj/project.pbxproj`, `ios/Runner/Info.plist` |
 | `lib/main.dart` | One `MainApp` widget, `MaterialApp` showing centered "Hello World!"; imports `package:material_ui/material_ui.dart` | `lib/main.dart` |
@@ -661,6 +661,8 @@ File: `premium/premium_light_mode/code.html`. Route `/premium`. Bottom nav: no.
 
 Status: **Implemented** in B1.4. See 5.9 for deviations.
 
+Status: **Implemented** in B1.4; price states added in B4.2. See 5.12.
+
 Purpose: sell the PRO subscription with Google Play Billing.
 
 Regions (padding 16 horizontal, 16 top, 32 bottom, 24 gaps):
@@ -786,6 +788,36 @@ Everything below is built and visible in the app. Each line says whether it is a
 | 15 | Export routes | Export screens are top-level siblings of `/editor` (`/export`, `/export/processing`, `/export/complete`) and redirect to Home when no draft is open | Deviation | Decision F4; the mockup paths suggested nesting under the editor |
 | 16 | Export routes | The flow state lives in a keep-alive controller that holds the draft and job, so a direct URL still works | Addition | Decision F5 |
 | 17 | All three screens | Nothing is written, saved, shared or persisted; the job exists in memory only | Match | Scope of the B3 prompt |
+
+### 5.12 Implemented deviations and additions (B4 - UI series close-out)
+
+Premium plan prices (decisions H1 and H2):
+
+| # | Item | Type | Reason |
+| --- | --- | --- | --- |
+| 1 | Plan prices have three states: loading, loaded, error | Addition | The mockup has no price model; H1 |
+| 2 | The price source is injectable; the default is a MOCK with a 600 ms delay in `features/premium/data/mock` | Addition | The real billing prompt replaces the source only |
+| 3 | Loaded cards show the price and a caption (`per year`, `per month`, `per week`) instead of `Google Play` and its caption | Deviation | H2; the Google Play wording stays in the trust row and disclosure |
+| 4 | Yearly subtitle becomes `Every year · about $2.50 / month` when a monthly equivalent exists | Deviation | H2 |
+| 5 | Loading shows static skeleton bars and a disabled purchase button at 35 percent opacity | Addition | H1; no animation in the UI phase |
+| 6 | Error shows `Unavailable` in each card and an inline banner with Retry above the button | Addition | H1 |
+| 7 | The skeleton uses a stronger bar colour on the selected card | Addition | At the default colour the bars were invisible on `surfaceSelected` |
+
+Other B4 changes:
+
+| # | Item | Type | Reason |
+| --- | --- | --- | --- |
+| 8 | Launcher label and app title are `PicCraft`, from `@string/app_name` | Deviation | H4 |
+| 9 | Size literals replaced by role-matched tokens; 12 one-offs remain: ink ripple radii (20, 24), border widths (1, 2), a 2 px text gap, the 64 px tool width | Match | Pixel-identical golden comparison, H5 |
+| 10 | Settings PRO card stacks its button under the text at large font scales | Addition | At scale 2.0 the button squeezed the text to one character per line |
+| 11 | Premium list respects the bottom system inset | Addition | The purchase button sat under the navigation bar |
+| 12 | Tap-target and label checks use a documented allowlist for mockup-mandated heights (36, 40, 44) | Deviation | The mockup fixes those heights; listed as accepted exceptions |
+
+Accessibility results (B4.3):
+
+- Automated checks pass on Home, History, Settings, Premium (loading, loaded, error), the editor, Export Image and the discard dialog, in light and dark.
+- WCAG contrast: every text pair reaches 4.5 to 1. Two accepted exceptions: `outlineStrong/surface` (1.48 light, 1.63 dark; decorative border) and `textDisabled/surface` (2.56 light, 2.20 dark; disabled text is exempt). Token values did not change.
+- Font scale 2.0: no overflow errors. All screens stay usable except the Settings PRO card, fixed above. The editor dock stays usable, so no text clamp was added (H9 not applied).
 
 ---
 
@@ -989,6 +1021,35 @@ Rules: no screen reaches into another screen's widgets; anything used twice goes
 
 This closes Section 9 rows 1, 2 (kept as designed), 3, 6, 7, 14, 15, 16, 17, 18, 19 and 20. Rows 4, 5, 8, 9, 10, 11, 12 and 13 stay open for the editor, export and billing prompts.
 
+### 9.2 Decisions adopted in B4
+
+| ID | Decision | Adopted answer |
+| --- | --- | --- |
+| H1 | Plan price states | `PlanPricesStatus` loading, loaded, error; injectable source; keep-alive controller; retry reloads; error only reachable through test overrides |
+| H2 | Price display | Price and period caption replace the store column; yearly shows a monthly equivalent; mock prices `$29.99` / `$4.99` / `$1.99` |
+| H3 | Accessibility | Tap target, label and contrast checks in tests; WCAG table for token pairs; no token changed; exceptions listed in 5.12 |
+| H4 | Launcher label | `PicCraft` through `@string/app_name`; icon and splash stay open |
+| H5 | Token refactor | Role-based mapping; temporary goldens proved zero pixel change; 12 one-offs listed |
+| H6 | OS back | Verified with real key events and edge gestures in three-button and gesture navigation |
+| H7 | Empty phase | No empty commits; every phase changed tracked files |
+| H8 | C-series order | Rewritten to the vertical-slice order in Section 11 |
+| H9 | Editor text clamp | Not applied: the dock stays usable at font scale 2.0 |
+
+OS back, verified on emulator-5554 with `adb shell input keyevent KEYCODE_BACK` and edge swipes:
+
+| From | Result | Three-button | Gesture |
+| --- | --- | --- | --- |
+| Home | App leaves the foreground | Pass | Pass |
+| History tab | Home | Pass | not run |
+| Settings tab | Home | Pass | not run |
+| Premium | Home | Pass | not run |
+| Editor, no edits | Previous screen | Pass | Pass |
+| Editor with edits | Discard dialog, then the dialog closes and the editor stays | Pass | Pass |
+| History item sheet | Sheet closes, History stays | Pass | not run |
+| Export Image | Editor with edits intact | Pass | not run |
+| Processing | Cancels to Export Image with format and name intact | Pass | Pass |
+| Export Complete | Home, flow reset, new History entry | Pass | not run |
+
 ---
 
 ## 10. Target Architecture & Folder Structure
@@ -1061,20 +1122,26 @@ Rules: UI prompts must not put logic in widgets. No feature imports another feat
 | B2 | Universal Editor UI (done; absorbs the old B2 and B3) | B1 | Top bar, canvas with preview, dock, 10 tools, all panels, undo/redo, discard dialog |
 | B3 | Export Image, Image Processing and Export Complete UI (done) | B2 | Three export screens: format and name, progress, success |
 | B4 | Cross-screen UI QA: dark mode, small screens, spacing, accessibility | B1-B3 | Fixed defects, one QA report, no new screens |
-| C1 | Image pick and camera + permissions | B10 | Picker service, permission flows |
-| C2 | Settings persistence | C1 | Store, read and apply all settings |
-| C3 | History storage | C1 | Local history list, groups, search, sort, delete, clear |
-| C4 | Editor state with undo/redo | C3 | Edit state and command stack |
-| C5 | Adjust, crop, rotate, flip, resize | C4 | Working geometry and adjustment pipeline |
-| C6 | Filters | C5 | Filter pipeline with previews |
-| C7 | Blur | C6 | Normal, background, radial, selective |
-| C8 | Text, watermark, draw | C5 | Overlay editing and rendering |
-| C9 | Background tools, border, frame, pixelate, mosaic | C8 | Remaining tools, or a documented cut |
-| C10 | Export: encode, quality, save to gallery, share | C5 | Encoder and MediaStore save |
-| C11 | Processing progress, cancel, completion | C10 | Real progress, cancel, completion flow |
-| C12 | Billing (PRO) | C2 | Play Billing, entitlements, restore |
-| C13 | Ads and consent (if kept) | C12 | Ad slots, consent flow |
-| C14 | Release polish | all C | Icons, splash, store assets, crash-free check |
+| C1 | Settings and theme persistence | B4 | Store, read and apply all settings. Small, and it proves the persistence pattern |
+| C2 | Image sources: photo picker and camera with permissions | C1 | Real sessions with real dimensions and format; the mock 4000x3000 constants go away |
+| C3 | Real export v1 | C2 | Apply adjust, rotate, flip and resize; encode JPG, PNG and WebP; save to `Pictures/PicCraft` through MediaStore; real progress with cancel; real Share. Includes the encoding-approach decision (native Android versus Dart isolates) from a measured 12-megapixel prototype |
+| C4 | History persistence with real files and thumbnails | C3 | Plus Save to Gallery, Delete and View Image Details |
+| C5 | Crop | C2 | Overlay and engine |
+| C6 | Filters | C3 | Filter pipeline with previews |
+| C7 | Blur variants | C6 | Normal, background, radial, selective |
+| C8 | Text and Watermark | C5 | Overlay editing and rendering |
+| C9 | Draw | C8 | Canvas and strokes |
+| C10 | Background tools | C9 | Scope decision first: removal needs an ML model or a paid API |
+| C11 | More tools: Border, Frame, Pixelate, Mosaic | C9 | Remaining tools, or a documented cut |
+| C12 | Billing (Google Play) | C3 | Replaces the mock plan prices source |
+| C13 | Ads and consent | C12 | Only if ads are in v1 |
+| C14 | Release | all C | Launcher icon, splash, store assets, signing, privacy policy, R8/proguard, performance on real devices |
+
+Notes for the C-series:
+
+- The export draft must not hold decoded bitmaps. Reset it when the editor is disposed.
+- Compress, convert and bulk have no designed UI. Decide their scope before any C prompt includes them.
+- HEIC stays hidden until a native encoder is verified.
 
 A2 to A5 were absorbed into B1 because the four screens cannot be built without the foundation. The order of C1 onwards is proposed, not final.
 
