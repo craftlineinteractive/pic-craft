@@ -6,6 +6,8 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_strings.dart';
+import '../../../../core/services/app_info_service.dart';
+import '../../../../core/services/haptics_service.dart';
 import '../../../../core/ui/material_export.dart';
 import '../../../../core/utils/coming_soon.dart';
 import '../../../../core/widgets/app_section_header.dart';
@@ -13,6 +15,7 @@ import '../../../../core/widgets/app_settings_group.dart';
 import '../../../../core/widgets/app_settings_row.dart';
 import '../../../../core/widgets/app_top_bar.dart';
 import '../../application/settings_controller.dart';
+import '../../domain/settings_values.dart';
 import '../widgets/format_sheet.dart';
 import '../widgets/language_sheet.dart';
 import '../widgets/premium_membership_card.dart';
@@ -37,6 +40,8 @@ class SettingsScreen extends ConsumerWidget {
     final values = ref.watch(settingsControllerProvider);
     final themeMode = ref.watch(themeModeProvider);
     final notifier = ref.read(settingsControllerProvider.notifier);
+    final haptics = ref.read(hapticsServiceProvider);
+    final appVersion = ref.watch(appVersionProvider);
 
     return Column(
       children: [
@@ -59,8 +64,10 @@ class SettingsScreen extends ConsumerWidget {
                     onTap: () => showThemeSheet(
                       context,
                       current: themeMode,
-                      onSelected: (mode) =>
-                          notifier.setThemeMode(settingsThemeModeFor(mode)),
+                      onSelected: (mode) {
+                        haptics.selection();
+                        notifier.setThemeMode(settingsThemeModeFor(mode));
+                      },
                     ),
                   ),
                   AppSettingsRow(
@@ -68,8 +75,14 @@ class SettingsScreen extends ConsumerWidget {
                     title: AppStrings.language,
                     value: values.language,
                     showChevron: true,
-                    onTap: () =>
-                        showLanguageSheet(context, selected: values.language),
+                    onTap: () => showLanguageSheet(
+                      context,
+                      selected: values.language,
+                      onSelected: () {
+                        haptics.selection();
+                        notifier.setLanguage(SettingsValues.defaultLanguageCode);
+                      },
+                    ),
                   ),
                 ],
               ),
@@ -97,7 +110,10 @@ class SettingsScreen extends ConsumerWidget {
                     onTap: () => showFormatSheet(
                       context,
                       selected: values.exportFormat,
-                      onSelected: notifier.setExportFormat,
+                      onSelected: (format) {
+                        haptics.selection();
+                        notifier.setExportFormat(format);
+                      },
                     ),
                   ),
                   AppSwitchRow(
@@ -105,14 +121,20 @@ class SettingsScreen extends ConsumerWidget {
                     title: AppStrings.preserveMetadata,
                     subtitle: AppStrings.preserveMetadataBody,
                     value: values.preserveMetadata,
-                    onChanged: notifier.setPreserveMetadata,
+                    onChanged: (value) {
+                      notifier.setPreserveMetadata(value);
+                      haptics.selection();
+                    },
                   ),
                   AppSwitchRow(
                     icon: AppIcons.removeGps,
                     title: AppStrings.removeGps,
                     subtitle: AppStrings.removeGpsBody,
                     value: values.removeGps,
-                    onChanged: notifier.setRemoveGps,
+                    onChanged: (value) {
+                      notifier.setRemoveGps(value);
+                      haptics.selection();
+                    },
                   ),
                   const AppSettingsRow(
                     icon: AppIcons.folder,
@@ -123,7 +145,10 @@ class SettingsScreen extends ConsumerWidget {
                     icon: AppIcons.overwrite,
                     title: AppStrings.confirmOverwrite,
                     value: values.confirmOverwrite,
-                    onChanged: notifier.setConfirmOverwrite,
+                    onChanged: (value) {
+                      notifier.setConfirmOverwrite(value);
+                      haptics.selection();
+                    },
                   ),
                 ],
               ),
@@ -135,14 +160,20 @@ class SettingsScreen extends ConsumerWidget {
                     title: AppStrings.hapticFeedback,
                     subtitle: AppStrings.hapticFeedbackBody,
                     value: values.haptics,
-                    onChanged: notifier.setHaptics,
+                    onChanged: (value) {
+                      notifier.setHaptics(value);
+                      haptics.selection();
+                    },
                   ),
                   AppSwitchRow(
                     icon: AppIcons.keepAwake,
                     title: AppStrings.keepScreenAwake,
                     subtitle: AppStrings.keepScreenAwakeBody,
                     value: values.keepScreenAwake,
-                    onChanged: notifier.setKeepScreenAwake,
+                    onChanged: (value) {
+                      notifier.setKeepScreenAwake(value);
+                      haptics.selection();
+                    },
                   ),
                 ],
               ),
@@ -202,10 +233,10 @@ class SettingsScreen extends ConsumerWidget {
               const AppSectionHeader(label: AppStrings.about),
               AppSettingsGroup(
                 children: [
-                  const AppSettingsRow(
+                  AppSettingsRow(
                     icon: AppIcons.tag,
                     title: AppStrings.appVersion,
-                    value: AppConstants.appVersion,
+                    value: appVersion,
                     useTabularValue: true,
                   ),
                   _comingSoonRow(

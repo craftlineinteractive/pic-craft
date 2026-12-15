@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/theme/app_color_tokens.dart';
 import '../../../../app/theme/app_spacing.dart';
+import '../../../../core/services/haptics_service.dart';
 import '../../../../core/ui/material_export.dart';
 import '../../../../core/utils/coming_soon.dart';
 import '../../../../core/widgets/app_pill_chip.dart';
@@ -49,6 +50,13 @@ class SecondaryToolbar extends ConsumerWidget {
                 selected: subTool.id == activeSubTool.id,
                 tone: AppPillChipTone.toolOption,
                 onTap: () {
+                  final haptics = ref.read(hapticsServiceProvider);
+                  if (subTool.id == 'crop.rotate' ||
+                      subTool.id == 'crop.flip') {
+                    haptics.light();
+                  } else {
+                    haptics.selection();
+                  }
                   final hint = ref
                       .read(editorControllerProvider(fileName).notifier)
                       .selectSubTool(subTool);

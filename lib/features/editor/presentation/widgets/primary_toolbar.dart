@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/theme/app_spacing.dart';
+import '../../../../core/services/haptics_service.dart';
 import '../../../../core/ui/material_export.dart';
 import '../../../../core/utils/coming_soon.dart';
 import '../../application/editor_controller.dart';
@@ -36,6 +37,7 @@ class PrimaryToolbar extends ConsumerWidget {
                 tool: tool,
                 selected: tool == activeTool,
                 onTap: () {
+                  ref.read(hapticsServiceProvider).selection();
                   final hint = ref
                       .read(editorControllerProvider(fileName).notifier)
                       .selectTool(tool);

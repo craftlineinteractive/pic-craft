@@ -7,6 +7,7 @@ import '../../../../app/theme/app_typography.dart';
 import '../../../../app/theme/app_color_tokens.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_strings.dart';
+import '../../../../core/services/haptics_service.dart';
 import '../../../../core/ui/material_export.dart';
 import '../../../../core/utils/file_size_label.dart';
 import '../../../../core/widgets/app_button.dart';
@@ -47,8 +48,10 @@ class _ExportImageScreenState extends ConsumerState<ExportImageScreen> {
     super.dispose();
   }
 
-  void _setFormat(ExportFormat format) =>
-      ref.read(exportFlowControllerProvider.notifier).setFormat(format);
+  void _setFormat(ExportFormat format) {
+    ref.read(hapticsServiceProvider).selection();
+    ref.read(exportFlowControllerProvider.notifier).setFormat(format);
+  }
 
   void _setName(String value) {
     setState(() => _name = value);
@@ -60,6 +63,7 @@ class _ExportImageScreenState extends ConsumerState<ExportImageScreen> {
     if (notifier.startJob() == null) {
       return;
     }
+    ref.read(hapticsServiceProvider).medium();
     context.pushNamed(AppRoutes.exportProcessingName);
   }
 

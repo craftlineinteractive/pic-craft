@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/router/routes.dart';
 import '../../../../app/theme/app_color_tokens.dart';
 import '../../../../core/constants/app_strings.dart';
+import '../../../../core/services/haptics_service.dart';
 import '../../../../core/ui/material_export.dart';
 import '../../../../core/widgets/app_confirm_dialog.dart';
 import '../../../export/application/export_flow_controller.dart';
@@ -97,8 +98,14 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
               canUndo: canUndo,
               canRedo: canRedo,
               onBack: _handleBack,
-              onUndo: notifier.undo,
-              onRedo: notifier.redo,
+              onUndo: () {
+                ref.read(hapticsServiceProvider).light();
+                notifier.undo();
+              },
+              onRedo: () {
+                ref.read(hapticsServiceProvider).light();
+                notifier.redo();
+              },
               onExport: _openExport,
             ),
             Expanded(child: EditorCanvas(fileName: widget.fileName)),

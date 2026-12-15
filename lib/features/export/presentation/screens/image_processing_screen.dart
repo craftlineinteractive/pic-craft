@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -8,9 +10,13 @@ import '../../../../app/theme/app_sizes.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/app_strings.dart';
+import '../../../../core/services/haptics_service.dart';
+import '../../../../core/services/keep_awake_service.dart';
 import '../../../../core/ui/material_export.dart';
 import '../../../editor/presentation/widgets/edited_image_view.dart';
+import '../../../settings/application/settings_controller.dart';
 import '../../application/export_flow_controller.dart';
+import '../../application/processing_keep_awake.dart';
 import '../../application/export_progress_controller.dart';
 import '../widgets/processing_header.dart';
 import '../widgets/processing_progress_block.dart';
@@ -27,6 +33,34 @@ class ImageProcessingScreen extends ConsumerStatefulWidget {
 
 class _ImageProcessingScreenState extends ConsumerState<ImageProcessingScreen> {
   bool _leaving = false;
+  ProcessingKeepAwake? _keepAwake;
+
+  @override
+  void initState() {
+    super.initState();
+    final keepAwake = ProcessingKeepAwake(
+      service: ref.read(keepAwakeServiceProvider),
+      enabled: ref.read(settingsControllerProvider).keepScreenAwake,
+    );
+    _keepAwake = keepAwake;
+    unawaited(keepAwake.start());
+  }
+
+  @override
+  void dispose() {
+    final keepAwake = _keepAwake;
+    if (keepAwake != null) {
+      unawaited(keepAwake.dispose());
+    }
+    super.dispose();
+  }
+
+  void _releaseKeepAwake() {
+    final keepAwake = _keepAwake;
+    if (keepAwake != null) {
+      unawaited(keepAwake.release());
+    }
+  }
 
   void _goComplete() {
     if (_leaving || !mounted) {
@@ -40,6 +74,8 @@ class _ImageProcessingScreenState extends ConsumerState<ImageProcessingScreen> {
     if (_leaving) {
       return;
     }
+    ref.read(hapticsServiceProvider).light();
+    _releaseKeepAwake();
     ref.read(exportProgressControllerProvider.notifier).cancel();
     setState(() => _leaving = true);
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -60,6 +96,7 @@ class _ImageProcessingScreenState extends ConsumerState<ImageProcessingScreen> {
     final progress = ref.watch(exportProgressControllerProvider);
     ref.listen(exportProgressControllerProvider, (previous, next) {
       if (next.status == ExportProgressStatus.completed) {
+        _releaseKeepAwake();
         _goComplete();
       }
     });

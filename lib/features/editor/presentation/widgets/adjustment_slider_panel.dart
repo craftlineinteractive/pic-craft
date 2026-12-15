@@ -5,6 +5,7 @@ import '../../../../app/theme/app_sizes.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_strings.dart';
+import '../../../../core/services/haptics_service.dart';
 import '../../../../core/utils/coming_soon.dart';
 import '../../../../core/ui/material_export.dart';
 import '../../application/editor_controller.dart';
@@ -89,6 +90,7 @@ class AdjustmentSliderPanel extends ConsumerWidget {
               } else {
                 notifier.commitSliderChange();
               }
+              ref.read(hapticsServiceProvider).light();
             },
           ),
         ),

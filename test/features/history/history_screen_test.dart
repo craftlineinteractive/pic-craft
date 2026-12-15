@@ -7,8 +7,11 @@ import 'package:piccraft/core/ui/material_export.dart';
 import 'package:piccraft/features/history/presentation/screens/history_screen.dart';
 import 'package:piccraft/features/history/presentation/widgets/history_item_tile.dart';
 
+import '../../support/settings_test_support.dart';
+
 Widget _harness() {
   return ProviderScope(
+    overrides: settingsTestOverrides(),
     child: MaterialApp(
       theme: buildLightTheme(),
       home: const Scaffold(body: HistoryScreen()),

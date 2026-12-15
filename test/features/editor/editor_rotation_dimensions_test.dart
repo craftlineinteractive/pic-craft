@@ -9,6 +9,8 @@ import 'package:piccraft/features/editor/application/editor_state.dart';
 import 'package:piccraft/features/editor/presentation/screens/editor_screen.dart';
 import 'package:piccraft/features/editor/presentation/widgets/tool_button.dart';
 
+import '../../support/settings_test_support.dart';
+
 void main() {
   late ProviderContainer container;
 
@@ -104,6 +106,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       ProviderScope(
+        overrides: settingsTestOverrides(),
         child: MaterialApp(
           theme: buildLightTheme(),
           home: const EditorScreen(),

@@ -3,9 +3,6 @@ abstract final class AppConstants {
   /// Product name.
   static const String appName = 'PicCraft';
 
-  /// Temporary version string. A real version lookup comes in a later prompt.
-  static const String appVersion = '1.0.0';
-
   /// Widest content column, in logical pixels.
   static const double maxContentWidth = 430;
 

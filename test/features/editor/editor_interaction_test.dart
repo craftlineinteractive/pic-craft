@@ -23,7 +23,7 @@ void main() {
     tester.view.physicalSize = const Size(1236, 2673);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    container = ProviderContainer();
+    container = settingsTestContainer();
     addTearDown(container.dispose);
     await tester.pumpWidget(
       UncontrolledProviderScope(

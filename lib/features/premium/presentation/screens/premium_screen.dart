@@ -6,6 +6,7 @@ import '../../../../app/theme/app_color_tokens.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_strings.dart';
+import '../../../../core/services/haptics_service.dart';
 import '../../../../core/ui/material_export.dart';
 import '../../../../core/utils/coming_soon.dart';
 import '../../../../core/widgets/app_icon_button.dart';
@@ -73,8 +74,10 @@ class PremiumScreen extends ConsumerWidget {
                   PlanSelector(
                     selected: plan,
                     prices: prices,
-                    onSelected: (next) =>
-                        ref.read(selectedPlanProvider.notifier).select(next),
+                    onSelected: (next) {
+                      ref.read(hapticsServiceProvider).selection();
+                      ref.read(selectedPlanProvider.notifier).select(next);
+                    },
                   ),
                   const SizedBox(height: AppSpacing.gutterLg),
                   PurchaseCtaSection(

@@ -5,6 +5,7 @@ import '../../../../app/theme/app_color_tokens.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_strings.dart';
+import '../../../../core/services/haptics_service.dart';
 import '../../../../core/ui/material_export.dart';
 import '../../../../core/widgets/app_empty_state.dart';
 import '../../../../core/widgets/app_icon_button.dart';
@@ -53,8 +54,10 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     return showHistoryOptionsSheet(
       context,
       sort: ref.read(historyControllerProvider).sort,
-      onSort: (sort) =>
-          ref.read(historyControllerProvider.notifier).setSort(sort),
+      onSort: (sort) {
+        ref.read(hapticsServiceProvider).selection();
+        ref.read(historyControllerProvider.notifier).setSort(sort);
+      },
       onClearHistory: _clearHistory,
     );
   }
@@ -129,9 +132,12 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
               const SizedBox(height: AppSpacing.gutterSm),
               HistoryFilterTabs(
                 selected: state.filter,
-                onSelected: (filter) => ref
-                    .read(historyControllerProvider.notifier)
-                    .setFilter(filter),
+                onSelected: (filter) {
+                  ref.read(hapticsServiceProvider).selection();
+                  ref
+                      .read(historyControllerProvider.notifier)
+                      .setFilter(filter);
+                },
               ),
             ],
           ),

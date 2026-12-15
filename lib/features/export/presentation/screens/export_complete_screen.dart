@@ -6,6 +6,7 @@ import '../../../../app/theme/app_color_tokens.dart';
 import '../../../../app/theme/app_radius.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/constants/app_constants.dart';
+import '../../../../core/services/haptics_service.dart';
 import '../../../../core/ui/material_export.dart';
 import '../../../../core/utils/coming_soon.dart';
 import '../../../editor/presentation/widgets/edited_image_view.dart';
@@ -48,6 +49,7 @@ class _ExportCompleteScreenState extends ConsumerState<ExportCompleteScreen> {
     if (!isFirst) {
       return;
     }
+    ref.read(hapticsServiceProvider).medium();
     ref
         .read(historyControllerProvider.notifier)
         .addEntry(ExportHistoryMapper.toEntry(job));

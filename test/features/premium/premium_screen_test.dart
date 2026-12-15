@@ -16,7 +16,10 @@ const _fastSource = MockPlanPricesSource(delay: Duration.zero);
 
 Widget _harness() {
   return ProviderScope(
-    overrides: [planPricesSourceProvider.overrideWithValue(_fastSource)],
+    overrides: [
+      ...settingsTestOverrides(),
+      planPricesSourceProvider.overrideWithValue(_fastSource),
+    ],
     child: MaterialApp(theme: buildLightTheme(), home: const PremiumScreen()),
   );
 }

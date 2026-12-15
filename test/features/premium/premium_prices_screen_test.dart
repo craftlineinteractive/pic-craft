@@ -14,6 +14,8 @@ import 'package:piccraft/features/premium/presentation/screens/premium_screen.da
 import 'package:piccraft/features/premium/presentation/widgets/plan_price_skeleton.dart';
 import 'package:piccraft/features/premium/presentation/widgets/plans_error_banner.dart';
 
+import '../../support/settings_test_support.dart';
+
 class _Controlled implements PlanPricesSource {
   final List<Completer<Map<PremiumPlan, PlanPrice>>> calls = [];
 
@@ -47,7 +49,10 @@ Future<_Controlled> _pump(WidgetTester tester) async {
   final source = _Controlled();
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [planPricesSourceProvider.overrideWithValue(source)],
+      overrides: [
+        ...settingsTestOverrides(),
+        planPricesSourceProvider.overrideWithValue(source),
+      ],
       child: MaterialApp(theme: buildLightTheme(), home: const PremiumScreen()),
     ),
   );

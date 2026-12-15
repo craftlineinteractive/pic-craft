@@ -194,7 +194,7 @@ abstract final class AppStrings {
 
   static const String termsOfService = 'Terms of Service';
 
-  static const String versionLine = 'Version ${AppConstants.appVersion}';
+  static String versionLineOf(String version) => 'Version $version';
 
   static const String formatOriginal = 'Original';
 

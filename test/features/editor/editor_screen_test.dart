@@ -9,8 +9,11 @@ import 'package:piccraft/features/editor/presentation/screens/editor_screen.dart
 import 'package:piccraft/features/editor/presentation/widgets/resize_panel.dart';
 import 'package:piccraft/features/editor/presentation/widgets/tool_button.dart';
 
+import '../../support/settings_test_support.dart';
+
 Widget _harness() {
   return ProviderScope(
+    overrides: settingsTestOverrides(),
     child: MaterialApp(
       theme: buildLightTheme(),
       home: const EditorScreen(),
