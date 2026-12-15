@@ -11,13 +11,20 @@ import 'package:piccraft/features/home/presentation/screens/home_screen.dart';
 import 'package:piccraft/features/premium/presentation/screens/premium_screen.dart';
 import 'package:piccraft/features/settings/presentation/screens/settings_screen.dart';
 
+import 'test_overrides.dart';
+
 /// B1 flows on a real device: navigation, filters, sort, clear, switches,
 /// sheets and plan selection.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   Future<void> start(WidgetTester tester) async {
-    await tester.pumpWidget(const ProviderScope(child: PicCraftApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: memorySettingsOverrides(),
+        child: const PicCraftApp(),
+      ),
+    );
     await tester.pumpAndSettle(const Duration(seconds: 1));
   }
 
@@ -127,11 +134,7 @@ void main() {
           .widgetList<Switch>(find.byType(Switch))
           .where((widget) => widget.value)
           .toList();
-      expect(
-        after.length,
-        isNot(before.length),
-        reason: '$title did not flip',
-      );
+      expect(after.length, isNot(before.length), reason: '$title did not flip');
     }
     expect(find.byType(SettingsScreen), findsOneWidget);
   });

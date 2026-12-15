@@ -60,7 +60,7 @@ class SettingsScreen extends ConsumerWidget {
                       context,
                       current: themeMode,
                       onSelected: (mode) =>
-                          ref.read(themeModeProvider.notifier).setMode(mode),
+                          notifier.setThemeMode(settingsThemeModeFor(mode)),
                     ),
                   ),
                   AppSettingsRow(
@@ -86,6 +86,7 @@ class SettingsScreen extends ConsumerWidget {
                       context,
                       value: values.quality,
                       onChanged: notifier.setQuality,
+                      onClosed: notifier.flush,
                     ),
                   ),
                   AppSettingsRow(

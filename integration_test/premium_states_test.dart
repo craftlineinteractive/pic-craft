@@ -14,6 +14,9 @@ import 'package:piccraft/features/premium/domain/plan_prices_state.dart';
 import 'package:piccraft/features/premium/domain/premium_plan.dart';
 import 'package:piccraft/features/premium/presentation/screens/premium_screen.dart';
 import 'package:piccraft/features/premium/presentation/widgets/plans_error_banner.dart';
+import 'package:piccraft/features/settings/application/settings_controller.dart';
+
+import 'test_overrides.dart';
 
 /// Prices the fake source returns.
 const prices = {
@@ -47,7 +50,10 @@ void main() {
   Future<void> start(WidgetTester tester) async {
     source = ControlledSource();
     container = ProviderContainer(
-      overrides: [planPricesSourceProvider.overrideWithValue(source)],
+      overrides: [
+        ...memorySettingsOverrides(),
+        planPricesSourceProvider.overrideWithValue(source),
+      ],
     );
     addTearDown(container.dispose);
     tester.view.physicalSize = const Size(1440, 3120);
@@ -73,8 +79,10 @@ void main() {
 
   Future<void> setMode(WidgetTester tester, {required bool dark}) async {
     container
-        .read(themeModeProvider.notifier)
-        .setMode(dark ? ThemeMode.dark : ThemeMode.light);
+        .read(settingsControllerProvider.notifier)
+        .setThemeMode(
+          settingsThemeModeFor(dark ? ThemeMode.dark : ThemeMode.light),
+        );
     await tester.pumpAndSettle();
   }
 

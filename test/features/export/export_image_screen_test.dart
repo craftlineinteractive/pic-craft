@@ -7,6 +7,7 @@ import 'package:piccraft/core/widgets/app_button.dart';
 import 'package:piccraft/features/editor/domain/editor_edits.dart';
 import 'package:piccraft/features/editor/domain/editor_session.dart';
 import 'package:piccraft/features/editor/presentation/screens/editor_screen.dart';
+
 import 'dart:async';
 
 import 'package:piccraft/features/export/application/export_flow_controller.dart';
@@ -19,6 +20,8 @@ import 'package:piccraft/features/export/presentation/screens/image_processing_s
 import 'package:piccraft/features/settings/application/settings_controller.dart';
 import 'package:piccraft/features/settings/domain/settings_values.dart'
     as settings;
+
+import '../../support/settings_test_support.dart';
 
 /// A progress source that never sends events, so the processing screen stays.
 class _StalledSource implements ExportProgressSource {
@@ -47,8 +50,10 @@ Future<ProviderContainer> start(
   tester.view.physicalSize = const Size(1236, 2673);
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
-  final container = ProviderContainer(
-    overrides: [exportProgressSourceProvider.overrideWithValue(_StalledSource())],
+  final container = settingsTestContainer(
+    overrides: [
+      exportProgressSourceProvider.overrideWithValue(_StalledSource()),
+    ],
   );
   addTearDown(container.dispose);
   if (setting != null) {
@@ -180,7 +185,7 @@ void main() {
     tester.view.devicePixelRatio = 3;
     tester.view.viewInsets = const FakeViewPadding(bottom: 1008);
     addTearDown(tester.view.reset);
-    final container = ProviderContainer();
+    final container = settingsTestContainer();
     addTearDown(container.dispose);
     container.read(exportFlowControllerProvider.notifier).begin(_draft());
     await tester.pumpWidget(

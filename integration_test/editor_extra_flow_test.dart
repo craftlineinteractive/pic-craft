@@ -12,6 +12,8 @@ import 'package:piccraft/features/editor/presentation/screens/editor_screen.dart
 import 'package:piccraft/features/editor/presentation/widgets/tool_button.dart';
 import 'package:piccraft/features/home/presentation/screens/home_screen.dart';
 
+import 'test_overrides.dart';
+
 /// Editor extras on a real device: every slider, undo/redo order, rotation
 /// dimensions and pinch zoom.
 void main() {
@@ -23,7 +25,7 @@ void main() {
   EditorState state() => container.read(editorControllerProvider(fileName));
 
   Future<void> start(WidgetTester tester) async {
-    container = ProviderContainer();
+    container = ProviderContainer(overrides: memorySettingsOverrides());
     addTearDown(container.dispose);
     await tester.pumpWidget(
       UncontrolledProviderScope(
@@ -84,11 +86,7 @@ void main() {
       await tapPill(tester, sliders[i]);
       await tester.drag(find.byType(Slider), const Offset(60, 0));
       await tester.pumpAndSettle();
-      expect(
-        state().edits.valueOf(ids[i]),
-        greaterThan(0),
-        reason: sliders[i],
-      );
+      expect(state().edits.valueOf(ids[i]), greaterThan(0), reason: sliders[i]);
       if (i < 3) {
         expect(
           find.byType(ColorFiltered),
@@ -164,8 +162,9 @@ void main() {
   testWidgets('a pinch zooms and Fit resets the canvas', (tester) async {
     await start(tester);
     final viewer = find.byType(InteractiveViewer);
-    final controller =
-        tester.widget<InteractiveViewer>(viewer).transformationController!;
+    final controller = tester
+        .widget<InteractiveViewer>(viewer)
+        .transformationController!;
     expect(controller.value.getMaxScaleOnAxis(), 1);
 
     final center = tester.getCenter(viewer);

@@ -6,9 +6,16 @@ import 'package:piccraft/features/history/presentation/screens/history_screen.da
 import 'package:piccraft/features/home/presentation/screens/home_screen.dart';
 import 'package:piccraft/features/settings/presentation/screens/settings_screen.dart';
 
+import '../../support/settings_test_support.dart';
+
 void main() {
   testWidgets('shows three tabs and switches between them', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: PicCraftApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: settingsTestOverrides(),
+        child: const PicCraftApp(),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.byType(HomeScreen), findsOneWidget);
@@ -24,7 +31,12 @@ void main() {
   });
 
   testWidgets('back from another tab returns to Home', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: PicCraftApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: settingsTestOverrides(),
+        child: const PicCraftApp(),
+      ),
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.byIcon(AppIcons.history));

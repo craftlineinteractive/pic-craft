@@ -12,6 +12,8 @@ import 'package:piccraft/features/editor/presentation/screens/editor_screen.dart
 import 'package:piccraft/features/editor/presentation/widgets/tool_button.dart';
 import 'package:piccraft/features/home/presentation/screens/home_screen.dart';
 
+import '../../support/settings_test_support.dart';
+
 void main() {
   late ProviderContainer container;
 
@@ -178,7 +180,12 @@ void main() {
     tester.view.physicalSize = const Size(1236, 2673);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(const ProviderScope(child: PicCraftApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: settingsTestOverrides(),
+        child: const PicCraftApp(),
+      ),
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('mountain_landscape.jpg'));
@@ -197,7 +204,12 @@ void main() {
     tester.view.physicalSize = const Size(1236, 2673);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(const ProviderScope(child: PicCraftApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: settingsTestOverrides(),
+        child: const PicCraftApp(),
+      ),
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('mountain_landscape.jpg'));

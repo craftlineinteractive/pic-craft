@@ -11,12 +11,19 @@ import 'package:piccraft/features/export/presentation/screens/export_image_scree
 import 'package:piccraft/features/editor/presentation/widgets/tool_button.dart';
 import 'package:piccraft/features/home/presentation/screens/home_screen.dart';
 
+import 'test_overrides.dart';
+
 /// Editor flows on a real device: tools, sliders, undo, resize, discard.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   Future<void> start(WidgetTester tester) async {
-    await tester.pumpWidget(const ProviderScope(child: PicCraftApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: memorySettingsOverrides(),
+        child: const PicCraftApp(),
+      ),
+    );
     await tester.pumpAndSettle(const Duration(seconds: 1));
   }
 

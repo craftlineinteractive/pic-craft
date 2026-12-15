@@ -17,16 +17,15 @@ import 'package:piccraft/features/export/presentation/screens/export_complete_sc
 import 'package:piccraft/features/export/presentation/screens/export_image_screen.dart';
 import 'package:piccraft/features/export/presentation/screens/image_processing_screen.dart';
 
+import '../../support/settings_test_support.dart';
+
 class FakeSource implements ExportProgressSource {
   final StreamController<ExportProgress> _controller =
       StreamController<ExportProgress>.broadcast();
   bool cancelled = false;
 
   void emit(double fraction) => _controller.add(
-    ExportProgress(
-      fraction: fraction,
-      stage: _stageFor(fraction),
-    ),
+    ExportProgress(fraction: fraction, stage: _stageFor(fraction)),
   );
 
   void finish() => _controller.close();
@@ -71,7 +70,7 @@ Future<Harness> start(WidgetTester tester) async {
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
   final source = FakeSource();
-  final container = ProviderContainer(
+  final container = settingsTestContainer(
     overrides: [exportProgressSourceProvider.overrideWithValue(source)],
   );
   addTearDown(() {
@@ -159,8 +158,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(ExportImageScreen), findsOneWidget);
-    expect(harness.container.read(exportFlowControllerProvider).format,
-        ExportFormat.webp);
+    expect(
+      harness.container.read(exportFlowControllerProvider).format,
+      ExportFormat.webp,
+    );
   });
 
   testWidgets('leaving the screen stops the source', (tester) async {

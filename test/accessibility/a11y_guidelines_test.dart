@@ -14,6 +14,10 @@ import 'package:piccraft/features/editor/domain/editor_session.dart';
 import 'package:piccraft/features/export/application/export_flow_controller.dart';
 import 'package:piccraft/features/export/domain/export_draft.dart';
 import 'package:piccraft/features/premium/application/plan_prices_controller.dart';
+import 'package:piccraft/features/settings/application/settings_controller.dart';
+
+import '../support/settings_test_support.dart';
+
 import 'package:piccraft/features/premium/application/plan_prices_source.dart';
 import 'package:piccraft/features/premium/domain/plan_price.dart';
 import 'package:piccraft/features/premium/domain/premium_plan.dart';
@@ -86,11 +90,13 @@ Future<Harness> start(WidgetTester tester, ThemeMode mode) async {
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
   final source = ControlledPrices();
-  final container = ProviderContainer(
+  final container = settingsTestContainer(
     overrides: [planPricesSourceProvider.overrideWithValue(source)],
   );
   addTearDown(container.dispose);
-  container.read(themeModeProvider.notifier).setMode(mode);
+  container
+      .read(settingsControllerProvider.notifier)
+      .setThemeMode(settingsThemeModeFor(mode));
   await tester.pumpWidget(
     UncontrolledProviderScope(container: container, child: const PicCraftApp()),
   );
@@ -109,7 +115,8 @@ void _visit(SemanticsNode node, void Function(SemanticsNode) visit) {
 /// Checks tap targets, labels and contrast; the first two use an allowlist.
 Future<void> checkGuidelines(WidgetTester tester, String name) async {
   final handle = tester.ensureSemantics();
-  final root = tester.binding.renderViews.first.owner!.semanticsOwner?.rootSemanticsNode;
+  final root =
+      tester.binding.renderViews.first.owner!.semanticsOwner?.rootSemanticsNode;
   expect(root, isNotNull, reason: '$name has a semantics tree');
 
   final small = <String>[];

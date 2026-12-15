@@ -11,6 +11,8 @@ import 'package:piccraft/features/export/application/export_flow_controller.dart
 import 'package:piccraft/features/export/domain/export_draft.dart';
 import 'package:piccraft/features/export/presentation/screens/export_complete_screen.dart';
 
+import '../../support/settings_test_support.dart';
+
 ExportDraft _draft() {
   final session = EditorSession.fromFileName('mountain_landscape.jpg');
   return ExportDraft(
@@ -27,7 +29,7 @@ void main() {
     tester.view.physicalSize = const Size(1236, 2673);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    final container = ProviderContainer();
+    final container = settingsTestContainer();
     addTearDown(container.dispose);
     final flow = container.read(exportFlowControllerProvider.notifier);
     flow.begin(_draft());

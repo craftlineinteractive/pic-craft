@@ -4,11 +4,20 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import 'app/app.dart';
 import 'core/ui/material_export.dart';
+import 'features/settings/application/settings_providers.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   LucideIcons.forceCompileTimeTreeShaking();
-  runApp(const ProviderScope(child: PicCraftApp()));
+  final settingsRepository = await openSettingsRepository();
+  runApp(
+    ProviderScope(
+      overrides: [
+        settingsRepositoryProvider.overrideWithValue(settingsRepository),
+      ],
+      child: const PicCraftApp(),
+    ),
+  );
 }

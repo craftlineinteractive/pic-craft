@@ -11,6 +11,8 @@ import 'package:piccraft/features/home/presentation/screens/home_screen.dart';
 import 'package:piccraft/features/home/presentation/widgets/recent_image_tile.dart';
 import 'package:piccraft/features/premium/presentation/screens/premium_screen.dart';
 
+import '../../support/settings_test_support.dart';
+
 class _EmptyHistoryController extends HistoryController {
   @override
   HistoryState build() => const HistoryState(entries: []);
@@ -61,13 +63,17 @@ void main() {
   });
 
   testWidgets('PRO pill opens the Premium screen', (tester) async {
-    await tester.pumpWidget(ProviderScope(
-      overrides: [
-        planPricesSourceProvider.overrideWithValue(
-          const MockPlanPricesSource(delay: Duration.zero),
-        ),
-      ],
-      child: const PicCraftApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ...settingsTestOverrides(),
+          planPricesSourceProvider.overrideWithValue(
+            const MockPlanPricesSource(delay: Duration.zero),
+          ),
+        ],
+        child: const PicCraftApp(),
+      ),
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.text(AppStrings.pro));

@@ -12,6 +12,8 @@ import 'package:piccraft/features/export/domain/export_draft.dart';
 import 'package:piccraft/features/export/presentation/screens/export_image_screen.dart';
 import 'package:piccraft/features/home/presentation/screens/home_screen.dart';
 
+import '../../support/settings_test_support.dart';
+
 ExportDraft _draft() {
   final session = EditorSession.fromFileName('mountain_landscape.jpg');
   return ExportDraft(
@@ -23,7 +25,7 @@ ExportDraft _draft() {
 
 void main() {
   testWidgets('a null draft sends every export route to Home', (tester) async {
-    final container = ProviderContainer();
+    final container = settingsTestContainer();
     addTearDown(container.dispose);
     await tester.pumpWidget(
       UncontrolledProviderScope(
@@ -48,7 +50,7 @@ void main() {
     tester.view.physicalSize = const Size(1236, 2673);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    final container = ProviderContainer();
+    final container = settingsTestContainer();
     addTearDown(container.dispose);
     await tester.pumpWidget(
       UncontrolledProviderScope(
@@ -76,7 +78,7 @@ void main() {
   });
 
   testWidgets('a draft lets the export route open directly', (tester) async {
-    final container = ProviderContainer();
+    final container = settingsTestContainer();
     addTearDown(container.dispose);
     container.read(exportFlowControllerProvider.notifier).begin(_draft());
     await tester.pumpWidget(

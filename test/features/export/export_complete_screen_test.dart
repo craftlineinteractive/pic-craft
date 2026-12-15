@@ -17,6 +17,8 @@ import 'package:piccraft/features/history/application/history_controller.dart';
 import 'package:piccraft/features/history/domain/history_entry.dart';
 import 'package:piccraft/features/home/presentation/screens/home_screen.dart';
 
+import '../../support/settings_test_support.dart';
+
 ExportDraft _draft({bool changed = false}) {
   final session = EditorSession.fromFileName('mountain_landscape.jpg');
   return ExportDraft(
@@ -41,7 +43,7 @@ Future<Harness> start(
   tester.view.physicalSize = const Size(1236, 2673);
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
-  final container = ProviderContainer();
+  final container = settingsTestContainer();
   addTearDown(container.dispose);
   final flow = container.read(exportFlowControllerProvider.notifier);
   flow.begin(_draft(changed: changed));
@@ -143,7 +145,10 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.byType(HomeScreen), findsOneWidget);
-    expect(harness.container.read(exportFlowControllerProvider).hasDraft, isFalse);
+    expect(
+      harness.container.read(exportFlowControllerProvider).hasDraft,
+      isFalse,
+    );
   });
 
   testWidgets('a second export works after Done', (tester) async {
@@ -158,12 +163,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(ExportImageScreen), findsOneWidget);
     expect(find.text('JPG · 4000 × 3000 px · 4.8 MB'), findsOneWidget);
-    expect(harness.container.read(exportFlowControllerProvider).hasDraft, isTrue);
+    expect(
+      harness.container.read(exportFlowControllerProvider).hasDraft,
+      isTrue,
+    );
   });
 
   testWidgets('a format change alone is Converted', (tester) async {
     final harness = await start(tester, format: ExportFormat.png);
-    final entry = harness.container.read(historyControllerProvider).entries.first;
+    final entry = harness.container
+        .read(historyControllerProvider)
+        .entries
+        .first;
     expect(entry.action, HistoryAction.converted);
     expect(entry.fileName, 'mountain_landscape.png');
   });

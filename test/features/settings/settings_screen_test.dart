@@ -10,7 +10,10 @@ import 'package:piccraft/core/constants/app_strings.dart';
 import 'package:piccraft/core/ui/material_export.dart';
 import 'package:piccraft/features/premium/presentation/screens/premium_screen.dart';
 import 'package:piccraft/features/settings/application/settings_controller.dart';
+import 'package:piccraft/features/settings/application/settings_providers.dart';
 import 'package:piccraft/features/settings/presentation/screens/settings_screen.dart';
+
+import '../../support/settings_test_support.dart';
 
 Widget _harness({ProviderContainer? container}) {
   final app = MaterialApp(
@@ -18,7 +21,7 @@ Widget _harness({ProviderContainer? container}) {
     home: const Scaffold(body: SettingsScreen()),
   );
   if (container == null) {
-    return ProviderScope(child: app);
+    return ProviderScope(overrides: settingsTestOverrides(), child: app);
   }
   return UncontrolledProviderScope(container: container, child: app);
 }
@@ -49,7 +52,7 @@ void main() {
 
   testWidgets('toggling Remove GPS updates the value', (tester) async {
     await _setPhoneSize(tester);
-    final container = ProviderContainer();
+    final container = settingsTestContainer();
     addTearDown(container.dispose);
 
     await tester.pumpWidget(_harness(container: container));
@@ -64,7 +67,7 @@ void main() {
 
   testWidgets('theme sheet applies Dark immediately', (tester) async {
     await _setPhoneSize(tester);
-    final container = ProviderContainer();
+    final container = settingsTestContainer();
     addTearDown(container.dispose);
 
     await tester.pumpWidget(_harness(container: container));
@@ -81,13 +84,17 @@ void main() {
 
   testWidgets('theme sheet works inside the router shell', (tester) async {
     await _setPhoneSize(tester);
-    await tester.pumpWidget(ProviderScope(
-      overrides: [
-        planPricesSourceProvider.overrideWithValue(
-          const MockPlanPricesSource(delay: Duration.zero),
-        ),
-      ],
-      child: const PicCraftApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ...settingsTestOverrides(),
+          planPricesSourceProvider.overrideWithValue(
+            const MockPlanPricesSource(delay: Duration.zero),
+          ),
+        ],
+        child: const PicCraftApp(),
+      ),
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.byIcon(AppIcons.settings));
@@ -102,15 +109,44 @@ void main() {
     expect(find.text(AppStrings.dark), findsOneWidget);
   });
 
+  testWidgets('closing the quality sheet flushes the pending quality', (
+    tester,
+  ) async {
+    await _setPhoneSize(tester);
+    final repo = RecordingSettingsRepository();
+    final container = ProviderContainer(
+      overrides: [settingsRepositoryProvider.overrideWithValue(repo)],
+    );
+    addTearDown(container.dispose);
+    await tester.pumpWidget(_harness(container: container));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text(AppStrings.defaultImageQuality));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(Slider), const Offset(-120, 0));
+    await tester.pump();
+    expect(repo.saves, isEmpty);
+    await tester.tapAt(const Offset(20, 30));
+    await tester.pumpAndSettle();
+
+    expect(repo.flushCalls, 1);
+    expect(repo.saves, isNotEmpty);
+    expect(container.read(settingsControllerProvider).quality, isNot(90));
+  });
+
   testWidgets('Manage Premium opens the Premium screen', (tester) async {
     await _setPhoneSize(tester);
-    await tester.pumpWidget(ProviderScope(
-      overrides: [
-        planPricesSourceProvider.overrideWithValue(
-          const MockPlanPricesSource(delay: Duration.zero),
-        ),
-      ],
-      child: const PicCraftApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ...settingsTestOverrides(),
+          planPricesSourceProvider.overrideWithValue(
+            const MockPlanPricesSource(delay: Duration.zero),
+          ),
+        ],
+        child: const PicCraftApp(),
+      ),
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.byIcon(AppIcons.settings));

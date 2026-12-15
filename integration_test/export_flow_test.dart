@@ -21,6 +21,8 @@ import 'package:piccraft/features/export/presentation/screens/image_processing_s
 import 'package:piccraft/features/history/presentation/screens/history_screen.dart';
 import 'package:piccraft/features/home/presentation/screens/home_screen.dart';
 
+import 'test_overrides.dart';
+
 /// A quick progress source for the device tests.
 class FastSource implements ExportProgressSource {
   const FastSource();
@@ -71,7 +73,10 @@ void main() {
     ExportProgressSource source = const FastSource(),
   }) async {
     container = ProviderContainer(
-      overrides: [exportProgressSourceProvider.overrideWithValue(source)],
+      overrides: [
+        ...memorySettingsOverrides(),
+        exportProgressSourceProvider.overrideWithValue(source),
+      ],
     );
     addTearDown(container.dispose);
     await tester.pumpWidget(
@@ -139,7 +144,10 @@ void main() {
 
     await openExportImage(tester);
     expect(find.text('JPG · 3000 × 4000 px · 4.8 MB'), findsOneWidget);
-    expect(find.widgetWithText(TextField, 'mountain_landscape'), findsOneWidget);
+    expect(
+      find.widgetWithText(TextField, 'mountain_landscape'),
+      findsOneWidget,
+    );
 
     await tester.tap(find.text('PNG'));
     await tester.pumpAndSettle();
@@ -237,22 +245,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(EditorScreen), findsOneWidget);
     expect(
-      container.read(editorControllerProvider(fileName)).edits.valueOf(
-        'adjust.brightness',
-      ),
+      container
+          .read(editorControllerProvider(fileName))
+          .edits
+          .valueOf('adjust.brightness'),
       brightness,
     );
-    expect(
-      container.read(editorControllerProvider(fileName)).canUndo,
-      isTrue,
-    );
+    expect(container.read(editorControllerProvider(fileName)).canUndo, isTrue);
 
     await tester.tap(find.byIcon(AppIcons.undo));
     await tester.pumpAndSettle();
     expect(
-      container.read(editorControllerProvider(fileName)).edits.valueOf(
-        'adjust.brightness',
-      ),
+      container
+          .read(editorControllerProvider(fileName))
+          .edits
+          .valueOf('adjust.brightness'),
       0,
     );
 
@@ -282,10 +289,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(HomeScreen), findsOneWidget);
     expect(find.text('saved_to_history.png'), findsWidgets);
-    expect(
-      container.read(exportFlowControllerProvider).hasDraft,
-      isFalse,
-    );
+    expect(container.read(exportFlowControllerProvider).hasDraft, isFalse);
 
     await tester.tap(find.text('History'));
     await tester.pumpAndSettle();

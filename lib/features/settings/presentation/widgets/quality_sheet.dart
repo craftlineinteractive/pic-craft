@@ -10,6 +10,7 @@ Future<void> showQualitySheet(
   BuildContext context, {
   required int value,
   required ValueChanged<int> onChanged,
+  required Future<void> Function() onClosed,
 }) {
   var current = value;
   return AppBottomSheet.show<void>(
@@ -72,5 +73,5 @@ Future<void> showQualitySheet(
         );
       },
     ),
-  );
+  ).whenComplete(onClosed);
 }

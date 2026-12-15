@@ -6,9 +6,15 @@ import 'package:piccraft/features/export/application/export_flow_controller.dart
 import 'package:piccraft/features/export/domain/export_draft.dart';
 import 'package:piccraft/features/export/domain/export_format.dart';
 import 'package:piccraft/features/settings/application/settings_controller.dart';
-import 'package:piccraft/features/settings/domain/settings_values.dart' as settings;
+import 'package:piccraft/features/settings/domain/settings_values.dart'
+    as settings;
 
-ExportDraft _draft({String source = 'mountain_landscape.jpg', bool changed = false}) {
+import '../../support/settings_test_support.dart';
+
+ExportDraft _draft({
+  String source = 'mountain_landscape.jpg',
+  bool changed = false,
+}) {
   final session = EditorSession.fromFileName(source);
   return ExportDraft(
     session: session,
@@ -25,7 +31,7 @@ void main() {
       container.read(exportFlowControllerProvider.notifier);
 
   setUp(() {
-    container = ProviderContainer();
+    container = settingsTestContainer();
     container.listen(exportFlowControllerProvider, (_, _) {});
   });
 

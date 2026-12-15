@@ -10,6 +10,8 @@ import 'package:piccraft/features/premium/application/plan_prices_controller.dar
 import 'package:piccraft/features/premium/data/mock/mock_plan_prices_source.dart';
 import 'package:piccraft/features/premium/presentation/screens/premium_screen.dart';
 
+import '../../support/settings_test_support.dart';
+
 const _fastSource = MockPlanPricesSource(delay: Duration.zero);
 
 Widget _harness() {
@@ -68,7 +70,10 @@ void main() {
     await _setTallPhone(tester);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [planPricesSourceProvider.overrideWithValue(_fastSource)],
+        overrides: [
+          ...settingsTestOverrides(),
+          planPricesSourceProvider.overrideWithValue(_fastSource),
+        ],
         child: const PicCraftApp(),
       ),
     );
