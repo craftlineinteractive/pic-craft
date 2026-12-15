@@ -3,6 +3,7 @@ import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/ui/material_export.dart';
 import '../../../../core/widgets/app_bottom_sheet.dart';
+import '../../domain/settings_values.dart';
 
 /// Opens the default image quality picker. ADDITION: no mockup exists.
 Future<void> showQualitySheet(
@@ -37,9 +38,11 @@ Future<void> showQualitySheet(
               ),
               child: Slider(
                 value: current.toDouble(),
-                min: 50,
-                max: 100,
-                divisions: 10,
+                min: SettingsValues.minQuality.toDouble(),
+                max: SettingsValues.maxQuality.toDouble(),
+                divisions:
+                    (SettingsValues.maxQuality - SettingsValues.minQuality) ~/
+                    SettingsValues.qualityStep,
                 label: '$current',
                 onChanged: (next) {
                   final rounded = next.round();
@@ -52,13 +55,13 @@ Future<void> showQualitySheet(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  '50',
+                  '${SettingsValues.minQuality}',
                   style: AppTypography.tabularSm.copyWith(
                     color: tokens.textSecondary,
                   ),
                 ),
                 Text(
-                  '100',
+                  '${SettingsValues.maxQuality}',
                   style: AppTypography.tabularSm.copyWith(
                     color: tokens.textSecondary,
                   ),

@@ -32,9 +32,9 @@ class SettingsController extends Notifier<SettingsValues> {
   void setKeepScreenAwake(bool value) =>
       state = state.copyWith(keepScreenAwake: value);
 
-  /// Sets the interface language.
-  void setLanguage(String language) =>
-      state = state.copyWith(language: language);
+  /// Sets the interface language code.
+  void setLanguage(String languageCode) =>
+      state = state.copyWith(languageCode: languageCode);
 }
 
 /// The settings values.
