@@ -114,7 +114,6 @@ class PlanOptionTile extends StatelessWidget {
                   plan: plan,
                   price: price,
                   status: status,
-                  onSelectedCard: selected,
                 ),
               ],
             ),

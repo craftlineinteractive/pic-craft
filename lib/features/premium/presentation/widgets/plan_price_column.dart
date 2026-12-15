@@ -15,7 +15,6 @@ class PlanPriceColumn extends StatelessWidget {
     required this.plan,
     required this.price,
     required this.status,
-    this.onSelectedCard = false,
   });
 
   /// Plan shown by the card.
@@ -26,9 +25,6 @@ class PlanPriceColumn extends StatelessWidget {
 
   /// Status of the price request.
   final PlanPricesStatus status;
-
-  /// Draws a stronger skeleton on the selected card.
-  final bool onSelectedCard;
 
   String get _caption => switch (plan) {
     PremiumPlan.yearly => AppStrings.perYear,
@@ -42,7 +38,7 @@ class PlanPriceColumn extends StatelessWidget {
     if (status == PlanPricesStatus.loading) {
       return Semantics(
         label: AppStrings.loadingPrice,
-        child: PlanPriceSkeleton(onSelectedCard: onSelectedCard),
+        child: const PlanPriceSkeleton(),
       );
     }
     if (status == PlanPricesStatus.error || price == null) {

@@ -6,17 +6,12 @@ import '../../../../core/ui/material_export.dart';
 /// Two static placeholder bars for a price that is still loading.
 class PlanPriceSkeleton extends StatelessWidget {
   /// Creates the skeleton.
-  const PlanPriceSkeleton({super.key, this.onSelectedCard = false});
-
-  /// Uses a stronger bar on the selected card, where the default blends in.
-  final bool onSelectedCard;
+  const PlanPriceSkeleton({super.key});
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final barColor = onSelectedCard
-        ? tokens.outlineStrong
-        : tokens.surfaceSelected;
+    final barColor = tokens.textDisabled;
     Widget bar(double width, double height) => Container(
       width: width,
       height: height,
